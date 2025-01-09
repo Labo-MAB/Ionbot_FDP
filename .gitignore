@@ -1,0 +1,6 @@
+data/**
+logs/**
+qc/**
+results/**
+.vscode/
+.snakemake/
