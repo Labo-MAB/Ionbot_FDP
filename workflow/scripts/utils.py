@@ -42,12 +42,13 @@ def get_std_bound(df):
     return df[cols].rolling(window=ROLLING_WINDOW).std()
 
 
-def plot_fdp(df, title, plot_mean=False, plot_std=False):
+def plot_fdp(df, title='', row_title=None, plot_mean=False, plot_std=False,
+             axe=None, add_xlabel=True, add_ylabel=True, colname='peptide'):
     " Plot the FDP metrics for the given dataframe "
     
     # Number of peptides discovered at 1% FDR (no duplicate peptides)
     idx = df.index[df['q_value'] < 1]
-    peptides_count = df['peptide'][idx].unique().shape[0]
+    count = df[colname][idx].unique().shape[0]
     
     if plot_std:
         std = get_std_bound(df) # plot std on raw df data (i.e. not averaged)
@@ -56,12 +57,15 @@ def plot_fdp(df, title, plot_mean=False, plot_std=False):
         idx = df.index[df['q_value'] < 1]
     
     stats = {
-            "Total discoveries": peptides_count,
+            "Total discoveries": count,
             "Lower bound" : f"{df['lower_bound_fdp'][idx[-1]]:.2f}%",
             "Paired method": f"{df['paired_fdp'][idx[-1]]:.2f}%"
     }
     
-    fig, ax = plt.subplots(1, 1, figsize=(5, 5))
+    if axe is None:
+        fig, ax = plt.subplots(1, 1, figsize=(5, 5))
+    else:
+        ax = axe
 
     # Plot results
     ax.plot(df['q_value'], df['lower_bound_fdp'],
@@ -93,8 +97,11 @@ def plot_fdp(df, title, plot_mean=False, plot_std=False):
 
     ax.yaxis.set_major_formatter(mtick.PercentFormatter())
     ax.xaxis.set_major_formatter(mtick.PercentFormatter())
-    ax.set_xlabel('FDR threshold', fontsize=15)
-    ax.set_ylabel('Estimated FDP', fontsize=15)
+
+    if add_xlabel:
+        ax.set_xlabel('FDR threshold', fontsize=15)
+    if add_ylabel:
+        ax.set_ylabel('Estimated FDP', fontsize=15)
 
     ax.axline((0, 0), slope=1, color='grey')
     ax.axline((1, 0), (1, ax.get_ylim()[1]), color='grey', linestyle='--')
@@ -102,10 +109,17 @@ def plot_fdp(df, title, plot_mean=False, plot_std=False):
     # Add stats to figure
     txt = '\n'.join([f"{k}: {v}"
                     for k, v in stats.items()])
-    ax.text(1.15, 10.5, txt, verticalalignment='top')
+    ax.text(1.15, 10.5, txt, va='top')
     
-    fig.suptitle(title)
-    fig.legend(loc='lower center', bbox_to_anchor=(0.5, -0.1), ncol=3)
+    if not row_title is None:
+        ax.text(11.5, 5, row_title, rotation=90, fontsize=18, weight='bold', va='center')
     
-    return fig, ax
+    if axe is None:
+        if not title is None:
+            fig.suptitle(title)
+            fig.legend(loc='lower center', bbox_to_anchor=(0.5, -0.1), ncol=3)
+            return fig, ax
+    
+    else:
+        ax.set_title(title, fontsize=18, weight='bold')
 
