@@ -56,11 +56,18 @@ def plot_fdp(df, title='', row_title=None, plot_mean=False, plot_std=False,
         df = average_runs(df)
         idx = df.index[df['q_value'] < 1]
     
-    stats = {
-            "Total discoveries": count,
-            "Lower bound" : f"{df['lower_bound_fdp'][idx[-1]]:.2f}%",
-            "Paired method": f"{df['paired_fdp'][idx[-1]]:.2f}%"
-    }
+    if idx.size != 0:
+        stats = {
+                "Total discoveries": count,
+                "Lower bound" : f"{df['lower_bound_fdp'][idx[-1]]:.2f}%",
+                "Paired method": f"{df['paired_fdp'][idx[-1]]:.2f}%"
+        }
+    else:
+        stats = {
+                "Total discoveries": count,
+                "Lower bound" : "0.00%",
+                "Paired method": "0.00%"
+        }
     
     if axe is None:
         fig, ax = plt.subplots(1, 1, figsize=(5, 5))

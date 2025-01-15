@@ -10,6 +10,7 @@ configfile: "config/config.yaml"
 
 include: "workflow/rules/generate_entrapment_db.smk"
 
+
 def get_fdp_files(wildcards):
     " Get the FDP files for the given fdr approach (used in rule plot_peptide_fdp) "
     files = []
@@ -23,7 +24,7 @@ def get_protein_fdp_files(wildcards):
     " Get the FDP files for protein-level (DELETE WHEN PROTEIN RULES ARE MERGED TO PEPTIDE) "
     files = []
     for pride_id in config["pride_ids"]:
-        for database in ['canon', 'trembl']:
+        for database in config["db_names"]:
             for basename in config["pride_ids"][pride_id]:
                 files.append(f"results/classic_protein/{pride_id}/{database}/{basename}.csv")
     return files
@@ -32,7 +33,7 @@ def get_protein_fdp_files(wildcards):
 fdp_outputs = []
 for pride_id in config["pride_ids"]:
     for run_id in config["pride_ids"][pride_id]:
-        for database in ['canon', 'trembl']:
+        for database in config["db_names"]:
             fdp_outputs.append(f"results/classic_protein/{pride_id}/{database}/{run_id}.csv")
 
 
@@ -162,6 +163,7 @@ rule calculate_protein_fdp:
         "-level protein "
         "-o {output.fdp} "
         "-score \"q_value:0\""
+
 
 rule plot_protein_fdp:
     input:
