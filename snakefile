@@ -2,6 +2,8 @@
 This pipeline estimate the False Discovery Proportion with FDRbench on Ionbot
 ms runs. This pipeline generate the entrapment databases and estimate the FDP,
 but do not run Ionbot itself.
+
+Note, this pipeline uses a modified version of FDRbench 
 """
 
 import os
@@ -12,29 +14,13 @@ include: "workflow/rules/generate_entrapment_db.smk"
 
 
 def get_fdp_files(wildcards):
-    " Get the FDP files for the given fdr approach (used in rule plot_peptide_fdp) "
+    " Get the FDP files for the given fdr level (i.e protein or peptide) "
     files = []
     for pride_id in config["pride_ids"]:
         for database in config["db_names"]:
             for basename in config["pride_ids"][pride_id]:
-                files.append(f"results/{wildcards.approach}_peptide/{pride_id}/{database}/{basename}.csv")
+                files.append(f"results/{wildcards.level}_level/{pride_id}/{database}/{basename}.csv")
     return files
-
-def get_protein_fdp_files(wildcards):
-    " Get the FDP files for protein-level (DELETE WHEN PROTEIN RULES ARE MERGED TO PEPTIDE) "
-    files = []
-    for pride_id in config["pride_ids"]:
-        for database in config["db_names"]:
-            for basename in config["pride_ids"][pride_id]:
-                files.append(f"results/classic_protein/{pride_id}/{database}/{basename}.csv")
-    return files
-
-# Generate list of all fdp filenames possible
-fdp_outputs = []
-for pride_id in config["pride_ids"]:
-    for run_id in config["pride_ids"][pride_id]:
-        for database in config["db_names"]:
-            fdp_outputs.append(f"results/classic_protein/{pride_id}/{database}/{run_id}.csv")
 
 
 rule all:
@@ -47,20 +33,18 @@ rule all:
         ),
         # To generate the peptide-level FDP
         expand(
-            "results/figures/{approach}_peptide_fdp.svg",
-            approach=["classic", "groupwalk"]
+            "results/figures/{level}_fdp.svg",
+            level=["peptide", "protein"]
         ),
-        fdp_outputs,
-        "results/figures/protein_fdp.svg"
 
 
-rule filter_classic_peptide_csv:
+rule filter_peptide_csv:
     """ Reformat csv of identified peptide with classic FDR approach (i.e not 
         groupwalk) to make it compatible with FDRbench"""
     input:
-        csv="data/runs/classic_peptide/{pride_id}-Pep-{database}/{run_id}-entrap-pep-{database}/ionbot.first.peptides.csv",
+        csv="data/runs/peptide_level/{pride_id}-Pep-{database}/{run_id}-entrap-pep-{database}/ionbot.first.peptides.csv",
     output:
-        tsv=temp("results/classic_peptide/{pride_id}/{database}/{run_id}.tsv"),
+        tsv=temp("results/peptide_level/{pride_id}/{database}/{run_id}.tsv"),
     wildcard_constraints:
         database="|".join(config["db_names"].keys()),
     shell:
@@ -83,35 +67,33 @@ rule filter_classic_peptide_csv:
         """
 
 
-rule filter_groupwalk_peptide_csv:
-    """ Reformat csv of identified peptide with the groupwalk FDR approach to 
-        make it compatible with FDRbench """
+rule filter_protein_csv:
+    """ Reformat csv of identified peptide with classic FDR approach (i.e not 
+        groupwalk) to make it compatible with FDRbench"""
     input:
-        csv="data/runs/groupwalk_peptide/{pride_id}-Pep-{database}/{run_id}.csv"
+        csv="data/runs/protein_level/{pride_id}-Prot-{database}/{run_id}-entrap-prot-{database}/ionbot.first.proteins.csv",
     output:
-        tsv="results/groupwalk_peptide/{pride_id}/{database}/{run_id}.tsv",
+        tsv="results/protein_level/{pride_id}/{database}/{run_id}.tsv",
     wildcard_constraints:
         database="|".join(config["db_names"].keys()),
-    conda:
-        "envs/python.yaml"
     script:
-        "workflow/scripts/filter_groupwalk_csv.py"
+        "workflow/scripts/filter_protein.py"
 
 
 rule calculate_peptide_fdp:
     """ Calculate the peptide-level FDP for both classic and groupwalk FDR 
         approaches """
     input:
-        tsv="results/{approach}_peptide/{pride_id}/{database}/{run_id}.tsv",
+        tsv="results/peptide_level/{pride_id}/{database}/{run_id}.tsv",
         pairs=lambda wildcards:f"data/entrapment/peptide_{config['db_names'][wildcards.database]}.txt",
     output:
-        fdp="results/{approach}_peptide/{pride_id}/{database}/{run_id}.csv",
+        fdp="results/peptide_level/{pride_id}/{database}/{run_id}.csv",
     params:
-        config["path"]["fdrbench2"],
+        config["path"]["fdrbench"],
     wildcard_constraints:
         database="|".join(config["db_names"].keys()),
     log:
-        "logs/calculate_peptide_fdp_{approach}_{pride_id}_{run_id}_{database}.log",
+        "logs/calculate_peptide_fdp_{pride_id}_{run_id}_{database}.log",
     shell:
         "java -jar {params} "
         "-i {input.tsv} "
@@ -122,41 +104,13 @@ rule calculate_peptide_fdp:
         "-score \"q_value:0\""
 
 
-rule plot_peptide_fdp:
-    input:
-        fdp=get_fdp_files,
-    output:
-        avg_fdp="results/figures/{approach}_peptide_fdp.svg",
-    params:
-        qc="qc/figures/{approach}_peptide_fdp.pdf",
-        samples=config["pride_ids"],   # Sample name for each pride_id,
-        databases=config["db_names"],
-    conda:
-        "envs/python.yaml"
-    script:
-        "workflow/scripts/plot_peptide_fdp.py"
-
-
-rule filter_protein_csv:
-    """ Reformat csv of identified peptide with classic FDR approach (i.e not 
-        groupwalk) to make it compatible with FDRbench"""
-    input:
-        csv="data/runs/classic_protein/{pride_id}-Prot-{database}/{run_id}-entrap-prot-{database}/ionbot.first.proteins.csv",
-    output:
-        tsv="results/classic_protein/{pride_id}/{database}/{run_id}.tsv",
-    wildcard_constraints:
-        database="|".join(config["db_names"].keys()),
-    script:
-        "workflow/scripts/filter_classic_protein.py"
-
-
 rule calculate_protein_fdp:
     input:
-        tsv="results/{approach}_protein/{pride_id}/{database}/{run_id}.tsv",
+        tsv="results/protein_level/{pride_id}/{database}/{run_id}.tsv",
     output:
-        fdp="results/{approach}_protein/{pride_id}/{database}/{run_id}.csv",
+        fdp="results/protein_level/{pride_id}/{database}/{run_id}.csv",
     params:
-        config["path"]["fdrbench2"],
+        config["path"]["fdrbench"],
     shell:
         "java -jar {params} "
         "-i {input.tsv} "
@@ -165,16 +119,18 @@ rule calculate_protein_fdp:
         "-score \"q_value:0\""
 
 
-rule plot_protein_fdp:
+rule plot_fdp:
+    """ Plot the averaged FDP across samples for both peptide and protein levels.
+        Also produce a QC figure to check the FDP figure for all individual samples """
     input:
-        fdp=get_protein_fdp_files,
+        fdp=get_fdp_files,
     output:
-        avg_fdp="results/figures/protein_fdp.svg",
+        avg_fdp="results/figures/{level}_fdp.svg",
     params:
-        qc="qc/figures/protein_fdp.pdf",
+        qc="qc/figures/{level}_fdp.pdf",
         samples=config["pride_ids"],   # Sample name for each pride_id,
-        databases={"canon": "Human_2023_01_canonical", "trembl": "Human_2023_01_trembl"}, # TODO: change back to config["db_names"]
+        databases=config["db_names"],
     conda:
         "envs/python.yaml"
     script:
-        "workflow/scripts/plot_protein_fdp.py"
+        "workflow/scripts/plot_{wildcards.level}_fdp.py"

@@ -38,5 +38,4 @@ db_names:
 
 path:
   crux: ~/Tools/crux-4.2.Linux.x86_64/bin/crux
-  fdrbench1: ~/Github/FDRBench/fdrbench-0.0.1/fdrbench-0.0.1.jar
-  fdrbench2: ~/Github/FDRBench/target/fdrbench-0.0.2/fdrbench-0.0.2.jar
+  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.2/fdrbench-0.0.2.jar
