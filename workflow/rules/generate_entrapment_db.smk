@@ -10,7 +10,7 @@ rule generate_peptide_db:
         fasta="data/entrapment/peptide_{database}.fasta",
         txt="data/entrapment/peptide_{database}.txt",
     params:
-        config["path"]["fdrbench1"],
+        config["path"]["fdrbench"],
     log:
         "logs/generate_peptide_entrapment_{database}.log",
     shell:
@@ -35,7 +35,7 @@ rule generate_protein_db:
     output:
         fasta="data/entrapment/protein_{database}.fasta",
     params:
-        config["path"]["fdrbench1"],
+        config["path"]["fdrbench"],
     log:
         "logs/generate_protein_entrapment_{database}.log",
     shell:
