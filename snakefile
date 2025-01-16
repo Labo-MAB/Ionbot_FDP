@@ -39,8 +39,7 @@ rule all:
 
 
 rule filter_peptide_csv:
-    """ Reformat csv of identified peptide with classic FDR approach (i.e not 
-        groupwalk) to make it compatible with FDRbench"""
+    " Reformat csv of identified peptide to make it compatible with FDRbench"
     input:
         csv="data/runs/peptide_level/{pride_id}-Pep-{database}/{run_id}-entrap-pep-{database}/ionbot.first.peptides.csv",
     output:
@@ -68,8 +67,7 @@ rule filter_peptide_csv:
 
 
 rule filter_protein_csv:
-    """ Reformat csv of identified peptide with classic FDR approach (i.e not 
-        groupwalk) to make it compatible with FDRbench"""
+    " Reformat csv of identified protein to make it compatible with FDRbench"
     input:
         csv="data/runs/protein_level/{pride_id}-Prot-{database}/{run_id}-entrap-prot-{database}/ionbot.first.proteins.csv",
     output:
@@ -81,8 +79,7 @@ rule filter_protein_csv:
 
 
 rule calculate_peptide_fdp:
-    """ Calculate the peptide-level FDP for both classic and groupwalk FDR 
-        approaches """
+    " Calculate the peptide-level FDP "
     input:
         tsv="results/peptide_level/{pride_id}/{database}/{run_id}.tsv",
         pairs=lambda wildcards:f"data/entrapment/peptide_{config['db_names'][wildcards.database]}.txt",
@@ -105,6 +102,7 @@ rule calculate_peptide_fdp:
 
 
 rule calculate_protein_fdp:
+    " Calculate the protein-level FDP "
     input:
         tsv="results/protein_level/{pride_id}/{database}/{run_id}.tsv",
     output:
