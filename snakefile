@@ -25,17 +25,22 @@ def get_fdp_files(wildcards):
 
 rule all:
     input:
-        # To initially generate the entrapment databases
+        # # To initially generate the entrapment databases
+        # expand(
+        #     "data/entrapment/{level}_{database}.fasta",
+        #     level=["peptide", "protein"],
+        #     database=[os.path.splitext(db)[0] for db in config["databases"]]
+        # ),
+        # # To generate the peptide-level FDP
+        # expand(
+        #     "results/figures/{level}_fdp.svg",
+        #     level=["peptide", "protein"]
+        # ),
+        # Groupwalk peptide FDP
         expand(
-            "data/entrapment/{level}_{database}.fasta",
-            level=["peptide", "protein"],
-            database=[os.path.splitext(db)[0] for db in config["databases"]]
-        ),
-        # To generate the peptide-level FDP
-        expand(
-            "results/figures/{level}_fdp.svg",
-            level=["peptide", "protein"]
-        ),
+            "results/groupwalk_peptide/PXD002057-Pep-open/{run_id}.csv",
+            run_id=config["pride_ids"]["PXD002057"]
+        )
 
 
 rule filter_peptide_csv:
@@ -132,3 +137,30 @@ rule plot_fdp:
         "envs/python.yaml"
     script:
         "workflow/scripts/plot_{wildcards.level}_fdp.py"
+
+
+rule calculate_peptide_groupwalk_fdp:
+    input:
+        tsv="data/runs/groupwalk_peptide/{pride_id}/{database}/{group}_{run_id}.tsv",
+        pairs=lambda wildcards:f"data/entrapment/peptide_{config['db_names']['open']}.txt",
+    output:
+        fdp=expand("results/groupwalk_peptide/{pride_id}/{database}/{group}_{run_id}.csv",
+
+    params:
+        config["path"]["fdrbench"],
+    shell:
+        "java -jar {params} "
+        "-i {input.tsv} "
+        "-fold 1 "
+        "-pep {input.pairs} "
+        "-level peptide "
+        "-o {output.fdp} "
+        "-score \"q_value:0\""
+
+rule test_plot_pep_groupwalk:
+    input:
+        csv='results/groupwalk_peptide/PXD002057-Pep-open/{run_id}.csv',
+    output:
+        avg_fdp='results/figures/groupwalk_peptide_fdp.svg',
+    params:
+    
