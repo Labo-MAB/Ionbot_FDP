@@ -36,6 +36,15 @@ db_names:
   trembl: Human_2023_01_trembl
   open: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
 
+plot_script:
+  classic_protein: plot_classic_protein_fdp.py
+  classic_peptide: plot_classic_peptide_fdp.py
+  all_groupwalk_peptide: plot_classic_peptide_fdp.py
+  # canonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
+  # noncanonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
+  all_groupwise_peptide: plot_classic_peptide_fdp.py
+  # canonical_groupwise_peptide: plot_grouped_peptide_fdp.py
+  # noncanonical_groupwise_peptide: plot_grouped_peptide_fdp.py
+
 path:
-  crux: ~/Tools/crux-4.2.Linux.x86_64/bin/crux
-  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.2/fdrbench-0.0.2.jar
+  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.3/fdrbench-0.0.3.jar

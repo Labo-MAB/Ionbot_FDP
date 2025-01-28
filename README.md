@@ -8,5 +8,4 @@ All data has been uploaded on OneDrive [here](https://usherbrooke-my.sharepoint.
 
 ## TODO
 
-- Calculate FDP on peptides identified with groupwalk approach
-- Calculate FDP at the protein level
+- Check if the way we selected best psm in the PXD01458 dataset for the groupwalk approach could introduce a bias.
