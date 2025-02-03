@@ -4,3 +4,5 @@ qc/**
 results/**
 .vscode/
 .snakemake/
+
+workflow/scripts/__pycache__/
