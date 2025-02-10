@@ -18,6 +18,9 @@ groups = [
     f'all_{APPROACH}', f'canonical_{APPROACH}', f'noncanonical_{APPROACH}'
 ]
 
+# Check if protein or peptide level
+level = APPROACH.split('_')[1]
+
 run_results = defaultdict(lambda: defaultdict(lambda: defaultdict(pd.DataFrame)))
 
 # Extract data
@@ -39,9 +42,9 @@ for pxd in PXD:
                 run_results[pxd][group][run_name] = df
 
 group_mapper = {
-    f'all_{APPROACH}': 'All peptides',
-    f'canonical_{APPROACH}': 'Canonical peptides',
-    f'noncanonical_{APPROACH}': 'Non-canonical peptides'
+    f'all_{APPROACH}': f'All {level}s',
+    f'canonical_{APPROACH}': f'Canonical {level}s',
+    f'noncanonical_{APPROACH}': f'Non-canonical {level}s'
 }
 fig, axes = plt.subplots(
     len(PXD), len(groups), figsize=(5*len(PXD), 5*len(groups))
@@ -68,7 +71,7 @@ for i, pxd in enumerate(PXD):
                  add_ylabel=add_ylabel,
                  axe=ax)
 
-title = APPROACH.split('_').capitalize() + ' q-values'
+title = APPROACH.replace('_', ' ').capitalize() + ' q-values'
 fig.suptitle(title, y=0.93, fontsize=20, fontweight='bold')
 ax.legend(loc='lower center', bbox_to_anchor=(-0.5, -0.2), ncol=3)
 fig.savefig(AVG_FDP)
