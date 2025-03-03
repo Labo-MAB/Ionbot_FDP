@@ -47,4 +47,4 @@ plot_script:
   # noncanonical_groupwise_peptide: plot_grouped_peptide_fdp.py
 
 path:
-  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.3/fdrbench-0.0.3.jar
+  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.2/fdrbench-0.0.2.jar
