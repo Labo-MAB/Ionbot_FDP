@@ -113,6 +113,8 @@ rule calculate_peptide_fdp:
     wildcard_constraints:
         database="|".join(config["db_names"].keys()),
         approach="|".join(["classic", "all_groupwalk", "all_groupwise"]),
+    resources:
+        mem_gb=15,
     shell:
         "java -jar {params} "
         "-i {input.tsv} "
@@ -133,6 +135,8 @@ rule calculate_grouped_openprot_peptide_fdp:
         fdp="results/{approach}_peptide/{pride_id}/open/{run_id}_fdp.csv",
     params:
         config["path"]["fdrbench"],
+    resources:
+        mem_gb=15,
     wildcard_constraints:
         database="|".join(config["db_names"].keys()),
         approach="|".join(["canonical_groupwalk", "noncanonical_groupwalk",
@@ -157,6 +161,8 @@ rule calculate_protein_fdp:
         fdp="results/classic_protein/{pride_id}/{database}/{run_id}.csv",
     params:
         config["path"]["fdrbench"],
+    resources:
+        mem_gb=15,
     shell:
         "java -jar {params} "
         "-i {input.tsv} "
