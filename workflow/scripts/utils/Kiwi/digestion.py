@@ -9,10 +9,13 @@ check the uniqueness of peptide sequences.
 It contains also the lines for command line usage.
 """
 # ------------------------------------------------------------------------------
+import sys
+import os
 import re
 from textwrap import dedent
 import numpy as np
 
+sys.path.append(os.path.dirname(__file__))
 import reader
 import enzyme
 import mass
@@ -75,8 +78,8 @@ class Digestion:
 
     def set_max_mass(self, _mass):
         self.params['max_mass'] = float(_mass)
-    
-    
+
+
     def set_clip_nterm_m(self, bool_):
         self.params['clip_nterm_m'] = bool_
 
