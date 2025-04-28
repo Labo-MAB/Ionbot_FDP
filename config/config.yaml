@@ -12,24 +12,67 @@ pride_ids:
     - 130327_o2_05_hu_C3_2hr
     - 130327_o2_06_hu_P3_2hr
   PXD003594:
-    - sample_01
-    - sample_02
-    - sample_03
-    - sample_04
-    - sample_05
-    - sample_06
-    - sample_07
-    - sample_08
-    - sample_09
-    - sample_10
-    - sample_11
-    - sample_12
-    - sample_13
-    - sample_14
+    sample_01:
+      - _a
+      - _b
+    sample_02:
+      - _a
+      - _b
+    sample_03:
+      - _a
+      - _b
+    sample_04:
+      - _a
+      - _b
+    sample_05:
+      - _a
+      - _b
+    sample_06:
+      - _a
+      - _b
+    sample_07:
+      - _a
+      - _b
+    sample_08:
+      - _a
+      - _b
+    sample_09:
+      - _a
+      - _b
+    sample_10:
+      - _a
+      - _b
+    sample_11:
+      - _a
+      - _b
+    sample_12:
+      - _a
+      - _b
+    sample_13:
+      - _a
+      - _b
+    sample_14:
+      - _a
+      - _b
   PXD014258:
-    - ESC-HF-Sample-BT474
-    - ESC-HF-Sample-MCF
-    - ESC-HF-SampleHela
+    ESC-HF-Sample-BT474:
+      - _1
+      - _2
+      - _3
+      - _4
+      - _5
+    ESC-HF-Sample-MCF:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+    ESC-HF-SampleHela:
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
 
 db_names:
   canon: Human_2023_01_canonical

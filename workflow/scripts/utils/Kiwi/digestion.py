@@ -36,6 +36,7 @@ class Digestion:
     def __init__(self, fasta):
         self.fasta = fasta
         self.params = {'enzyme': Digestion._enzyme,
+                       'enzyme_regex': None,
                        'min_length': Digestion._min_length,
                        'max_length': Digestion._max_length,
                        'max_miscleavages': Digestion._max_miscleavages,
@@ -62,6 +63,11 @@ class Digestion:
 
     def set_enzyme(self, enzyme_name):
         self.params['enzyme'] = enzyme_name.lower()
+
+
+    def set_enzyme_regex(self, regex):
+        self.params['enzyme_regex'] = regex
+        self.params['enzyme'] = 'custom'
 
 
     def set_min_length(self, minimum):
@@ -121,7 +127,7 @@ class Digestion:
         # Catch non-amino acid characters (such as X)
         except KeyError:
             return False
-        
+
         return True
 
 
@@ -136,7 +142,9 @@ class Digestion:
     def write(self, outdir=None):
         """ Write results to a csv file """
         if not self._is_cleaved():
-            raise ValueError('No sequences found. Please use cleave_proteins() to generate sequences')
+            raise ValueError(
+                'No sequences found. Please use cleave_proteins() to generate sequences'
+                )
 
         if outdir is not None:
             self.set_outdir(outdir)
@@ -153,7 +161,11 @@ class Digestion:
     def cleave_proteins(self):
         """ Perform an in silico digestion of proteins with previously selected
         or default parameters """
-        regexp = enzyme.cleavage_site[self.params['enzyme']]
+
+        if self.params['enzyme'] != 'custom':
+            regexp = enzyme.cleavage_site[self.params['enzyme']]
+        else:
+            regexp = self.params['enzyme_regex']
 
         for id_, protein_sequences in self.proteins.items():
             # split protein into perfectly digested sequences
@@ -162,16 +174,16 @@ class Digestion:
             while miss <= self.params['max_miscleavages']:
                 # Join base sequences in function of actual miscleavage value
                 all_peptides = self._join_sequences(base_sequences, miss)
-                
+
                 if all_peptides == []:
                     miss += 1
                     continue
-                
+
                 # Also consider N-terminal peptide without its methionine
                 if not self.params['clip_nterm_m']:
                     first_pep = all_peptides[0]
                     all_peptides.append(re.sub(r'^[Mm]', '', first_pep))
-                
+
                 # Filter all peptide with given threshold(s)
                 if len(all_peptides) > 0:
                     self.peptides[id_].extend([pep for pep in all_peptides
@@ -194,7 +206,7 @@ class Digestion:
 
         self.is_unique = {pep: (peptides_frequency[pep] == 1)
                             for peptides in self.peptides.values() for pep in peptides}
-        
+
 
 # ------------------------------------------------------------------------------
 # For command line usage

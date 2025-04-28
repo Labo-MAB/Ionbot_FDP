@@ -1,3 +1,7 @@
+"""
+Plot the FDP estimation for the different peptide subsets for each datasets
+"""
+
 import os
 from collections import defaultdict
 import math
@@ -11,15 +15,12 @@ from utils import plot_fdp
 INFILES = snakemake.input['fdp']
 AVG_FDP = snakemake.output['avg_fdp']
 QC = snakemake.params['qc']
-PXD = list(snakemake.params['samples'].keys())
+PXD = list(snakemake.params['pxd'].keys())
 APPROACH = snakemake.wildcards['approach']
 
 groups = [
-    f'all_{APPROACH}', f'canonical_{APPROACH}', f'noncanonical_{APPROACH}'
+    'common', 'unique_canonical', 'unique_noncanonical'
 ]
-
-# Check if protein or peptide level
-level = APPROACH.split('_')[1]
 
 run_results = defaultdict(lambda: defaultdict(lambda: defaultdict(pd.DataFrame)))
 
@@ -27,24 +28,24 @@ run_results = defaultdict(lambda: defaultdict(lambda: defaultdict(pd.DataFrame))
 for pxd in PXD:
     for group in groups:
         # Get all files for the given PXD
-        files = [f for f in INFILES if f'/{group}/{pxd}' in f]
-        
+        files = [f for f in INFILES if group in f]
+
         if len(files) == 0:
             raise ValueError(f"No files found for PXD {pxd}")
-        
+
         for file_ in files:
             run_name = os.path.basename(file_).split('.')[0]
-            
-            with open(file_, 'r') as f:
+
+            with open(file_, 'r', encoding='utf-8') as f:
                 df = pd.read_csv(f, sep=',')
                 df[['q_value', 'lower_bound_fdp', 'paired_fdp']] *= 100
                 df = df[df['q_value'] <= 10]
                 run_results[pxd][group][run_name] = df
 
 group_mapper = {
-    f'all_{APPROACH}': f'All {level}s',
-    f'canonical_{APPROACH}': f'Canonical {level}s',
-    f'noncanonical_{APPROACH}': f'Non-canonical {level}s'
+    'common': 'Common peptides',
+    'unique_canonical': 'Unique canonical peptides',
+    'unique_noncanonical': 'Unique non-canonical peptides'
 }
 fig, axes = plt.subplots(
     len(PXD), len(groups), figsize=(5*len(PXD), 5*len(groups))
@@ -53,7 +54,7 @@ fig, axes = plt.subplots(
 # Plot average FDP for all PXD and groups combinations
 for i, pxd in enumerate(PXD):
     for j, group in enumerate(groups):
-            
+
         master_df = pd.concat(run_results[pxd][group].values()).sort_values('q_value').reset_index()
 
         ax = axes[i, j]
@@ -80,7 +81,7 @@ fig.savefig(AVG_FDP)
 with PdfPages(QC) as pdf:
     for pxd in PXD:
         for group in groups:
-            
+
             # Get the number of rows and columns (depending on the number of samples)
             n_plots = len(run_results[pxd][group])
             nrow = math.ceil(n_plots/2) if n_plots > 4 else n_plots
@@ -100,19 +101,19 @@ with PdfPages(QC) as pdf:
                     i, j = loc
                     ax = axes[i, j]
                     ylabel = True if j == 0 else False
-                
+
                 xlabel = True if i == nrow-1 else False
                 plot_fdp(df,
                         title=run,
                         axe=ax,
                         add_xlabel=xlabel,
                         add_ylabel=ylabel)
-            
+
             fig.suptitle(f"{pxd} - {group_mapper[group]}", y=0.93, fontsize=20)
             legend_loc = (
                 -0.2 if ncol == 2 else 0.5,
                 -0.25
             )
             ax.legend(loc='lower center', bbox_to_anchor=legend_loc, ncol=3)
-            
+
             pdf.savefig(fig, bbox_inches='tight')

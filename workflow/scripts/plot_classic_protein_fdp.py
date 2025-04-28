@@ -11,7 +11,7 @@ from utils import plot_fdp
 INFILES = snakemake.input['fdp']
 AVG_FDP = snakemake.output['avg_fdp']
 QC = snakemake.params['qc']
-PXD = list(snakemake.params['samples'].keys())
+PXD = list(snakemake.params['pxd'].keys())
 DB = list(snakemake.params['databases'].keys())
 
 
@@ -24,7 +24,7 @@ for pxd in PXD:
         files = [f for f in INFILES if f'{pxd}/{db}' in f]
         for file_ in files:
             run_name = os.path.basename(file_).split('.')[0]
-            
+
             with open(file_, 'r') as f:
                 df = pd.read_csv(f, sep=',')
                 df[['q_value', 'lower_bound_fdp', 'paired_fdp']] *= 100
@@ -44,7 +44,7 @@ fig, axes = plt.subplots(len(PXD), len(DB), figsize=(5*len(PXD), 5*len(DB)))
 # Plot average FDP for all PXD and DB combinations
 for i, pxd in enumerate(PXD):
     for j, db in enumerate(DB):
-            
+
         master_df = pd.concat(run_results[pxd][db].values()).sort_values('q_value').reset_index()
 
         ax = axes[i, j]
@@ -70,7 +70,7 @@ fig.savefig(AVG_FDP)
 with PdfPages(QC) as pdf:
     for pxd in PXD:
         for db in DB:
-            
+
             # Get the number of rows and columns (depending on the number of samples)
             n_plots = len(run_results[pxd][db])
             nrow = math.ceil(n_plots/2) if n_plots > 4 else n_plots
@@ -90,7 +90,7 @@ with PdfPages(QC) as pdf:
                     i, j = loc
                     ax = axes[i, j]
                     ylabel = True if j == 0 else False
-                
+
                 xlabel = True if i == nrow-1 else False
                 plot_fdp(df,
                         colname='protein',
@@ -98,12 +98,12 @@ with PdfPages(QC) as pdf:
                         axe=ax,
                         add_xlabel=xlabel,
                         add_ylabel=ylabel)
-            
+
             fig.suptitle(f"{pxd} - {db_mapper[db]}", y=0.93, fontsize=20)
             legend_loc = (
                 -0.2 if ncol == 2 else 0.5,
                 -0.25
             )
             ax.legend(loc='lower center', bbox_to_anchor=legend_loc, ncol=3)
-            
+
             pdf.savefig(fig, bbox_inches='tight')
