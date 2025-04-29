@@ -11,50 +11,7 @@ pride_ids:
     - 130327_o2_04_hu_P2_2hr
     - 130327_o2_05_hu_C3_2hr
     - 130327_o2_06_hu_P3_2hr
-  PXD003594:
-    sample_01:
-      - _a
-      - _b
-    sample_02:
-      - _a
-      - _b
-    sample_03:
-      - _a
-      - _b
-    sample_04:
-      - _a
-      - _b
-    sample_05:
-      - _a
-      - _b
-    sample_06:
-      - _a
-      - _b
-    sample_07:
-      - _a
-      - _b
-    sample_08:
-      - _a
-      - _b
-    sample_09:
-      - _a
-      - _b
-    sample_10:
-      - _a
-      - _b
-    sample_11:
-      - _a
-      - _b
-    sample_12:
-      - _a
-      - _b
-    sample_13:
-      - _a
-      - _b
-    sample_14:
-      - _a
-      - _b
-  PXD014258:
+XD014258:
     ESC-HF-Sample-BT474:
       - _1
       - _2
@@ -80,8 +37,6 @@ db_names:
   open: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
 
 plot_script:
-  classic_protein: plot_classic_protein_fdp.py
-  classic_peptide: plot_classic_peptide_fdp.py
   all_groupwalk_peptide: plot_classic_peptide_fdp.py
   # canonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
   # noncanonical_groupwalk_peptide: plot_grouped_peptide_fdp.py

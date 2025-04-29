@@ -38,6 +38,18 @@ def get_fdp_files(wildcards, level, consider_replicate=False):
 
     return files
 
+def get_protein_files(wc):
+    """ Get the FDP files for the given fdr approach. If consider_replicate is True,
+        file names will also contains the replicate number/letter. """
+    files = []
+    for pride_id in config["pride_ids"]:
+        for basename in config["pride_ids"][pride_id]:
+            for database in config["db_names"]:
+                files.append(
+                    f"results/proteins/{pride_id}/{database}/{basename}_fdp.csv"
+                )
+
+    return files
 
 def get_subset_fdp_files(wildcards):
     files = []
@@ -77,7 +89,7 @@ rule all:
             approach=["classic", "groupwalk", "groupwise"],
         ),
         # To generate the protein-level FDP figures for each databases
-        "results/figures/classic_protein_fdp.svg"
+        "results/figures/protein_fdp.svg"
 
 
 rule get_peptide_uniqueness:
@@ -98,7 +110,7 @@ rule filter_peptide_csv:
         split data into common, unique canonical, and unique non-canonical peptides
         categories. """
     input:
-        ionbot="data/runs/all_peptide/{pride_id}-entrapment-Pep-{database}.csv",
+        ionbot="data/runs/peptides/{pride_id}-entrapment-Pep-{database}.csv",
         degeneracy=lambda wc:f'data/fasta/{config["db_names"][wc.database]}_degeneracy.tsv',
         pairs=lambda wc: f"data/entrapment/peptide_{config['db_names'][wc.database]}.txt",
     output:
@@ -122,7 +134,7 @@ rule filter_peptide_subset_csv:
         unique non-canonical) and on the FDR approach (classical, groupwalk and
         groupwise). """
     input:
-        ionbot="data/runs/all_peptide/{pride_id}-entrapment-Pep-open.csv",
+        ionbot="data/runs/peptides/{pride_id}-entrapment-Pep-open.csv",
         degeneracy=f'data/fasta/{config["db_names"]['open']}_degeneracy.tsv',
         pairs=f"data/entrapment/peptide_{config['db_names']['open']}.txt",
     output:
@@ -142,9 +154,9 @@ rule filter_peptide_subset_csv:
 rule filter_protein_csv:
     " Reformat csv of identified peptide to make it compatible with FDRbench"
     input:
-        csv="data/runs/classic_protein/{pride_id}-{database}/{run_id}/ionbot.first.proteins.csv",
+        csv="data/runs/proteins/{pride_id}-Prot-{database}/{run_id}-entrap-prot-{database}/ionbot.first.proteins.csv",
     output:
-        tsv=temp("results/classic_protein/{pride_id}/{database}/{run_id}.tsv"),
+        tsv=temp("results/proteins/{pride_id}/{database}/{run_id}.tsv"),
     wildcard_constraints:
         database="|".join(config["db_names"].keys()),
     script:
@@ -204,9 +216,9 @@ rule calculate_subset_peptide_fdp:
 rule calculate_protein_fdp:
     " Calculate the protein-level FDP for the classic FDR approach. "
     input:
-        tsv="results/classic_protein/{pride_id}/{database}/{run_id}.tsv",
+        tsv="results/proteins/{pride_id}/{database}/{run_id}.tsv",
     output:
-        fdp="results/classic_protein/{pride_id}/{database}/{run_id}_fdp.csv",
+        fdp="results/proteins/{pride_id}/{database}/{run_id}_fdp.csv",
     params:
         config["path"]["fdrbench"],
     resources:
@@ -260,18 +272,17 @@ rule plot_protein_fdp:
         represents a different database and each row a different dataset Also
         produc a QC figure to check the FDP figure for all indididual samples."""
     input:
-        fdp=lambda wc: get_fdp_files(wc, 'protein', consider_replicate=False),
+        fdp=get_protein_files,
     output:
         avg_fdp="results/figures/protein_fdp.svg",
     params:
         qc="qc/figures/protein_fdp.pdf",
         samples=config["pride_ids"],  # Sample name for each pride_id,
         databases=config["db_names"],
-        script=lambda wc: config["plot_script"][wc.approach],
     conda:
         "envs/python.yaml"
     script:
-        "workflow/scripts/{params.script}"
+        "workflow/scripts/plot_protein_fdp.py"
 
 
 # rule plot_grouped_peptides_openprot_fdp:
