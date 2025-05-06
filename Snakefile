@@ -224,7 +224,7 @@ rule calculate_protein_fdp:
     resources:
         mem_gb=10,
     shell:
-        "java -jar {params} "
+        "java -jar {params} PXD"
         "-i {input.tsv} "
         "-level protein "
         "-o {output.fdp} "
