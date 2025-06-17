@@ -10,7 +10,7 @@ from utils import plot_fdp
 
 INFILES = snakemake.input["fdp"]
 AVG_FDP = snakemake.output["avg_fdp"]
-QC = snakemake.params["qc"]
+QC = snakemake.output["qc"]
 PXD = list(snakemake.params["samples"].keys())
 DB = list(snakemake.params["databases"].keys())
 
@@ -82,7 +82,7 @@ with PdfPages(QC) as pdf:
             # Make fig and fill axes
             fig, axes = plt.subplots(nrow, ncol, figsize=(8 * ncol, 5 * nrow))
             for (run, df), loc in zip(sorted(run_results[pxd][db].items()), ax_loc):
-                if type(loc) == int:
+                if type(loc) is int:
                     ax = axes[loc]
                     ylabel = True
                 else:

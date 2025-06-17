@@ -12,25 +12,26 @@ pride_ids:
     - 130327_o2_05_hu_C3_2hr
     - 130327_o2_06_hu_P3_2hr
   PXD014258:
-    ESC-HF-Sample-BT474:
-      - _1
-      - _2
-      - _3
-      - _4
-      - _5
-    ESC-HF-Sample-MCF:
-      - '1'
-      - '2'
-      - '3'
-      - '4'
-      - '5'
-    ESC-HF-SampleHela:
-      - '1'
-      - '2'
-      - '3'
-      - '4'
-      - '5'
-
+    - ESC-HF-Sample-BT474
+    - ESC-HF-Sample-MCF
+    - ESC-HF-SampleHela
+  PXD005833:
+    - AM7
+    - AM8
+    - AM9
+    - AM10
+    - AM11
+    - AM12
+    - AM13
+    - AM14
+    - AM15
+    - AM16
+    - AM17
+    - AM18
+    - AM19
+    - AM20
+    - AM21
+  
 db_names:
   canon: Human_2023_01_canonical
   trembl: Human_2023_01_trembl
@@ -45,4 +46,4 @@ plot_script:
   # noncanonical_groupwise_peptide: plot_grouped_peptide_fdp.py
 
 path:
-  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.2/fdrbench-0.0.2.jar
+  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.3/fdrbench-0.0.3.jar

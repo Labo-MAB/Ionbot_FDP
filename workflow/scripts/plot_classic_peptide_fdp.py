@@ -1,3 +1,4 @@
+import sys
 import os
 from collections import defaultdict
 import math
@@ -10,7 +11,7 @@ from utils import plot_fdp
 
 INFILES = snakemake.input["fdp"]
 AVG_FDP = snakemake.output["avg_fdp"]
-QC = snakemake.params["qc"]
+QC = snakemake.output["qc"]
 PXD = list(snakemake.params["pxd"].keys())
 DB = list(snakemake.params["databases"].keys())
 
@@ -22,7 +23,11 @@ run_results = defaultdict(lambda: defaultdict(lambda: defaultdict(pd.DataFrame))
 for pxd in PXD:
     for db in DB:
         # Get all files for the given PXD and DB
-        files = [f for f in INFILES if f"{pxd}/{db}" in f]
+        pat = f"{pxd}-{db}"
+        files = [f for f in INFILES if pat in f]
+        if not files:
+            print("Error: no files matching the given pattern:", pat)
+            sys.exit(1)
         for file_ in files:
             # run_name = pat.search(file_).group()
             run_name = os.path.basename(file_).split(".")[0]
@@ -42,6 +47,7 @@ fig, axes = plt.subplots(len(PXD), len(DB), figsize=(5 * len(DB), 5 * len(PXD)))
 # Plot average FDP for all PXD and DB combinations
 for i, pxd in enumerate(PXD):
     for j, db in enumerate(DB):
+        print(pxd, ",", db)
         master_df = (
             pd.concat(run_results[pxd][db].values())
             .sort_values("q_value")
@@ -84,7 +90,7 @@ with PdfPages(QC) as pdf:
             # Make fig and fill axes
             fig, axes = plt.subplots(nrow, ncol, figsize=(8 * ncol, 5 * nrow))
             for (run, df), loc in zip(sorted(run_results[pxd][db].items()), ax_loc):
-                if type(loc) == int:
+                if type(loc) is int:
                     ax = axes[loc]
                     ylabel = True
                 else:

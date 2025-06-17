@@ -13,15 +13,15 @@ warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
 IDENTIFIED_PEPTIDES = snakemake.input["ionbot"]
 DEGENERACY = snakemake.input["degeneracy"]
 PAIRS = snakemake.input["pairs"]
-OUTDIR = snakemake.params["base_outdir"]
-TRACKERS = snakemake.output["tracker"]
-DATASET = snakemake.wildcards["pride_id"]
-DB = snakemake.wildcards["database"]
+OUTDIR = snakemake.params["outdir"]
+SAMPLE = snakemake.wildcards["sample"]
 
 
 with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
     df = pd.read_csv(f)
     df = df[df["database"] == "T"]  # Drop out decoy peptides
+    df = df[df["leadprot"] != "contaminant"] # Remove contaminant
+    df = df.groupby("database_peptide", as_index=False).first()  # Remove duplicates
 
 with open(PAIRS, "r", encoding="utf-8") as f:
     pairs = pd.read_csv(f, sep="\t")
@@ -71,31 +71,10 @@ q_values_names = {
     "classic": "global_qvalue",
 }
 
-
-# Loop through files and approach to save the corresponding peptides and q-values
-files = list(df.spectrum_file.unique())
-for file_ in files:
-    # Get all identified peptides with the given spectrum file
-    file_df = (
-        df[df.spectrum_file == file_]
-        .groupby("database_peptide", as_index=False)
-        .first()
-    )
-
-    # Output file basename
-    # For PXD003594 remove b1369p080_ prefix to match the protein level file nomenclature
-    basename = file_.rstrip(".mgf").replace("b1369p080_", "") + ".tsv"
-
-    for approach, q_col in q_values_names.items():
-        # Save all peptide identified with given approach
-        dir_ = OUTDIR + f"{approach}_peptide/{DATASET}/{DB}"
-        outfile = os.path.join(dir_, basename)
-        with open(outfile, "w", encoding="utf-8") as f:
-            tmp_df = file_df[["database_peptide", "global_qvalue", "psm_score"]]
-            tmp_df.columns = ["peptide", "q_value", "score"]
-            tmp_df.to_csv(f, sep="\t", index=False)
-
-# Create empty file to help snakemake track rule order
-for tracker_path in TRACKERS:
-    with open(tracker_path, "w", encoding="utf-8") as f:
-        f.write("")
+for approach, q_col in q_values_names.items():
+    # Save all peptide identified with given approach
+    outfile = os.path.join(OUTDIR, approach, SAMPLE + ".tsv")
+    with open(outfile, "w", encoding="utf-8") as f:
+        tmp_df = df[["database_peptide", q_col, "psm_score"]]
+        tmp_df.columns = ["peptide", "q_value", "score"]
+        tmp_df.to_csv(f, sep="\t", index=False)
