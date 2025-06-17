@@ -12,9 +12,9 @@ pride_ids:
     - 130327_o2_05_hu_C3_2hr
     - 130327_o2_06_hu_P3_2hr
   PXD014258:
-    - ESC-HF-Sample-BT474
-    - ESC-HF-Sample-MCF
-    - ESC-HF-SampleHela
+    - Sample-BT474
+    - Sample-MCF
+    - SampleHela
   PXD005833:
     - AM7
     - AM8

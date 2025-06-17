@@ -24,9 +24,10 @@ run_results = defaultdict(lambda: defaultdict(lambda: defaultdict(pd.DataFrame))
 
 # Extract data
 for pxd in PXD:
+    pxd_files = [f for f in INFILES if pxd in f]
     for group in groups:
         # Get all files for the given PXD
-        files = [f for f in INFILES if group in f]
+        files = [f for f in pxd_files if group in f]
 
         if len(files) == 0:
             raise ValueError(f"No files found for PXD {pxd}")
@@ -106,7 +107,7 @@ with PdfPages(QC) as pdf:
                 plot_fdp(df, title=run, axe=ax, add_xlabel=xlabel, add_ylabel=ylabel)
 
             fig.suptitle(f"{pxd} - {group_mapper[group]}", y=0.93, fontsize=20)
-            legend_loc = (-0.2 if ncol == 2 else 0.5, -0.25)
-            ax.legend(loc="lower center", bbox_to_anchor=legend_loc, ncol=3)
+            legend_x = -0.2 if ncol == 2 else 0.5
+            ax.legend(loc="lower center", bbox_to_anchor=(legend_x, -0.35), ncol=3)
 
             pdf.savefig(fig, bbox_inches="tight")

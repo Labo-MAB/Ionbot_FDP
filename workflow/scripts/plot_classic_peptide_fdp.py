@@ -71,7 +71,7 @@ for i, pxd in enumerate(PXD):
             axe=ax,
         )
 
-ax.legend(loc="lower center", bbox_to_anchor=(-0.5, -0.2), ncol=3)
+ax.legend(loc="lower center", bbox_to_anchor=(-0.5, -0.3), ncol=3)
 fig.savefig(AVG_FDP)
 
 # Plot FDP for each individual run:
