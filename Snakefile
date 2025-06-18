@@ -183,8 +183,12 @@ rule calculate_peptide_fdp:
 
 
 rule calculate_subset_peptide_fdp:
-    """ Calculate the peptide-level FDP for the identified peptide subsets with 
-        OpenProt. """
+    """
+    Calculate the peptide-level FDP for the identified peptide subsets with 
+    OpenProt.
+    NOTE: Some subsets in some runs will contain no identified peptides. In these
+          cases, we create empty files to not break the workflow.
+    """
     input:
         tsv="results/peptide_level/{search_type}_{group_type}/{pride_id}-open/{approach}/subsets/{subset}_{sample}.tsv",
         pairs=f"data/entrapment/peptide_{config['db_names']['open']}.txt",
@@ -192,16 +196,24 @@ rule calculate_subset_peptide_fdp:
         fdp="results/peptide_level/{search_type}_{group_type}/{pride_id}-open/{approach}/subsets/{subset}_{sample}_fdp.csv",
     params:
         fdrbench=config["path"]["fdrbench"],
+        fdp_header="peptide,q_value,score,combined_fdp,n_t,n_p,paired_fdp,n_p_t_s,n_p_s_t,vt,lower_bound_fdp"
     resources:
         mem_gb=10,
     shell:
-        "java -Xmx10g -jar {params.fdrbench} "
-        "-i {input.tsv} "
-        "-fold 1 "
-        "-pep {input.pairs} "
-        "-level peptide "
-        "-o {output.fdp} "
-        '-score "q_value:0"'
+        """
+        if [[ $(wc -l < {input.tsv}) -gt 1 ]]
+        then
+            java -Xmx10g -jar {params.fdrbench} \
+            -i {input.tsv} \
+            -fold 1 \
+            -pep {input.pairs} \
+            -level peptide \
+            -o {output.fdp} \
+            -score \"q_value:0\"
+        else
+            echo {params.fdp_header} > {output.fdp}
+        fi
+        """
 
 
 rule calculate_protein_fdp:
