@@ -18,7 +18,6 @@ rule generate_peptide_db:
         "java -jar {params} "
         "-enzyme 2 "
         "-miss_c 2 "
-        "-fix_nc c "
         "-level peptide "
         "-db {input.fasta} "
         "-o {output.txt} "
@@ -41,11 +40,9 @@ rule generate_protein_db:
     shell:
         "("
         "java -jar {params} "
-        "-fix_nc c "
         "-level protein "
         "-db {input.fasta} "
         "-o {output.fasta} "
         "-uniprot "
         "-check"
         ") > {log}"
-        

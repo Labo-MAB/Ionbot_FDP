@@ -4,4 +4,5 @@ qc/**
 results/**
 .vscode/
 .snakemake/
-**/__pycache__/**
+junk/
+*/__pycache__/

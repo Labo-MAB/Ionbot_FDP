@@ -1,4 +1,8 @@
-import pandas as pd
+"""
+This module contains functions used to plot the FDP metrics for the different
+datasets and databases.
+"""
+
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 
@@ -22,10 +26,10 @@ COLORS = {
 def average_runs(df):
     """ Use a rolling window to average the FDP metrics across all runs of the 
         given dataset """
-        
+
     # Make sure df is sorted
     df = df.sort_values('q_value').reset_index()
-    
+
     cols = ['combined_fdp', 'lower_bound_fdp', 'paired_fdp', 'q_value']
     return df[cols].rolling(window=ROLLING_WINDOW).mean()
 
@@ -33,10 +37,10 @@ def average_runs(df):
 def get_std_bound(df):
     """ Use a rolling window to calculate the standard deviation of the FDP metrics
         across all runs of the given dataset """
-    
+
     # Make sure df is sorted
     df = df.sort_values('q_value').reset_index()
-    
+
     # Get std
     cols = ['combined_fdp', 'lower_bound_fdp', 'paired_fdp', 'q_value']
     return df[cols].rolling(window=ROLLING_WINDOW).std()
@@ -45,17 +49,17 @@ def get_std_bound(df):
 def plot_fdp(df, title='', row_title=None, plot_mean=False, plot_std=False,
              axe=None, add_xlabel=True, add_ylabel=True, colname='peptide'):
     " Plot the FDP metrics for the given dataframe "
-    
+
     # Number of peptides discovered at 1% FDR (no duplicate peptides)
     idx = df.index[df['q_value'] < 1]
     count = df[colname][idx].unique().shape[0]
-    
+
     if plot_std:
         std = get_std_bound(df) # plot std on raw df data (i.e. not averaged)
     if plot_mean:
         df = average_runs(df)
         idx = df.index[df['q_value'] < 1]
-    
+
     if idx.size != 0:
         stats = {
                 "Total discoveries": count,
@@ -68,7 +72,7 @@ def plot_fdp(df, title='', row_title=None, plot_mean=False, plot_std=False,
                 "Lower bound" : "0.00%",
                 "Paired method": "0.00%"
         }
-    
+
     if axe is None:
         fig, ax = plt.subplots(1, 1, figsize=(5, 5))
     else:
@@ -83,19 +87,19 @@ def plot_fdp(df, title='', row_title=None, plot_mean=False, plot_std=False,
             label='Paired method')
     ax.set_ylim(0, 11)
     ax.set_xlim(0, 10)
-    
+
     if plot_std:
         if not plot_mean:
             raise ValueError("plot_std requires plot_mean to be True")
-        
+
         ax.fill_between(df['q_value'],
-                (df['paired_fdp'] + std['paired_fdp']),
-                (df['paired_fdp'] - std['paired_fdp']),
+                (df['paired_fdp'] + std['paired_fdp']/2),
+                (df['paired_fdp'] - std['paired_fdp']/2),
                 color=COLORS['paired']['between'])
 
         ax.fill_between(df['q_value'],
-                (df['lower_bound_fdp'] + std['lower_bound_fdp']),
-                (df['lower_bound_fdp'] - std['lower_bound_fdp']),
+                (df['lower_bound_fdp'] + std['lower_bound_fdp']/2),
+                (df['lower_bound_fdp'] - std['lower_bound_fdp']/2),
                 color=COLORS['lower']['between'])
 
     # Remove top and right spines
@@ -117,16 +121,15 @@ def plot_fdp(df, title='', row_title=None, plot_mean=False, plot_std=False,
     txt = '\n'.join([f"{k}: {v}"
                     for k, v in stats.items()])
     ax.text(1.15, 10.5, txt, va='top')
-    
+
     if not row_title is None:
         ax.text(11.5, 5, row_title, rotation=90, fontsize=18, weight='bold', va='center')
-    
+
     if axe is None:
         if not title is None:
             fig.suptitle(title)
             fig.legend(loc='lower center', bbox_to_anchor=(0.5, -0.1), ncol=3)
             return fig, ax
-    
+
     else:
         ax.set_title(title, fontsize=18, weight='bold')
-
