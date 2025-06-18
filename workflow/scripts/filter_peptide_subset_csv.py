@@ -20,7 +20,7 @@ SAMPLE = snakemake.wildcards["sample"]
 with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
     df = pd.read_csv(f)
     df = df[df["database"] == "T"]  # Drop out decoy peptides
-    df = df[df["leadprot"] != "contaminant"] # Remove contaminant
+    df = df[df["leadprot"] != "contaminant"]  # Remove contaminant
     df = df.groupby("database_peptide", as_index=False).first()
 
 with open(PAIRS, "r", encoding="utf-8") as f:
@@ -59,22 +59,22 @@ for approach, q_col in q_values_names.items():
     outfile = os.path.join(dir_, "subsets", "common_" + SAMPLE + ".tsv")
     with open(outfile, "w", encoding="utf-8") as f:
         tmp_df = df[~df.is_unique]
-        tmp_df = df[["database_peptide", q_col, "psm_score"]]
+        tmp_df = tmp_df[["database_peptide", q_col, "psm_score"]]
         tmp_df.columns = ["peptide", "q_value", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)
 
     # Unique canonical peptides
     outfile = os.path.join(dir_, "subsets", "unique_canonical_" + SAMPLE + ".tsv")
     with open(outfile, "w", encoding="utf-8") as f:
-        tmp_df = df[df.is_unique & df.isCanonical == "Canon"]
-        tmp_df = df[["database_peptide", q_col, "psm_score"]]
+        tmp_df = df[df.is_unique & (df.isCanonical == "Canon")]
+        tmp_df = tmp_df[["database_peptide", q_col, "psm_score"]]
         tmp_df.columns = ["peptide", "q_value", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)
 
     # Unique non-canonical peptides
     outfile = os.path.join(dir_, "subsets", "unique_noncanonical_" + SAMPLE + ".tsv")
     with open(outfile, "w", encoding="utf-8") as f:
-        tmp_df = df[df.is_unique & df.isCanonical == "NonCanon"]
-        tmp_df = df[["database_peptide", q_col, "psm_score"]]
+        tmp_df = df[df.is_unique & (df.isCanonical == "NonCanon")]
+        tmp_df = tmp_df[["database_peptide", q_col, "psm_score"]]
         tmp_df.columns = ["peptide", "q_value", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)
