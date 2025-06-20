@@ -69,20 +69,24 @@ rule all:
         # ),
         # To generate the peptide-level FDP figures
         expand(
-            "results/figures/{search_type}_{group_type}/{approach}_peptide_fdp.png",
+            "results/figures/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
             approach=["classic", "groupwalk", "groupwise"],
             search_type=["ClosedSearch", "OpenSearch"],
             group_type=["MassShift", "PTM"]
         ),
         # To generate the peptide-level FDP figures for OpenProt and peptide subsets
         expand(
-            "results/figures/{search_type}_{group_type}/{approach}_peptide_openprot_subset.png",
+            "results/figures/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
             approach=["classic", "groupwalk", "groupwise"],
             search_type=["ClosedSearch", "OpenSearch"],
             group_type=["MassShift", "PTM"]
         ),
         # To generate the protein-level FDP figures for each databases
         #"results/figures/protein_fdp.svg"
+        "results/peptide_level/all_stats.csv",
+        "results/peptide_level/all_subsets_stats.csv",
+        "results/peptides_level/common_vs_unique.csv"
+
 
 
 rule get_peptide_uniqueness:
@@ -241,8 +245,9 @@ rule plot_peptide_fdp:
     input:
         fdp=get_fdp_files,
     output:
-        avg_fdp="results/figures/{search_type}_{group_type}/{approach}_peptide_fdp.png",
+        avg_fdp="results/figures/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
         qc="qc/figures/{search_type}_{group_type}_{approach}_peptide_fdp.pdf",
+        stats_csv="results/peptide_level/{search_type}_{group_type}/{approach}_stats.csv"
     params:
         pxd=config["pride_ids"],
         databases=config["db_names"],
@@ -259,8 +264,9 @@ rule plot_peptide_subset_fdp:
     input:
         fdp=get_subset_fdp_files,
     output:
-        avg_fdp="results/figures/{search_type}_{group_type}/{approach}_peptide_openprot_subset.png",
+        avg_fdp="results/figures/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
         qc="qc/figures/{search_type}_{group_type}_{approach}_peptide_openprot_subset.pdf",
+        stats_csv="results/peptide_level/{search_type}_{group_type}/{approach}_stats_subset.csv"
     params:
         pxd=config["pride_ids"],
         databases=config["db_names"],
@@ -278,6 +284,7 @@ rule plot_protein_fdp:
         fdp=get_protein_files,
     output:
         avg_fdp="results/figures/protein_fdp.svg",
+
         qc="qc/figures/protein_fdp.pdf",
     params:
         samples=config["pride_ids"],  # Sample name for each pride_id,
@@ -287,23 +294,42 @@ rule plot_protein_fdp:
     script:
         "workflow/scripts/plot_protein_fdp.py"
 
+rule group_stats_csv:
+  """ Merge all the stats of a given search_type, group_type and approach
+      combination. """
+  input:
+      stats_csv=expand(
+          "results/peptide_level/{search_type}_{group_type}/{approach}_stats.csv",
+          search_type=["ClosedSearch", "OpenSearch"],
+          group_type=['MassShift', "PTM"],
+          approach=["classic", "groupwise", "groupwalk"],
+      )
+  output:
+      merged_csv="results/peptide_level/all_stats.csv"
+  script:
+      "workflow/scripts/concat_csv.py"
 
-# rule plot_grouped_peptides_openprot_fdp:
-#     """ With the OpenProt results, plot the averaged FDP across samples for both
-#         peptide and protein levels with the groupwalk and groupwise FDR approach.
-#         Instead of one column for each database, make one column for each
-#         of following categories: all identified elements (peptides or proteins),
-#         canonical elements, and non-canonical elements. """
-#     input:
-#         fdp=get_grouped_fdp,
-#     output:
-#         avg_fdp="results/figures/{approach}_open_fdp.svg",
-#     params:
-#         qc="qc/figures/{approach}_open_fdp.pdf",
-#         samples=config["pride_ids"],
-#     wildcard_constraints:
-#         approach="group(walk|wise)_peptide",
-#     conda:
-#         "envs/python.yaml"
-#     script:
-#         "workflow/scripts/plot_grouped_open_fdp.py"
+rule group_subset_stats_csv:
+    """ Merge all the stats of subsets of a given search_type, group_type and approach
+        combination. """
+    input:
+        stats_csv=expand(
+            "results/peptide_level/{search_type}_{group_type}/{approach}_stats_subset.csv",
+            search_type=["ClosedSearch", "OpenSearch"],
+            group_type=['MassShift', "PTM"],
+            approach=["classic", "groupwise", "groupwalk"],
+        )
+    output:
+        merged_csv="results/peptide_level/all_subsets_stats.csv"
+    script:
+        "workflow/scripts/concat_csv.py"
+
+rule compare_common_vs_unique:
+    """ In the OpenProt subsets check how many common and unique peptides are
+        identified at 1% FDR. """
+    input:
+        merged_csv="results/peptide_level/all_stats.csv"
+    output:
+        count="results/peptides_level/common_vs_unique.csv"
+    script:
+        "workflow/scripts/compare_common_vs_unique.py"

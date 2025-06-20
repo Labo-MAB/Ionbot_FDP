@@ -6,20 +6,22 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
-from utils import plot_fdp
+from utils import plot_fdp, get_stats
 
 
 INFILES = snakemake.input["fdp"]
 AVG_FDP = snakemake.output["avg_fdp"]
 QC = snakemake.output["qc"]
+STATS_CSV = snakemake.output["stats_csv"]
 PXD = list(snakemake.params["pxd"].keys())
 DB = list(snakemake.params["databases"].keys())
-
+APPROACH = snakemake.wildcards["approach"]
+GROUP_TYPE = snakemake.wildcards["group_type"]
+SEARCH_TYPE = snakemake.wildcards["search_type"]
 
 run_results = defaultdict(lambda: defaultdict(lambda: defaultdict(pd.DataFrame)))
 
 # Extract data
-# pat = re.compile(rf'(?<=fdp-{DB}-).*(?=\.csv)')
 for pxd in PXD:
     for db in DB:
         # Get all files for the given PXD and DB
@@ -44,10 +46,12 @@ db_mapper = {"canon": "SwissProt", "trembl": "Trembl", "open": "OpenProt"}
 
 fig, axes = plt.subplots(len(PXD), len(DB), figsize=(5 * len(DB), 5 * len(PXD)))
 
+# List to hold the stats at 1% FDR for each database-dataset. Will be concat later
+stats_series = []
+
 # Plot average FDP for all PXD and DB combinations
 for i, pxd in enumerate(PXD):
     for j, db in enumerate(DB):
-        print(pxd, ",", db)
         master_df = (
             pd.concat(run_results[pxd][db].values())
             .sort_values("q_value")
@@ -60,7 +64,7 @@ for i, pxd in enumerate(PXD):
         add_xlabel = True if i == len(PXD) - 1 else False
         add_ylabel = True if j == 0 else False
 
-        plot_fdp(
+        stats = plot_fdp(
             master_df,
             title=title,
             row_title=row_title,
@@ -71,8 +75,21 @@ for i, pxd in enumerate(PXD):
             axe=ax,
         )
 
-ax.legend(loc="lower center", bbox_to_anchor=(-0.5, -0.3), ncol=3)
+        # Update stats list
+        stats.update({"database": db, "dataset": pxd})
+        stats_series.append(pd.Series(stats))
+
+ax.legend(loc="lower center", bbox_to_anchor=(-0.5, -0.2), ncol=3)
 fig.savefig(AVG_FDP)
+
+# Concat all stats in a df and save to csv
+stats_df = pd.concat(stats_series, axis=1).transpose()
+stats_df["search_type"] = SEARCH_TYPE
+stats_df["group_type"] = GROUP_TYPE
+stats_df["approach"] = APPROACH
+
+with open(STATS_CSV, "w") as f:
+    stats_df.to_csv(f)
 
 # Plot FDP for each individual run:
 with PdfPages(QC) as pdf:

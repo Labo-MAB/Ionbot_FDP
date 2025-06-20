@@ -9,14 +9,17 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
-from utils import plot_fdp
+from utils import plot_fdp, get_stats
 
 
 INFILES = snakemake.input["fdp"]
 AVG_FDP = snakemake.output["avg_fdp"]
 QC = snakemake.output["qc"]
+STATS_CSV = snakemake.output["stats_csv"]
 PXD = list(snakemake.params["pxd"].keys())
 APPROACH = snakemake.wildcards["approach"]
+GROUP_TYPE = snakemake.wildcards["group_type"]
+SEARCH_TYPE = snakemake.wildcards["search_type"]
 
 groups = ["common", "unique_canonical", "unique_noncanonical"]
 
@@ -48,6 +51,9 @@ group_mapper = {
 }
 fig, axes = plt.subplots(len(PXD), len(groups), figsize=(5 * len(groups), 5 * len(PXD)))
 
+# List to hold the stats at 1% FDR for each database-dataset. Will be concat later
+stats_series = []
+
 # Plot average FDP for all PXD and groups combinations
 for i, pxd in enumerate(PXD):
     for j, group in enumerate(groups):
@@ -63,7 +69,7 @@ for i, pxd in enumerate(PXD):
         add_xlabel = True if i == len(PXD) - 1 else False
         add_ylabel = True if j == 0 else False
 
-        plot_fdp(
+        stats = plot_fdp(
             master_df,
             title=title,
             row_title=row_title,
@@ -74,10 +80,23 @@ for i, pxd in enumerate(PXD):
             axe=ax,
         )
 
+        # Update stats list
+        stats.update({"approach": APPROACH, "dataset": pxd, "subset": group})
+        stats_series.append(pd.Series(stats))
+
 title = APPROACH.replace("_", " ").capitalize() + " q-values"
 fig.suptitle(title, y=0.93, fontsize=20, fontweight="bold")
 ax.legend(loc="lower center", bbox_to_anchor=(-0.5, -0.2), ncol=3)
 fig.savefig(AVG_FDP)
+
+# Concat all stats in a df and save to csv
+stats_df = pd.concat(stats_series, axis=1).transpose()
+stats_df["search_type"] = SEARCH_TYPE
+stats_df["group_type"] = GROUP_TYPE
+stats_df["approach"] = APPROACH
+
+with open(STATS_CSV, "w") as f:
+    stats_df.to_csv(f)
 
 # Plot FDP for each individual run:
 with PdfPages(QC) as pdf:
