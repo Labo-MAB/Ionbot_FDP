@@ -1,6 +1,7 @@
 # Estimation of the False Discovery Proportion with Ionbot
 
 __Author__: Francis Bourassa
+
 __Email__: Francis.Bourassa@USherbrooke.ca
 
 ## Description
