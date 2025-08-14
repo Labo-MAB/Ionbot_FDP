@@ -5,37 +5,37 @@ databases:
 
 pride_ids:
   PXD002057:
-    - 130327_o2_01_hu_C1_2hr
-    - 130327_o2_02_hu_P1_2hr
-    - 130327_o2_03_hu_C2_2hr
-    - 130327_o2_04_hu_P2_2hr
-    - 130327_o2_05_hu_C3_2hr
-    - 130327_o2_06_hu_P3_2hr
+    - 130327_o2_01_hu_c1_2hr
+    - 130327_o2_02_hu_p1_2hr
+    - 130327_o2_03_hu_c2_2hr
+    - 130327_o2_04_hu_p2_2hr
+    - 130327_o2_05_hu_c3_2hr
+    - 130327_o2_06_hu_p3_2hr
   PXD014258:
-    - Sample-BT474
-    - Sample-MCF
-    - SampleHela
+    - esc-hf-sample-bt474
+    - esc-hf-sample-mcf
+    - esc-hf-samplehela
   PXD005833:
-    - AM7
-    - AM8
-    - AM9
-    - AM10
-    - AM11
-    - AM12
-    - AM13
-    - AM14
-    - AM15
-    - AM16
-    - AM17
-    - AM18
-    - AM19
-    - AM20
-    - AM21
+    - am7
+    - am8
+    - am9
+    - am10
+    - am11
+    - am12
+    - am13
+    - am14
+    - am15
+    - am16
+    - am17
+    - am18
+    - am19
+    - am20
+    - am21
   
 db_names:
   canon: Human_2023_01_canonical
   trembl: Human_2023_01_trembl
-  open: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
+  openprot: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
 
 plot_script:
   all_groupwalk_peptide: plot_classic_peptide_fdp.py
@@ -46,4 +46,4 @@ plot_script:
   # noncanonical_groupwise_peptide: plot_grouped_peptide_fdp.py
 
 path:
-  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.3/fdrbench-0.0.3.jar
+  fdrbench: /project/def-marie87/vvshazia/FDRBench/fdrbench-0.0.3/fdrbench-0.0.3.jar

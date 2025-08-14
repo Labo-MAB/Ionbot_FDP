@@ -21,7 +21,7 @@ APPROACH = snakemake.wildcards["approach"]
 GROUP_TYPE = snakemake.wildcards["group_type"]
 SEARCH_TYPE = snakemake.wildcards["search_type"]
 
-groups = ["common", "unique_canonical", "unique_noncanonical"]
+groups = ["canonical", "noncanonical"]
 
 run_results = defaultdict(lambda: defaultdict(lambda: defaultdict(pd.DataFrame)))
 
@@ -45,9 +45,8 @@ for pxd in PXD:
                 run_results[pxd][group][run_name] = df
 
 group_mapper = {
-    "common": "Common peptides",
-    "unique_canonical": "Unique canonical peptides",
-    "unique_noncanonical": "Unique non-canonical peptides",
+    "canonical": "Peptides of canonical proteins",
+    "noncanonical": "Non-canonical peptides",
 }
 fig, axes = plt.subplots(len(PXD), len(groups), figsize=(5 * len(groups), 5 * len(PXD)))
 

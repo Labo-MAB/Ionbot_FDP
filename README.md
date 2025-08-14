@@ -4,9 +4,13 @@ __Author__: Francis Bourassa
 
 __Email__: Francis.Bourassa@USherbrooke.ca
 
+__Adapted by__: Valeriia Vasylieva
+
+__Email__: Valeriia.Vasylieva2@USherbrooke.ca
+
 ## Description
 
-This repository contains all the scripts used to estimate the FDP with [FDRBench](https://github.com/Noble-Lab/FDRBench) at the peptide-level and protein-level.
+This repository contains all the scripts used to estimate the FDP with [FDRBench](https://github.com/Noble-Lab/FDRBench) at the peptide-level.
 
 ## Dependancies
 
@@ -19,7 +23,7 @@ To run this pipeline, one would need the following software:
 
 ## Input files
 
-All data have been uploaded on OneDrive [here](TODO: add updated link). If the link is broken, you can write to the email adress mentionned above to receive a new one.
+All data have been uploaded on XXX [here](TODO: add updated link).
 
 ## Running the pipeline
 
@@ -35,4 +39,4 @@ Because multiple FDRBench instances can be simultaneously called by snakemake an
 
 All entrapment databases were generated with FDRbench by shuffling the target sequences. The peptide-level databases were digested by FDRBench using trypsin as enzyme and by keeping only peptides longer than 6 and shorter than 31 a.a. and with a maximum of 2 miscleavages. Only one entrapment sequence was generated for each target sequence (r=1).
 
-The FDP was calculated both at the peptide- and protein-level with FDRBench. For the plots, all curves were obtained by averaging the FDP across dataset's samples using a rolling window of 250 values. The wide band on the plots were obtained by calculting the standard deviation across samples with a rollowing window of 250 values.
+The FDP was calculated at the peptide-level with FDRBench. For the plots, all curves were obtained by averaging the FDP across dataset's samples using a rolling window of 250 values. The wide band on the plots were obtained by calculting the standard deviation across samples with a rollowing window of 250 values.

@@ -42,7 +42,7 @@ for pxd in PXD:
 
 
 # Map file's db names to the ones used in the plots
-db_mapper = {"canon": "SwissProt", "trembl": "Trembl", "open": "OpenProt"}
+db_mapper = {"canon": "SwissProt", "trembl": "Trembl", "openprot": "OpenProt"}
 
 fig, axes = plt.subplots(len(PXD), len(DB), figsize=(5 * len(DB), 5 * len(PXD)))
 

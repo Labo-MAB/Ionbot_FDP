@@ -1,12 +1,14 @@
 """
-This pipeline estimate the False Discovery Proportion with FDRbench on Ionbot
-ms runs. For each FDR approach (classic, groupwalk, groupwise), the pipeline will
+This pipeline estimate the False Discovery Proportion with FDRbench on TPP and FragPipe
+ms runs. For each FDR approach (classic, groupwise), the pipeline will
 generate a figures that compare the FDP across different databases and datasets.
 For Openprot, one additional figure will be generated to compare the FDP across
-different peptide subsets (i.e. common, unique canonical and unique non-canonical
+different peptide subsets (i.e. canonical and non-canonical
 peptide).
 
-Note, this pipeline uses a modified version of FDRbench 
+Note, this pipeline uses a modified version of FDRbench (???)
+
+snakemake --cores all --use-conda --resources mem_gb=15
 """
 
 import os
@@ -15,15 +17,15 @@ import os
 configfile: "config/config.yaml"
 
 
-include: "workflow/rules/generate_entrapment_db.smk"
+#include: "workflow/rules/generate_entrapment_db.smk"
 
 
 def get_fdp_files(wc):
     """
     Get the FDP files for the following wildcards.
-    search_type: ClosedSearch | OpenSearch
-    groupe_type: MassShift | PTM
-    approach: classic | groupwalk | groupwise
+    search_type: TPP | FragPipe
+    groupe_type: PTM
+    approach: classic | groupwise
     """
     files = []
     for pride_id in config["pride_ids"]:
@@ -34,26 +36,26 @@ def get_fdp_files(wc):
                     )
     return files
 
-def get_protein_files(wc):
-    """ Get the FDP files for the given fdr approach. If consider_replicate is True,
-        file names will also contains the replicate number/letter. """
-    files = []
-    for pride_id in config["pride_ids"]:
-        for basename in config["pride_ids"][pride_id]:
-            for database in config["db_names"]:
-                files.append(
-                    f"results/proteins/{pride_id}/{database}/{basename}_fdp.csv"
-                )
-
-    return files
+#def get_protein_files(wc):
+#    """ Get the FDP files for the given fdr approach. If consider_replicate is True,
+#        file names will also contains the replicate number/letter. """
+#    files = []
+#    for pride_id in config["pride_ids"]:
+#        for basename in config["pride_ids"][pride_id]:
+#            for database in config["db_names"]:
+#                files.append(
+#                    f"results/proteins/{pride_id}/{database}/{basename}_fdp.csv"
+#                )
+#
+#    return files
 
 def get_subset_fdp_files(wc):
     files = []
-    subsets = ['common', 'unique_canonical', 'unique_noncanonical']
+    subsets = ['canonical', 'noncanonical']
     for pride_id in config["pride_ids"]:
         for sample in config["pride_ids"][pride_id]:
             files.extend([
-                f"results/peptide_level/{wc.search_type}_{wc.group_type}/{pride_id}-open/{wc.approach}/subsets/{subset}_{sample}_fdp.csv"
+                f"results/peptide_level/{wc.search_type}_{wc.group_type}/{pride_id}-openprot/{wc.approach}/subsets/{subset}_{sample}_fdp.csv"
                 for subset in subsets
             ])
     return files
@@ -70,50 +72,50 @@ rule all:
         # To generate the peptide-level FDP figures
         expand(
             "results/figures/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
-            approach=["classic", "groupwalk", "groupwise"],
-            search_type=["ClosedSearch", "OpenSearch"],
-            group_type=["MassShift", "PTM"]
+            approach=["classic", "groupwise"],
+            search_type=["TPP", "FragPipe"],
+            group_type=["PTM"]
         ),
         # To generate the peptide-level FDP figures for OpenProt and peptide subsets
         expand(
             "results/figures/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
-            approach=["classic", "groupwalk", "groupwise"],
-            search_type=["ClosedSearch", "OpenSearch"],
-            group_type=["MassShift", "PTM"]
+            approach=["classic", "groupwise"],
+            search_type=["TPP", "FragPipe"],
+            group_type=["PTM"]
         ),
         # To generate the protein-level FDP figures for each databases
         #"results/figures/protein_fdp.svg"
         "results/peptide_level/all_stats.csv",
         "results/peptide_level/all_subsets_stats.csv",
-        "results/peptides_level/common_vs_unique.csv"
+        #"results/peptides_level/common_vs_unique.csv"
 
 
 
-rule get_peptide_uniqueness:
-    """ Digestion each of the fasta file and check which peptides are uniques. """
-    input:
-        fasta="data/fasta/{database}.fasta",
-    output:
-        degeneracy="data/fasta/{database}_degeneracy.tsv",
-    resources:
-        mem_gb=8,
-    script:
-        "workflow/scripts/get_peptide_uniqueness.py"
+#rule get_peptide_uniqueness:
+#    """ Digestion each of the fasta file and check which peptides are uniques. """
+#    input:
+#        fasta="data/fasta/{database}.fasta",
+#    output:
+#        degeneracy="data/fasta/{database}_degeneracy.tsv",
+#    resources:
+#        mem_gb=8,
+#    script:
+#        "workflow/scripts/get_peptide_uniqueness.py"
 
 
 rule filter_peptide_csv:
     """ Split csv into the different q-value methods and format the data into tsv
         to make it compatible with FDRbench. For the runs with OpenProt, also
-        split data into common, unique canonical, and unique non-canonical peptides
+        split data into canonical and non-canonical peptides
         categories. """
     input:
-        ionbot="data/runs/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{sample}.csv",
-        degeneracy=lambda wc:f'data/fasta/{config["db_names"][wc.database]}_degeneracy.tsv',
+        engine="data/runs/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{database}-{sample}_prep.csv",
+        #degeneracy=lambda wc:f'data/fasta/{config["db_names"][wc.database]}_degeneracy.tsv',
         pairs=lambda wc: f"data/entrapment/peptide_{config['db_names'][wc.database]}.txt",
     output:
         expand(
             "results/peptide_level/{{search_type}}_{{group_type}}/{{pride_id}}-{{database}}/{approach}/{{sample}}.tsv",
-            approach=["classic", "groupwalk", "groupwise"]
+            approach=["classic", "groupwise"]
         )
     params:
         # Directory use to generate output path in script
@@ -128,37 +130,36 @@ rule filter_peptide_csv:
 
 rule filter_peptide_subset_csv:
     """ For each tsv of identified peptides with OpenProt, split the data into
-        multiple files based on the peptide subset (common, unique canonical, and
-        unique non-canonical) and on the FDR approach (classical, groupwalk and
+        multiple files based on the peptide subset (canonical, non-canonical) and on the FDR approach (classical,
         groupwise). """
     input:
-        ionbot="data/runs/peptide_level/{search_type}_{group_type}/{pride_id}-open/{sample}.csv",
-        degeneracy=f'data/fasta/{config["db_names"]['open']}_degeneracy.tsv',
-        pairs=f"data/entrapment/peptide_{config['db_names']['open']}.txt",
+        engine="data/runs/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/openprot-{sample}_prep.csv",
+        #degeneracy=f'data/fasta/{config["db_names"]['openprot']}_degeneracy.tsv',
+        pairs=f"data/entrapment/peptide_{config['db_names']['openprot']}.txt",
     output:
         expand(
-            "results/peptide_level/{{search_type}}_{{group_type}}/{{pride_id}}-open/{approach}/subsets/{subset}_{{sample}}.tsv",
-            approach=["classic", "groupwalk", "groupwise"],
-            subset=["common", "unique_canonical", "unique_noncanonical"]
+            "results/peptide_level/{{search_type}}_{{group_type}}/{{pride_id}}-openprot/{approach}/subsets/{subset}_{{sample}}.tsv",
+            approach=["classic", "groupwise"],
+            subset=["canonical", "noncanonical"]
         )
     params:
-        outdir="results/peptide_level/{search_type}_{group_type}/{pride_id}-open/",
+        outdir="results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/",
     resources:
         mem_gb=8,
     script:
         "workflow/scripts/filter_peptide_subset_csv.py"
 
 
-rule filter_protein_csv:
-    " Reformat csv of identified peptide to make it compatible with FDRbench"
-    input:
-        csv="data/runs/proteins/{pride_id}-Prot-{database}/{run_id}-entrap-prot-{database}/ionbot.first.proteins.csv",
-    output:
-        tsv=temp("results/proteins/{pride_id}/{database}/{run_id}.tsv"),
-    wildcard_constraints:
-        database="|".join(config["db_names"].keys()),
-    script:
-        "workflow/scripts/filter_protein_csv.py"
+#rule filter_protein_csv:
+#    " Reformat csv of identified peptide to make it compatible with FDRbench"
+#    input:
+#        csv="data/runs/proteins/{pride_id}-Prot-{database}/{run_id}-entrap-prot-{database}/ionbot.first.proteins.csv",
+#    output:
+#        tsv=temp("results/proteins/{pride_id}/{database}/{run_id}.tsv"),
+#    wildcard_constraints:
+#        database="|".join(config["db_names"].keys()),
+#    script:
+#        "workflow/scripts/filter_protein_csv.py"
 
 
 rule calculate_peptide_fdp:
@@ -172,7 +173,7 @@ rule calculate_peptide_fdp:
         fdrbench=config["path"]["fdrbench"],
     wildcard_constraints:
         database="|".join(config["db_names"].keys()),
-        approach="|".join(["classic", "groupwalk", "groupwise"]),
+        approach="|".join(["classic", "groupwise"]),
         sample="[A-Za-z0-9\-_]*" # Else it matches parent folder name
     resources:
         mem_gb=10,
@@ -194,10 +195,10 @@ rule calculate_subset_peptide_fdp:
           cases, we create empty files to not break the workflow.
     """
     input:
-        tsv="results/peptide_level/{search_type}_{group_type}/{pride_id}-open/{approach}/subsets/{subset}_{sample}.tsv",
-        pairs=f"data/entrapment/peptide_{config['db_names']['open']}.txt",
+        tsv="results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}.tsv",
+        pairs=f"data/entrapment/peptide_{config['db_names']['openprot']}.txt",
     output:
-        fdp="results/peptide_level/{search_type}_{group_type}/{pride_id}-open/{approach}/subsets/{subset}_{sample}_fdp.csv",
+        fdp="results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}_fdp.csv",
     params:
         fdrbench=config["path"]["fdrbench"],
         fdp_header="peptide,q_value,score,combined_fdp,n_t,n_p,paired_fdp,n_p_t_s,n_p_s_t,vt,lower_bound_fdp"
@@ -220,22 +221,22 @@ rule calculate_subset_peptide_fdp:
         """
 
 
-rule calculate_protein_fdp:
-    " Calculate the protein-level FDP for the classic FDR approach. "
-    input:
-        tsv="results/proteins/{pride_id}/{database}/{run_id}.tsv",
-    output:
-        fdp="results/proteins/{pride_id}/{database}/{run_id}_fdp.csv",
-    params:
-        config["path"]["fdrbench"],
-    resources:
-        mem_gb=10,
-    shell:
-        "java -jar {params} PXD"
-        "-i {input.tsv} "
-        "-level protein "
-        "-o {output.fdp} "
-        '-score "q_value:0"'
+#rule calculate_protein_fdp:
+#    " Calculate the protein-level FDP for the classic FDR approach. "
+#    input:
+#        tsv="results/proteins/{pride_id}/{database}/{run_id}.tsv",
+#    output:
+#        fdp="results/proteins/{pride_id}/{database}/{run_id}_fdp.csv",
+#    params:
+#        config["path"]["fdrbench"],
+#    resources:
+#        mem_gb=10,
+#    shell:
+#        "java -jar {params} PXD"
+#        "-i {input.tsv} "
+#        "-level protein "
+#        "-o {output.fdp} "
+#        '-score "q_value:0"'
 
 
 rule plot_peptide_fdp:
@@ -259,8 +260,8 @@ rule plot_peptide_fdp:
 
 rule plot_peptide_subset_fdp:
     """ Plot the averaged FDP across samples for peptide level. Each column
-        represents a different subset of peptides (common, unique canonical and 
-        unique non-canonical) and each row a different dataset. """
+        represents a different subset of peptides (canonical and 
+        non-canonical) and each row a different dataset. """
     input:
         fdp=get_subset_fdp_files,
     output:
@@ -276,23 +277,23 @@ rule plot_peptide_subset_fdp:
         "workflow/scripts/plot_openprot_subset_fdp.py"
 
 
-rule plot_protein_fdp:
-    """ Plot the averaged FDP across samples for protein level. Each column
-        represents a different database and each row a different dataset Also
-        produc a QC figure to check the FDP figure for all indididual samples."""
-    input:
-        fdp=get_protein_files,
-    output:
-        avg_fdp="results/figures/protein_fdp.svg",
-
-        qc="qc/figures/protein_fdp.pdf",
-    params:
-        samples=config["pride_ids"],  # Sample name for each pride_id,
-        databases=config["db_names"],
-    conda:
-        "envs/python.yaml"
-    script:
-        "workflow/scripts/plot_protein_fdp.py"
+#rule plot_protein_fdp:
+#    """ Plot the averaged FDP across samples for protein level. Each column
+#        represents a different database and each row a different dataset Also
+#        produc a QC figure to check the FDP figure for all indididual samples."""
+#    input:
+#        fdp=get_protein_files,
+#    output:
+#        avg_fdp="results/figures/protein_fdp.svg",
+#
+#        qc="qc/figures/protein_fdp.pdf",
+#    params:
+#        samples=config["pride_ids"],  # Sample name for each pride_id,
+#        databases=config["db_names"],
+#    conda:
+#        "envs/python.yaml"
+#    script:
+#        "workflow/scripts/plot_protein_fdp.py"
 
 rule group_stats_csv:
   """ Merge all the stats of a given search_type, group_type and approach
@@ -300,9 +301,9 @@ rule group_stats_csv:
   input:
       stats_csv=expand(
           "results/peptide_level/{search_type}_{group_type}/{approach}_stats.csv",
-          search_type=["ClosedSearch", "OpenSearch"],
-          group_type=['MassShift', "PTM"],
-          approach=["classic", "groupwise", "groupwalk"],
+          search_type=["TPP", "FragPipe"],
+          group_type=["PTM"],
+          approach=["classic", "groupwise"],
       )
   output:
       merged_csv="results/peptide_level/all_stats.csv"
@@ -315,21 +316,21 @@ rule group_subset_stats_csv:
     input:
         stats_csv=expand(
             "results/peptide_level/{search_type}_{group_type}/{approach}_stats_subset.csv",
-            search_type=["ClosedSearch", "OpenSearch"],
-            group_type=['MassShift', "PTM"],
-            approach=["classic", "groupwise", "groupwalk"],
+            search_type=["TPP", "FragPipe"],
+            group_type=["PTM"],
+            approach=["classic", "groupwise"],
         )
     output:
         merged_csv="results/peptide_level/all_subsets_stats.csv"
     script:
         "workflow/scripts/concat_csv.py"
 
-rule compare_common_vs_unique:
-    """ In the OpenProt subsets check how many common and unique peptides are
-        identified at 1% FDR. """
-    input:
-        merged_csv="results/peptide_level/all_stats.csv"
-    output:
-        count="results/peptides_level/common_vs_unique.csv"
-    script:
-        "workflow/scripts/compare_common_vs_unique.py"
+#rule compare_common_vs_unique:
+#    """ In the OpenProt subsets check how many common and unique peptides are
+#        identified at 1% FDR. """
+#    input:
+#        merged_csv="results/peptide_level/all_stats.csv"
+#    output:
+#        count="results/peptides_level/common_vs_unique.csv"
+#    script:
+#        "workflow/scripts/compare_common_vs_unique.py"
