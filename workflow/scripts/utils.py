@@ -5,7 +5,9 @@ datasets and databases.
 
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
-
+import re
+import seaborn as sns
+import pandas as pd
 
 # Size of the rolling window used in average_runs() and get_std_bound()
 ROLLING_WINDOW = 250
@@ -22,6 +24,8 @@ COLORS = {
     },
 }
 
+#Colors used for plot_subsets_n()
+COLORS_SUB=['#fb8500','#8ecae6']
 
 def average_runs(df):
     """Use a rolling window to average the FDP metrics across all runs of the
@@ -164,3 +168,83 @@ def plot_fdp(
         ax.set_title(title, fontsize=18, weight="bold")
 
     return stats
+
+def identify_subset(string, subsets):
+    """
+    Identify which subset from the list appears in the given string.
+
+    Parameters:
+        string (str): The string to search in.
+        subsets (list of str): List of subset names to look for.
+
+    Returns:
+        str or None: The matched subset name, or None if no match.
+    """
+    pattern = re.compile("|".join(subsets))
+    match = pattern.search(string)
+    return match.group() if match else None
+
+def plot_comb_summary(data,id_vars,value_vars,n_row,n_col,suptitle,colum_cat,sharey):
+    """
+    Plot summary of distribution of FDP on FDR 1% cutoff across parameter combinations.
+    """
+    data=data.melt(id_vars=id_vars, value_vars=value_vars)
+    fig, axes = plt.subplots(n_row,n_col,sharex=True,sharey=sharey,figsize=(9,4))
+    fig.suptitle(suptitle)
+    palette={value_vars[0]:COLORS["lower"]["line"],value_vars[1]:COLORS["paired"]["line"]}
+    for i,search_type in enumerate(data.search_type.unique()):
+        for j,colum_cat_ in enumerate(data[colum_cat].unique()):
+            group=data.groupby(["search_type",colum_cat]).get_group((search_type,colum_cat_))
+            sns.lineplot(ax=axes[i,j],data=group, x="approach", y="value", hue="variable", style="group_type", 
+                         markers=True,err_style="bars", errorbar=("se", 2), palette=palette, legend=True if j==2 and i==0 else False)
+            sns.despine()
+            axes[i,j].axhline(y=1, color='dimgrey', linestyle='--',linewidth=1)
+            axes[i,j].set_title(f"{search_type} {colum_cat_}")
+            axes[i,j].set_ylabel("Estimated FDP")
+            axes[i,j].set_xlabel("Filtering approach")
+
+def plot_subsets_n(data,suptitle):
+    """
+    Plot number of identifications of each subset in each search_group, and approach combination. Identifications are summed across samples/datasets.
+    """
+    #sum datasest
+    data=pd.DataFrame(data.groupby(['search_group', 'approach','subset'])['Total discoveries'].apply(sum)).reset_index()
+    # Compute percentages per bar
+    data['percent'] = data.groupby(['search_group', 'approach'])['Total discoveries'].transform(lambda x: x / x.sum() * 100)
+    # Pivot for stacked bar plotting
+    pivoted = data.pivot_table(index=['search_group', 'approach'], columns='subset', values=['Total discoveries', 'percent'], fill_value=0)
+    # Prepare data for plotting
+    search_groups = data['search_group'].unique()
+    group_order = data['subset'].unique()
+    colors = ['#fb8500','#8ecae6']
+    
+    fig, axes = plt.subplots(1, len(search_groups), figsize=(12, 3), sharey=True)
+    fig.suptitle(suptitle)
+    
+    for ax, search_group in zip(axes, search_groups):
+        #if "MassShift" in search_group: continue
+        bar_data = pivoted.loc[search_group]
+        bottom = [0] * len(bar_data)
+    
+        for i, group in enumerate(group_order):
+            abs_vals = bar_data[('Total discoveries', group)]
+            perc_vals = bar_data[('percent', group)]
+            bars = ax.bar(bar_data.index, perc_vals, bottom=bottom, label=group, color=COLORS_SUB[i])
+            sns.despine()
+            # Annotate each subbar
+            for j, (p, c, btm) in enumerate(zip(perc_vals, abs_vals, bottom)):
+                #if p > 5:  # avoid cluttering small slices
+                ax.text(j, btm + p / 2, f"{int(c)}\n({round(p,2)}%)", ha='center', va='center', fontsize=9, color='black')
+            # Update bottom for stacking
+            bottom = [btm + p for btm, p in zip(bottom, perc_vals)]
+    
+        ax.set_title(search_group)
+        ax.set_ylim(0, 100)
+        ax.set_ylabel('Percent')
+        ax.set_xlabel('Subset')
+        ax.set_xticks(range(len(bar_data)))
+        ax.set_xticklabels(bar_data.index)
+    
+    # Legend and layout
+    axes[1].legend(title='Group Type', bbox_to_anchor=(1.05, 1), loc='upper left')
+    plt.tight_layout()

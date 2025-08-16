@@ -16,3 +16,4 @@
 - nr: add is_unique column not through dictionary looping but dataframe merge
 - done: add sorting of .csv files prior to saving as .tsv (just in case)
 - add to rules selecting best FDR threshold for 1% FDP (if not available, show min FDR value).
+- done: add rule for stats on non-smoothed (no rolling window) data

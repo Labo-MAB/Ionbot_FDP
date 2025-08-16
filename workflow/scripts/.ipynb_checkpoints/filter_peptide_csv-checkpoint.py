@@ -7,6 +7,10 @@ import warnings
 import pandas as pd
 import numpy as np
 
+import ast
+import re
+import warnings
+
 # Ignore pandas DtypeWarning
 warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
 
@@ -24,6 +28,7 @@ with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
     #df = df[df["database"] == "T"]  # Drop out decoy peptides
     #df = df[df["leadprot"] != "contaminant"] # Remove contaminant
     df = df.groupby("peptide", as_index=False).first()  # Remove duplicates (work on peptide level). Peptide score has to correspond to highest PSM score. As PSMs are prior sorted by fval/q-value - it works. (Does it?)
+    df = df.sort_values('fval',ascending=False)
 
 with open(PAIRS, "r", encoding="utf-8") as f:
     pairs = pd.read_csv(f, sep="\t")
@@ -52,8 +57,60 @@ with open(PAIRS, "r", encoding="utf-8") as f:
 identified_peptides = df.peptide.unique()
 matching = np.intersect1d(identified_peptides, pairs.sequence.unique())
 missing = np.setdiff1d(identified_peptides, matching)
+
 if missing.size > 0:
-    raise ValueError("Not all identified peptides found in pairs file")
+    warnings.warn(
+            f"Not all identified peptides found in pairs file: {missing.size} are missing. Possibly L->I substitution problem"
+        )
+    
+    tmp=df[(df.peptide.isin(missing))]
+    
+    # Parse protein lists
+    tmp["protein"] = tmp.protein.apply(ast.literal_eval)
+    
+    # Build regex match function (I ↔ L tolerance)
+    def find_headers(peptide, strings):
+        if "I" not in peptide:
+            return [peptide]
+        pattern = "".join("[IL]" if c == "I" else c for c in peptide)
+        regex = re.compile(f"^{pattern}$")
+        return [s for s in strings if regex.match(s)]
+    
+    # Apply header matching
+    tmp["closest_header"] = tmp.apply(
+        lambda r: find_headers(r.peptide, r.get("proteins", r.protein)), axis=1
+    )
+    
+    # Check for duplicates
+    n_double = (tmp["closest_header"].str.len() != 1).sum()
+    if n_double:
+        pct = round(n_double / len(df) * 100, 2)
+        warnings.warn(
+            f"Duplicated headers: more than 1 closest header while correcting L->I mapping for {n_double} peptides"
+        )
+        warnings.warn(
+            f"Risk of altered FDR: keeping first header out of duplicated headers for {pct}% peptides"
+        )
+    
+    # Select first header
+    tmp["selected_header"] = tmp["closest_header"].str[0]
+    
+    # Merge and correct peptides
+    df = df.merge(tmp[["peptide", "selected_header"]], on="peptide", how="left")
+    df["corrected_peptide"] = df["selected_header"].where(
+        df["selected_header"].apply(lambda x: isinstance(x, str)),
+        df["peptide"]
+    )
+    
+    # Final sanity check
+    if (df["peptide"] != df["corrected_peptide"]).sum() != len(tmp):
+        raise ValueError("Not all corrected peptides were substituted")
+    
+    identified_peptides = df.corrected_peptide.unique()
+    matching = np.intersect1d(identified_peptides, pairs.sequence.unique())
+    missing = np.setdiff1d(identified_peptides, matching)
+    if missing.size > 0:
+        raise ValueError("Not all identified peptides found in pairs file even after L->I correction")
 
 
 ## Add column that mention which peptide are unique
@@ -76,6 +133,7 @@ for approach, q_col in q_values_names.items():
     # Save all peptide identified with given approach
     outfile = os.path.join(OUTDIR, approach, SAMPLE + ".tsv")
     with open(outfile, "w", encoding="utf-8") as f:
-        tmp_df = df[["peptide", q_col, "fval"]]
+        peptide_col="peptide" if not "corrected_peptide" in df.columns.tolist() else "corrected_peptide"
+        tmp_df = df[[peptide_col, q_col, "fval"]]
         tmp_df.columns = ["peptide", "q_value", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)

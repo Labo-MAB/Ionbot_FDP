@@ -87,7 +87,13 @@ rule all:
         #"results/figures/protein_fdp.svg"
         "results/peptide_level/all_stats.csv",
         "results/peptide_level/all_subsets_stats.csv",
-        #"results/peptides_level/common_vs_unique.csv"
+        #"results/peptides_level/common_vs_unique.csv",
+        "results/peptide_level/all_nonsmoothed_bysample_stats.csv",
+        "results/peptide_level/all_nonsmoothed_bysample_stats_subsets.csv",
+        # To visualise FDP across parameters combinations
+        "results/figures/all_nonsmoothed_bysample_stats.svg",
+        "results/figures/all_nonsmoothed_bysample_stats_subsets.svg",
+        "results/figures/all_nonsmoothed_bysample_stats_subsets_n.svg"
 
 
 
@@ -334,3 +340,82 @@ rule group_subset_stats_csv:
 #        count="results/peptides_level/common_vs_unique.csv"
 #    script:
 #        "workflow/scripts/compare_common_vs_unique.py"
+
+
+rule get_nonsmoothed_bysample_stats:
+    """ Summarise data of a given search_type, group_type and approach
+      combination without smoothing the data. """
+    input:
+        fdp=lambda wc: [
+            f"results/peptide_level/{wc.search_type}_{wc.group_type}/{wc.pride_id}-{wc.database}/{wc.approach}/{sample}_fdp.csv"
+            for sample in config["pride_ids"][wc.pride_id]
+        ]
+    output:
+        stats_csv="results/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv"
+    conda:
+        "envs/python.yaml"
+    script:
+        "workflow/scripts/summarise_nonsmoothed_fdp.py"
+
+rule group_nonsmoothed_bysample_stats:
+    input:
+        stats_csv=expand(
+                "results/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv",
+                search_type=config["search_type"],
+                group_type=config["group_type"],
+                approach=config["approach"],
+                pride_id=config["pride_ids"],
+                database=config["db_names"],
+        )
+    output:
+        merged_csv="results/peptide_level/all_nonsmoothed_bysample_stats.csv"
+    script:
+        "workflow/scripts/concat_csv.py"
+
+rule get_subset_nonsmoothed_bysample_stats:
+    """ Summarise data of a given search_type, group_type, approach and subset in OpenProt
+      combination without smoothing the data. """
+    input:
+        fdp=lambda wc: [
+            f"results/peptide_level/{wc.search_type}_{wc.group_type}/{wc.pride_id}-openprot/{wc.approach}/subsets/{wc.subset}_{sample}_fdp.csv"
+            for sample in config["pride_ids"][wc.pride_id]
+        ] #for subset in config["subset"]
+    output:
+        stats_csv="results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv"
+    conda:
+        "envs/python.yaml"
+    script:
+        "workflow/scripts/summarise_nonsmoothed_fdp.py"
+
+rule group_subset_nonsmoothed_bysample_stats:
+    input:
+        stats_csv=expand(
+                "results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv",
+                search_type=config["search_type"],
+                group_type=config["group_type"],
+                approach=config["approach"],
+                pride_id=config["pride_ids"],
+                subset=config["subset"],
+        )
+    output:
+        merged_csv="results/peptide_level/all_nonsmoothed_bysample_stats_subsets.csv"
+    script:
+        "workflow/scripts/concat_csv.py"
+
+rule plot_combinations_summary:
+    """Plot FDP and percentage of subsets total discoveries of a given search_type, group_type, approach and subset combination for FDR 1% threshold. """
+    input:
+        fdp_db="results/peptide_level/all_nonsmoothed_bysample_stats.csv",
+        fdp_sub="results/peptide_level/all_nonsmoothed_bysample_stats_subsets.csv"
+    output:
+        sum_db="results/figures/all_nonsmoothed_bysample_stats.svg",
+        sum_sub="results/figures/all_nonsmoothed_bysample_stats_subsets.svg",
+        sum_sub_n="results/figures/all_nonsmoothed_bysample_stats_subsets_n.svg"
+    params:
+        custom_order_db=config["db_names"],
+        custom_order_sub=config["subset"],
+        custom_order_sg=[f"{s}_{g}" for s in config["search_type"] for g in config["group_type"]]
+    conda:
+        "envs/python.yaml"
+    script:
+        "workflow/scripts/plot_combinations_summary.py"
