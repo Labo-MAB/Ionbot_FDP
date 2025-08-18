@@ -419,3 +419,18 @@ rule plot_combinations_summary:
         "envs/python.yaml"
     script:
         "workflow/scripts/plot_combinations_summary.py"
+
+rule get_noncanonical_groupwise_qvalue_thresholds:
+    input:
+        merged_csv="results/peptide_level/all_nonsmoothed_bysample_stats_subsets.csv",
+        input_dir="results/peptide_level/"
+    output:
+        thresholds_csv="results/peptide_level/noncanonical_groupwise_qvalue_thresholds.csv",
+        thresholds_svg="results/figures/noncanonical_groupwise_qvalue_thresholds.svg"
+    params:
+        filter={"subset":"noncanonical","approach":"groupwise"},
+        custom_order_search=config["search_type"]
+    conda:
+        "envs/python.yaml"
+    script:
+        "workflow/scripts/get_qval_threshold.py"

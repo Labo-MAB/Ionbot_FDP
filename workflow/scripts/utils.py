@@ -8,6 +8,7 @@ import matplotlib.ticker as mtick
 import re
 import seaborn as sns
 import pandas as pd
+import numpy as np
 
 # Size of the rolling window used in average_runs() and get_std_bound()
 ROLLING_WINDOW = 250
@@ -216,7 +217,6 @@ def plot_subsets_n(data,suptitle):
     # Prepare data for plotting
     search_groups = data['search_group'].unique()
     group_order = data['subset'].unique()
-    colors = ['#fb8500','#8ecae6']
     
     fig, axes = plt.subplots(1, len(search_groups), figsize=(12, 3), sharey=True)
     fig.suptitle(suptitle)
@@ -248,3 +248,57 @@ def plot_subsets_n(data,suptitle):
     # Legend and layout
     axes[1].legend(title='Group Type', bbox_to_anchor=(1.05, 1), loc='upper left')
     plt.tight_layout()
+
+def get_q_vertical(df,FDP_THRESH):
+    """Select highest q-value, lower which there are no identifications with FDP >= FDP_THRESH %"""
+    fdp_horizon=100; i=1; q_vertical=np.nan
+    while i<len(df) and fdp_horizon>FDP_THRESH:
+        fdp_horizon=df.iloc[:-i].paired_fdp.max()
+        q_vertical=df.iloc[:-i].q_value.max()
+        i+=1 
+    return q_vertical
+
+def get_q_fdp_firstids(df):
+    """Find the paired FDP of first identification"""
+    #For datasets, where there is no identifications with FDP<5% 
+    return df.paired_fdp.iloc[0]
+
+def plot_qval_thresholds(data,suptitle):
+    """Plot selected q-value and coresponding FDP for samples/datasets."""
+    # Force order
+    order = list(data.search_type.unique())
+    groups = sorted(data.groupby("search_type"), key=lambda g: order.index(g[0]))
+    
+    fig, axes = plt.subplots(
+        nrows=1, ncols=len(groups), figsize=(6 * len(groups), 4), sharex=True, sharey=True
+    )
+    fig.suptitle(suptitle) #if no subset - all
+    
+    if len(groups) == 1:  # if only one group, axes is not iterable
+        axes = [axes]
+    
+    for ax, (search_type, group) in zip(axes, groups):
+        x = group.q_sel.to_numpy()
+        y = group.q_sel_fdp.to_numpy()
+    
+        ax.scatter(x, y, s=3, zorder=3)
+    
+        # Lines
+        ax.axhline(5, color="red", linestyle="-", label="FDP 5%", zorder=2)
+        ax.axvline(5, color="red", linestyle="--", label="q-value 5%", zorder=2)
+    
+        # Fill quadrants
+        xlim = ax.get_xlim()
+        ylim = ax.get_ylim()
+        ax.fill_between([xlim[0], 5], ylim[0], 5, color="green", alpha=0.1)
+        ax.fill_between([5, xlim[1]], ylim[0], 5, color="yellow", alpha=0.1)
+        ax.fill_between([xlim[0], xlim[1]], 5, ylim[1], color="orange", alpha=0.1)
+    
+        #ax.set_xlim(0, 100)  # limit x axis
+        ax.set_ylabel("Corresponding FDP")
+        ax.set_xlabel("Selected q-value threshold (FDP < 1% or smallest FDP)")
+        ax.set_title(search_type)
+        ax.legend(loc="upper left")
+        
+    plt.tight_layout()
+    plt.show()
