@@ -21,7 +21,7 @@ configfile: "config/config.yaml"
 results_peptide_dir = os.path.join(config["results_dir"], config["results_subdirs"]["peptide_level"])
 results_figures_dir = os.path.join(config["results_dir"], config["results_subdirs"]["figures"])
 data_runs_peptide_dir = os.path.join(config["data_dir"], config["data_subdirs"]["runs_peptide"])
-data_entrapment_dir = os.path.join(config["data_dir"], config["data_subdirs"]["entrapment"])
+data_entrapment_dir = os.path.join(config["entrapment"])
 qc_figures_dir = config["qc_figures"]
 
 def get_fdp_files(wc):
