@@ -19,6 +19,12 @@ configfile: "config/config.yaml"
 
 #include: "workflow/rules/generate_entrapment_db.smk"
 
+#directories
+results_peptide_dir = os.path.join(config["results_dir"], config["results_subdirs"]["peptide_level"])
+results_figures_dir = os.path.join(config["results_dir"], config["results_subdirs"]["figures"])
+data_runs_peptide_dir = os.path.join(config["data_dir"], config["data_subdirs"]["runs_peptide"])
+data_entrapment_dir = os.path.join(config["data_dir"], config["data_subdirs"]["entrapment"])
+qc_figures_dir = config["qc_figures"]
 
 def get_fdp_files(wc):
     """
@@ -32,7 +38,7 @@ def get_fdp_files(wc):
         for sample in config["pride_ids"][pride_id]:
             for database in config["db_names"]:
                 files.append(
-                    f"results/peptide_level/{wc.search_type}_{wc.group_type}/{pride_id}-{database}/{wc.approach}/{sample}_fdp.csv"
+                    f"{results_peptide_dir}/{wc.search_type}_{wc.group_type}/{pride_id}-{database}/{wc.approach}/{sample}_fdp.csv"
                     )
     return files
 
@@ -51,11 +57,11 @@ def get_fdp_files(wc):
 
 def get_subset_fdp_files(wc):
     files = []
-    subsets = ['canonical', 'noncanonical']
+    subsets = config["subset"]
     for pride_id in config["pride_ids"]:
         for sample in config["pride_ids"][pride_id]:
             files.extend([
-                f"results/peptide_level/{wc.search_type}_{wc.group_type}/{pride_id}-openprot/{wc.approach}/subsets/{subset}_{sample}_fdp.csv"
+                f"{results_peptide_dir}/{wc.search_type}_{wc.group_type}/{pride_id}-openprot/{wc.approach}/subsets/{subset}_{sample}_fdp.csv"
                 for subset in subsets
             ])
     return files
@@ -71,29 +77,29 @@ rule all:
         # ),
         # To generate the peptide-level FDP figures
         expand(
-            "results/figures/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
-            approach=["classic", "groupwise"],
-            search_type=["TPP", "FragPipe"],
-            group_type=["PTM"]
+            f"{results_figures_dir}/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
+            approach=config["approach"],
+            search_type=config["search_type"],
+            group_type=config["group_type"],
         ),
         # To generate the peptide-level FDP figures for OpenProt and peptide subsets
         expand(
-            "results/figures/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
-            approach=["classic", "groupwise"],
-            search_type=["TPP", "FragPipe"],
-            group_type=["PTM"]
+            "{results_figures_dir}/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
+            approach=config["approach"],
+            search_type=config["search_type"],
+            group_type=config["group_type"],
         ),
         # To generate the protein-level FDP figures for each databases
         #"results/figures/protein_fdp.svg"
-        "results/peptide_level/all_stats.csv",
-        "results/peptide_level/all_subsets_stats.csv",
+        f"{results_peptide_dir}/all_stats.csv",
+        f"{results_peptide_dir}/all_subsets_stats.csv",
         #"results/peptides_level/common_vs_unique.csv",
-        "results/peptide_level/all_nonsmoothed_bysample_stats.csv",
-        "results/peptide_level/all_nonsmoothed_bysample_stats_subsets.csv",
+        f"{results_peptide_dir}/all_nonsmoothed_bysample_stats.csv",
+        f"{results_peptide_dir}/all_nonsmoothed_bysample_stats_subsets.csv",
         # To visualise FDP across parameters combinations
-        "results/figures/all_nonsmoothed_bysample_stats.svg",
-        "results/figures/all_nonsmoothed_bysample_stats_subsets.svg",
-        "results/figures/all_nonsmoothed_bysample_stats_subsets_n.svg"
+        f"{results_figures_dir}/all_nonsmoothed_bysample_stats.svg",
+        f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets.svg",
+        f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets_n.svg"
 
 
 
@@ -115,17 +121,17 @@ rule filter_peptide_csv:
         split data into canonical and non-canonical peptides
         categories. """
     input:
-        engine="data/runs/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{database}-{sample}_prep.csv",
+        engine= data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{database}-{sample}_prep.csv",
         #degeneracy=lambda wc:f'data/fasta/{config["db_names"][wc.database]}_degeneracy.tsv',
-        pairs=lambda wc: f"data/entrapment/peptide_{config['db_names'][wc.database]}.txt",
+        pairs=lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt",
     output:
         expand(
-            "results/peptide_level/{{search_type}}_{{group_type}}/{{pride_id}}-{{database}}/{approach}/{{sample}}.tsv",
-            approach=["classic", "groupwise"]
+            results_peptide_dir + "/{{search_type}}_{{group_type}}/{{pride_id}}-{{database}}/{approach}/{{sample}}.tsv",
+            approach=config["approach"]
         )
     params:
         # Directory use to generate output path in script
-        outdir="results/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/",
+        outdir= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/",
     wildcard_constraints:
         pride_id="PXD[0-9]{6}",
     resources:
@@ -139,17 +145,17 @@ rule filter_peptide_subset_csv:
         multiple files based on the peptide subset (canonical, non-canonical) and on the FDR approach (classical,
         groupwise). """
     input:
-        engine="data/runs/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/openprot-{sample}_prep.csv",
+        engine= data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/openprot-{sample}_prep.csv",
         #degeneracy=f'data/fasta/{config["db_names"]['openprot']}_degeneracy.tsv',
-        pairs=f"data/entrapment/peptide_{config['db_names']['openprot']}.txt",
+        pairs=f"{data_entrapment_dir}/peptide_{config['db_names']['openprot']}.txt",
     output:
         expand(
-            "results/peptide_level/{{search_type}}_{{group_type}}/{{pride_id}}-openprot/{approach}/subsets/{subset}_{{sample}}.tsv",
-            approach=["classic", "groupwise"],
-            subset=["canonical", "noncanonical"]
+            results_peptide_dir + "/{{search_type}}_{{group_type}}/{{pride_id}}-openprot/{approach}/subsets/{subset}_{{sample}}.tsv",
+            approach=config["approach"],
+            subset=config["subset"]
         )
     params:
-        outdir="results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/",
+        outdir= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/",
     resources:
         mem_gb=8,
     script:
@@ -171,15 +177,15 @@ rule filter_peptide_subset_csv:
 rule calculate_peptide_fdp:
     " Calculate the peptide-level FDP. Ignore the "
     input:
-        tsv="results/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{approach}/{sample}.tsv",
-        pairs=lambda wc: f"data/entrapment/peptide_{config['db_names'][wc.database]}.txt",
+        tsv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/{sample}.tsv",
+        pairs=lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt",
     output:
-        fdp="results/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{approach}/{sample}_fdp.csv"
+        fdp= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/{sample}_fdp.csv"
     params:
         fdrbench=config["path"]["fdrbench"],
     wildcard_constraints:
         database="|".join(config["db_names"].keys()),
-        approach="|".join(["classic", "groupwise"]),
+        approach="|".join(config["approach"]),
         sample="[A-Za-z0-9\-_]*" # Else it matches parent folder name
     resources:
         mem_gb=10,
@@ -201,10 +207,10 @@ rule calculate_subset_peptide_fdp:
           cases, we create empty files to not break the workflow.
     """
     input:
-        tsv="results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}.tsv",
-        pairs=f"data/entrapment/peptide_{config['db_names']['openprot']}.txt",
+        tsv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}.tsv",
+        pairs=f"{data_entrapment_dir}/peptide_{config['db_names']['openprot']}.txt",
     output:
-        fdp="results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}_fdp.csv",
+        fdp= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}_fdp.csv",
     params:
         fdrbench=config["path"]["fdrbench"],
         fdp_header="peptide,q_value,score,combined_fdp,n_t,n_p,paired_fdp,n_p_t_s,n_p_s_t,vt,lower_bound_fdp"
@@ -252,9 +258,9 @@ rule plot_peptide_fdp:
     input:
         fdp=get_fdp_files,
     output:
-        avg_fdp="results/figures/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
-        qc="qc/figures/{search_type}_{group_type}_{approach}_peptide_fdp.pdf",
-        stats_csv="results/peptide_level/{search_type}_{group_type}/{approach}_stats.csv"
+        avg_fdp= results_figures_dir + "/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
+        qc= qc_figures_dir + "/{search_type}_{group_type}_{approach}_peptide_fdp.pdf",
+        stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{approach}_stats.csv"
     params:
         pxd=config["pride_ids"],
         databases=config["db_names"],
@@ -271,9 +277,9 @@ rule plot_peptide_subset_fdp:
     input:
         fdp=get_subset_fdp_files,
     output:
-        avg_fdp="results/figures/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
-        qc="qc/figures/{search_type}_{group_type}_{approach}_peptide_openprot_subset.pdf",
-        stats_csv="results/peptide_level/{search_type}_{group_type}/{approach}_stats_subset.csv"
+        avg_fdp= results_figures_dir + "/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
+        qc= qc_figures_dir + "/{search_type}_{group_type}_{approach}_peptide_openprot_subset.pdf",
+        stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{approach}_stats_subset.csv"
     params:
         pxd=config["pride_ids"],
         databases=config["db_names"],
@@ -306,13 +312,13 @@ rule group_stats_csv:
       combination. """
   input:
       stats_csv=expand(
-          "results/peptide_level/{search_type}_{group_type}/{approach}_stats.csv",
-          search_type=["TPP", "FragPipe"],
-          group_type=["PTM"],
-          approach=["classic", "groupwise"],
+          results_peptide_dir + "/{search_type}_{group_type}/{approach}_stats.csv",
+          search_type = config["search_type"],
+          group_type = config["group_type"],
+          approach = config["approach"],
       )
   output:
-      merged_csv="results/peptide_level/all_stats.csv"
+      merged_csv= results_peptide_dir + "/all_stats.csv"
   script:
       "workflow/scripts/concat_csv.py"
 
@@ -321,13 +327,13 @@ rule group_subset_stats_csv:
         combination. """
     input:
         stats_csv=expand(
-            "results/peptide_level/{search_type}_{group_type}/{approach}_stats_subset.csv",
-            search_type=["TPP", "FragPipe"],
-            group_type=["PTM"],
-            approach=["classic", "groupwise"],
+            results_peptide_dir + "/{search_type}_{group_type}/{approach}_stats_subset.csv",
+            search_type = config["search_type"],
+            group_type = config["group_type"],
+            approach = config["approach"],
         )
     output:
-        merged_csv="results/peptide_level/all_subsets_stats.csv"
+        merged_csv= results_peptide_dir + "/all_subsets_stats.csv"
     script:
         "workflow/scripts/concat_csv.py"
 
@@ -347,11 +353,11 @@ rule get_nonsmoothed_bysample_stats:
       combination without smoothing the data. """
     input:
         fdp=lambda wc: [
-            f"results/peptide_level/{wc.search_type}_{wc.group_type}/{wc.pride_id}-{wc.database}/{wc.approach}/{sample}_fdp.csv"
+             results_peptide_dir + f"/{wc.search_type}_{wc.group_type}/{wc.pride_id}-{wc.database}/{wc.approach}/{sample}_fdp.csv"
             for sample in config["pride_ids"][wc.pride_id]
         ]
     output:
-        stats_csv="results/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv"
+        stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv"
     conda:
         "envs/python.yaml"
     script:
@@ -360,7 +366,7 @@ rule get_nonsmoothed_bysample_stats:
 rule group_nonsmoothed_bysample_stats:
     input:
         stats_csv=expand(
-                "results/peptide_level/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv",
+                results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv",
                 search_type=config["search_type"],
                 group_type=config["group_type"],
                 approach=config["approach"],
@@ -368,7 +374,7 @@ rule group_nonsmoothed_bysample_stats:
                 database=config["db_names"],
         )
     output:
-        merged_csv="results/peptide_level/all_nonsmoothed_bysample_stats.csv"
+        merged_csv= results_peptide_dir + "/all_nonsmoothed_bysample_stats.csv"
     script:
         "workflow/scripts/concat_csv.py"
 
@@ -377,11 +383,11 @@ rule get_subset_nonsmoothed_bysample_stats:
       combination without smoothing the data. """
     input:
         fdp=lambda wc: [
-            f"results/peptide_level/{wc.search_type}_{wc.group_type}/{wc.pride_id}-openprot/{wc.approach}/subsets/{wc.subset}_{sample}_fdp.csv"
+            results_peptide_dir + f"/{wc.search_type}_{wc.group_type}/{wc.pride_id}-openprot/{wc.approach}/subsets/{wc.subset}_{sample}_fdp.csv"
             for sample in config["pride_ids"][wc.pride_id]
-        ] #for subset in config["subset"]
+        ]
     output:
-        stats_csv="results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv"
+        stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv"
     conda:
         "envs/python.yaml"
     script:
@@ -390,7 +396,7 @@ rule get_subset_nonsmoothed_bysample_stats:
 rule group_subset_nonsmoothed_bysample_stats:
     input:
         stats_csv=expand(
-                "results/peptide_level/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv",
+                results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv",
                 search_type=config["search_type"],
                 group_type=config["group_type"],
                 approach=config["approach"],
@@ -398,19 +404,19 @@ rule group_subset_nonsmoothed_bysample_stats:
                 subset=config["subset"],
         )
     output:
-        merged_csv="results/peptide_level/all_nonsmoothed_bysample_stats_subsets.csv"
+        merged_csv= results_peptide_dir + "/all_nonsmoothed_bysample_stats_subsets.csv"
     script:
         "workflow/scripts/concat_csv.py"
 
 rule plot_combinations_summary:
     """Plot FDP and percentage of subsets total discoveries of a given search_type, group_type, approach and subset combination for FDR 1% threshold. """
     input:
-        fdp_db="results/peptide_level/all_nonsmoothed_bysample_stats.csv",
-        fdp_sub="results/peptide_level/all_nonsmoothed_bysample_stats_subsets.csv"
+        fdp_db = results_peptide_dir + "/all_nonsmoothed_bysample_stats.csv",
+        fdp_sub = results_peptide_dir + "/all_nonsmoothed_bysample_stats_subsets.csv"
     output:
-        sum_db="results/figures/all_nonsmoothed_bysample_stats.svg",
-        sum_sub="results/figures/all_nonsmoothed_bysample_stats_subsets.svg",
-        sum_sub_n="results/figures/all_nonsmoothed_bysample_stats_subsets_n.svg"
+        sum_db = results_figures_dir + "/all_nonsmoothed_bysample_stats.svg",
+        sum_sub = results_figures_dir + "/all_nonsmoothed_bysample_stats_subsets.svg",
+        sum_sub_n = results_figures_dir + "/all_nonsmoothed_bysample_stats_subsets_n.svg"
     params:
         custom_order_db=config["db_names"],
         custom_order_sub=config["subset"],
@@ -422,11 +428,11 @@ rule plot_combinations_summary:
 
 rule get_noncanonical_groupwise_qvalue_thresholds:
     input:
-        merged_csv="results/peptide_level/all_nonsmoothed_bysample_stats_subsets.csv",
-        input_dir="results/peptide_level/"
+        merged_csv = results_peptide_dir + "/all_nonsmoothed_bysample_stats_subsets.csv",
+        input_dir = results_peptide_dir
     output:
-        thresholds_csv="results/peptide_level/noncanonical_groupwise_qvalue_thresholds.csv",
-        thresholds_svg="results/figures/noncanonical_groupwise_qvalue_thresholds.svg"
+        thresholds_csv = results_peptide_dir + "/noncanonical_groupwise_qvalue_thresholds.csv",
+        thresholds_svg = results_figures_dir + "/noncanonical_groupwise_qvalue_thresholds.svg"
     params:
         filter={"subset":"noncanonical","approach":"groupwise"},
         custom_order_search=config["search_type"]

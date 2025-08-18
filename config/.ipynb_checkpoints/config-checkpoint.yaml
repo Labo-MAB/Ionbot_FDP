@@ -52,6 +52,17 @@ subset:
     - canonical
     - noncanonical
 
+data_dir: data
+data_subdirs:
+    runs_peptide: runs/peptide_level
+    fasta: fasta
+    entrapment: entrapment
+results_dir: results
+results_subdirs:
+    figures: figures
+    peptide_level: peptide_level
+    
+
 plot_script:
   all_groupwalk_peptide: plot_classic_peptide_fdp.py
   # canonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
