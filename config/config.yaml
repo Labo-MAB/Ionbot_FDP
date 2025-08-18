@@ -1,6 +1,4 @@
 databases:
-  - Human_2023_01_canonical.fasta
-  - Human_2023_01_trembl.fasta
   - openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.fasta
 
 pride_ids:
@@ -33,9 +31,46 @@ pride_ids:
     - AM21
   
 db_names:
-  canon: Human_2023_01_canonical
-  trembl: Human_2023_01_trembl
   open: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
+
+approach:
+    - classic
+    - groupwalk
+    - groupwise
+
+group_type:
+    - PTM
+    - MassShift
+
+search_type:
+    - ClosedSearch
+    - OpenSearch
+
+subset:
+    - canonical
+    - noncanonical
+
+data_dir: IonbotData_rerun_subset/data
+
+
+data_subdirs:
+    runs_peptide: runs/peptide_level
+    fasta: fasta
+
+    
+entrapment: data/entrapment
+
+    
+results_dir: IonbotData_rerun_subset/results
+
+
+results_subdirs:
+    figures: figures
+    peptide_level: peptide_level
+
+    
+qc_figures: IonbotData_rerun_subset/qc/figures
+    
 
 plot_script:
   all_groupwalk_peptide: plot_classic_peptide_fdp.py
@@ -46,4 +81,4 @@ plot_script:
   # noncanonical_groupwise_peptide: plot_grouped_peptide_fdp.py
 
 path:
-  fdrbench: ~/Github/FDRBench/target/fdrbench-0.0.3/fdrbench-0.0.3.jar
+  fdrbench: /project/def-marie87/vvshazia/FDRBench/fdrbench-0.0.3/fdrbench-0.0.3.jar
