@@ -1,0 +1,303 @@
+"""
+This module contains functions used to plot the FDP metrics for the different
+datasets and databases.
+"""
+
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import re
+import seaborn as sns
+import pandas as pd
+import numpy as np
+
+
+# Size of the rolling window used in average_runs() and get_std_bound()
+ROLLING_WINDOW = 250
+
+# Colors used in plot_fdp()
+COLORS = {
+    "lower": {
+        "line": (139 / 255, 91 / 255, 143 / 255),
+        "between": (139 / 255, 91 / 255, 143 / 255, 0.35),
+    },
+    "paired": {
+        "line": (114 / 255, 182 / 255, 171 / 255),
+        "between": (114 / 255, 182 / 255, 171 / 255, 0.35),
+    },
+}
+
+
+def average_runs(df):
+    """Use a rolling window to average the FDP metrics across all runs of the
+    given dataset"""
+
+    # Make sure df is sorted
+    df = df.sort_values("q_value").reset_index()
+
+    cols = ["combined_fdp", "lower_bound_fdp", "paired_fdp", "q_value"]
+    averaged_df = df[cols].rolling(window=ROLLING_WINDOW).mean()
+    averaged_df["peptide"] = df.peptide
+    return averaged_df
+
+
+def get_std_bound(df):
+    """Use a rolling window to calculate the standard deviation of the FDP metrics
+    across all runs of the given dataset"""
+
+    # Make sure df is sorted
+    df = df.sort_values("q_value").reset_index()
+
+    # Get std
+    cols = ["combined_fdp", "lower_bound_fdp", "paired_fdp", "q_value"]
+    return df[cols].rolling(window=ROLLING_WINDOW).std()
+
+
+def get_stats(df, colname):
+    "Count the number of identified peptides or proteins at the 1% FDR"
+
+    # Number of peptides discovered at 1% FDR (no duplicate peptides)
+    idx = df.index[df["q_value"] < 1]
+    count = df[colname][idx].unique().shape[0]
+
+    if idx.size != 0:
+        stats = {
+            "Total discoveries": count,
+            "Lower bound": f"{df['lower_bound_fdp'][idx[-1]]:.2f}%",
+            "Paired method": f"{df['paired_fdp'][idx[-1]]:.2f}%",
+        }
+    else:
+        stats = {
+            "Total discoveries": count,
+            "Lower bound": "0.00%",
+            "Paired method": "0.00%",
+        }
+
+    return stats
+
+
+def plot_fdp(
+    df,
+    title="",
+    row_title=None,
+    plot_mean=False,
+    plot_std=False,
+    axe=None,
+    add_xlabel=True,
+    add_ylabel=True,
+    colname="peptide",
+):
+    "Plot the FDP metrics for the given dataframe"
+
+    if plot_std:
+        std = get_std_bound(df)  # plot std on raw df data (i.e. not averaged)
+    if plot_mean:
+        df = average_runs(df)
+
+    if axe is None:
+        fig, ax = plt.subplots(1, 1, figsize=(5, 5))
+    else:
+        ax = axe
+
+    stats = get_stats(df, colname)
+
+    # Plot results
+    ax.plot(
+        df["q_value"],
+        df["lower_bound_fdp"],
+        color=COLORS["lower"]["line"],
+        label="Lower Bound",
+    )
+    ax.plot(
+        df["q_value"],
+        df["paired_fdp"],
+        color=COLORS["paired"]["line"],
+        label="Paired method",
+    )
+    ax.set_ylim(0, 11)
+    ax.set_xlim(0, 10)
+
+    if plot_std:
+        if not plot_mean:
+            raise ValueError("plot_std requires plot_mean to be True")
+
+        ax.fill_between(
+            df["q_value"],
+            (df["paired_fdp"] + std["paired_fdp"] / 2),
+            (df["paired_fdp"] - std["paired_fdp"] / 2),
+            color=COLORS["paired"]["between"],
+        )
+
+        ax.fill_between(
+            df["q_value"],
+            (df["lower_bound_fdp"] + std["lower_bound_fdp"] / 2),
+            (df["lower_bound_fdp"] - std["lower_bound_fdp"] / 2),
+            color=COLORS["lower"]["between"],
+        )
+
+    # Remove top and right spines
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    ax.yaxis.set_major_formatter(mtick.PercentFormatter())
+    ax.xaxis.set_major_formatter(mtick.PercentFormatter())
+
+    if add_xlabel:
+        ax.set_xlabel("FDR threshold", fontsize=15)
+    if add_ylabel:
+        ax.set_ylabel("Estimated FDP", fontsize=15)
+
+    ax.axline((0, 0), slope=1, color="grey")
+    ax.axline((1, 0), (1, ax.get_ylim()[1]), color="grey", linestyle="--")
+
+    # Add stats to figure
+    txt = "\n".join([f"{k}: {v}" for k, v in stats.items()])
+    ax.text(1.15, 10.5, txt, va="top")
+
+    if row_title is not None:
+        ax.text(
+            11.5, 5, row_title, rotation=90, fontsize=18, weight="bold", va="center"
+        )
+
+    if axe is None:
+        if title is not None:
+            fig.suptitle(title)
+            fig.legend(loc="lower center", bbox_to_anchor=(0.5, -0.1), ncol=3)
+            return fig, ax
+
+    else:
+        ax.set_title(title, fontsize=18, weight="bold")
+
+    return stats
+
+def identify_subset(string, subsets):
+    """
+    Identify which subset from the list appears in the given string.
+
+    Parameters:
+        string (str): The string to search in.
+        subsets (list of str): List of subset names to look for.
+
+    Returns:
+        str or None: The matched subset name, or None if no match.
+    """
+    pattern = re.compile("|".join(subsets))
+    match = pattern.search(string)
+    return match.group() if match else None
+
+def plot_comb_summary(data,id_vars,value_vars,n_row,n_col,suptitle,colum_cat,sharey):
+    """
+    Plot summary of distribution of FDP on FDR 1% cutoff across parameter combinations.
+    """
+    data=data.melt(id_vars=id_vars, value_vars=value_vars)
+    fig, axes = plt.subplots(n_row,n_col,sharex=True,sharey=sharey,figsize=(9,4))
+    fig.suptitle(suptitle)
+    palette={value_vars[0]:COLORS["lower"]["line"],value_vars[1]:COLORS["paired"]["line"]}
+    for i,search_type in enumerate(data.search_type.unique()):
+        for j,colum_cat_ in enumerate(data[colum_cat].unique()):
+            group=data.groupby(["search_type",colum_cat]).get_group((search_type,colum_cat_))
+            sns.lineplot(ax=axes[i,j],data=group, x="approach", y="value", hue="variable", style="group_type", 
+                         markers=True,err_style="bars", errorbar=("se", 2), palette=palette, legend=True if j==2 and i==0 else False)
+            sns.despine()
+            axes[i,j].axhline(y=1, color='dimgrey', linestyle='--',linewidth=1)
+            axes[i,j].set_title(f"{search_type} {colum_cat_}")
+            axes[i,j].set_ylabel("Estimated FDP")
+            axes[i,j].set_xlabel("Filtering approach")
+
+def plot_subsets_n(data,suptitle):
+    """
+    Plot number of identifications of each subset in each search_group, and approach combination. Identifications are summed across samples/datasets.
+    """
+    #sum datasest
+    data=pd.DataFrame(data.groupby(['search_group', 'approach','subset'])['Total discoveries'].apply(sum)).reset_index()
+    # Compute percentages per bar
+    data['percent'] = data.groupby(['search_group', 'approach'])['Total discoveries'].transform(lambda x: x / x.sum() * 100)
+    # Pivot for stacked bar plotting
+    pivoted = data.pivot_table(index=['search_group', 'approach'], columns='subset', values=['Total discoveries', 'percent'], fill_value=0)
+    # Prepare data for plotting
+    search_groups = data['search_group'].unique()
+    group_order = data['subset'].unique()
+    
+    fig, axes = plt.subplots(1, len(search_groups), figsize=(12, 3), sharey=True)
+    fig.suptitle(suptitle)
+    
+    for ax, search_group in zip(axes, search_groups):
+        #if "MassShift" in search_group: continue
+        bar_data = pivoted.loc[search_group]
+        bottom = [0] * len(bar_data)
+    
+        for i, group in enumerate(group_order):
+            abs_vals = bar_data[('Total discoveries', group)]
+            perc_vals = bar_data[('percent', group)]
+            bars = ax.bar(bar_data.index, perc_vals, bottom=bottom, label=group, color=COLORS_SUB[i])
+            sns.despine()
+            # Annotate each subbar
+            for j, (p, c, btm) in enumerate(zip(perc_vals, abs_vals, bottom)):
+                #if p > 5:  # avoid cluttering small slices
+                ax.text(j, btm + p / 2, f"{int(c)}\n({round(p,2)}%)", ha='center', va='center', fontsize=9, color='black')
+            # Update bottom for stacking
+            bottom = [btm + p for btm, p in zip(bottom, perc_vals)]
+    
+        ax.set_title(search_group)
+        ax.set_ylim(0, 100)
+        ax.set_ylabel('Percent')
+        ax.set_xlabel('Subset')
+        ax.set_xticks(range(len(bar_data)))
+        ax.set_xticklabels(bar_data.index)
+    
+    # Legend and layout
+    axes[1].legend(title='Group Type', bbox_to_anchor=(1.05, 1), loc='upper left')
+    plt.tight_layout()
+
+def get_q_vertical(df,FDP_THRESH):
+    """Select highest q-value, lower which there are no identifications with FDP >= FDP_THRESH %"""
+    fdp_horizon=100; i=1; q_vertical=np.nan
+    while i<len(df) and fdp_horizon>FDP_THRESH:
+        fdp_horizon=df.iloc[:-i].paired_fdp.max()
+        q_vertical=df.iloc[:-i].q_value.max()
+        i+=1 
+    return q_vertical
+
+def get_q_fdp_firstids(df):
+    """Find the paired FDP of first identification"""
+    #For datasets, where there is no identifications with FDP<5% 
+    return df.paired_fdp.iloc[0]
+
+def plot_qval_thresholds(data,suptitle):
+    """Plot selected q-value and coresponding FDP for samples/datasets."""
+    # Force order
+    order = list(data.search_type.unique())
+    groups = sorted(data.groupby("search_type"), key=lambda g: order.index(g[0]))
+    
+    fig, axes = plt.subplots(
+        nrows=1, ncols=len(groups), figsize=(6 * len(groups), 4), sharex=True, sharey=True
+    )
+    fig.suptitle(suptitle) #if no subset - all
+    
+    if len(groups) == 1:  # if only one group, axes is not iterable
+        axes = [axes]
+    
+    for ax, (search_type, group) in zip(axes, groups):
+        x = group.q_sel.to_numpy()
+        y = group.q_sel_fdp.to_numpy()
+    
+        ax.scatter(x, y, s=3, zorder=3)
+    
+        # Lines
+        ax.axhline(5, color="red", linestyle="-", label="FDP 5%", zorder=2)
+        ax.axvline(5, color="red", linestyle="--", label="q-value 5%", zorder=2)
+    
+        # Fill quadrants
+        xlim = ax.get_xlim()
+        ylim = ax.get_ylim()
+        ax.fill_between([xlim[0], 5], ylim[0], 5, color="green", alpha=0.1)
+        ax.fill_between([5, xlim[1]], ylim[0], 5, color="yellow", alpha=0.1)
+        ax.fill_between([xlim[0], xlim[1]], 5, ylim[1], color="orange", alpha=0.1)
+    
+        #ax.set_xlim(0, 100)  # limit x axis
+        ax.set_ylabel("Corresponding FDP")
+        ax.set_xlabel("Selected q-value threshold (FDP < 1% or smallest FDP)")
+        ax.set_title(search_type)
+        ax.legend(loc="upper left")
+        
+    plt.tight_layout()
+    plt.show()

@@ -6,3 +6,4 @@ results/**
 .snakemake/
 junk/
 */__pycache__/
+IonbotData_rerun_subset/**

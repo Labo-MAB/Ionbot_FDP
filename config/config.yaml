@@ -70,7 +70,9 @@ results_subdirs:
 
     
 qc_figures: IonbotData_rerun_subset/qc/figures
-    
+
+#the FDRBench run done by Francis - take only non-subset results
+db_results_dir: /project/def-marie87/vvshazia/pride_reanalysis/analysis_on_groupwalk/ionbot_results_fdp/peptide_level
 
 plot_script:
   all_groupwalk_peptide: plot_classic_peptide_fdp.py

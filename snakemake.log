@@ -1,0 +1,811 @@
+Assuming unrestricted shared filesystem usage.
+host: ip40
+Building DAG of jobs...
+Your conda installation is not configured to use strict channel priorities. This is however important for having robust and correct environments (for details, see https://conda-forge.org/docs/user/tipsandtricks.html). Please consider to configure strict priorities by executing 'conda config --set channel_priority strict'.
+Using shell: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/bin/bash
+Provided cores: 62
+Rules claiming more threads will be scaled down.
+Provided resources: mem_gb=15
+Job stats:
+job                             count
+----------------------------  -------
+calculate_subset_peptide_fdp       20
+plot_peptide_subset_fdp            12
+total                              32
+
+Select jobs to execute...
+Execute 2 jobs...
+
+[Tue Aug 19 15:36:39 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwise/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwise/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwise/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwise/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwise/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwise/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/ClosedSearch_MassShift/groupwise_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/ClosedSearch_MassShift_groupwise_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/groupwise_stats_subset.csv
+    jobid: 538
+    reason: Forced execution
+    wildcards: search_type=ClosedSearch, group_type=MassShift, approach=groupwise
+    resources: tmpdir=/tmp
+[Tue Aug 19 15:36:39 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM13.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM13_fdp.csv
+    jobid: 193
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM13_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=PTM, pride_id=PXD005833, approach=classic, subset=canonical, sample=AM13
+    resources: tmpdir=/tmp, mem_gb=10
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 10320
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Select jobs to execute...
+[Tue Aug 19 15:36:45 2025]
+Finished jobid: 538 (Rule: plot_peptide_subset_fdp)
+1 of 33 steps (3%) done
+Use both q_value and q_value for ranking
+# of peptides: 10320
+The number of unique FDR values: 1859
+Processing 10000 matches
+Processing 8000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:37:10 2025]
+Finished jobid: 193 (Rule: calculate_subset_peptide_fdp)
+2 of 33 steps (6%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:37:10 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM10.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM10_fdp.csv
+    jobid: 40
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM10_fdp.csv
+    wildcards: search_type=ClosedSearch, group_type=PTM, pride_id=PXD005833, approach=classic, subset=noncanonical, sample=AM10
+    resources: tmpdir=/tmp, mem_gb=10
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 2254
+Select jobs to execute...
+Use both q_value and q_value for ranking
+# of peptides: 2254
+The number of unique FDR values: 1358
+Processing 2000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:37:43 2025]
+Finished jobid: 40 (Rule: calculate_subset_peptide_fdp)
+3 of 33 steps (9%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:37:43 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/classic/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/classic/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/classic/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/classic/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/classic/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/classic/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/ClosedSearch_PTM/classic_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/ClosedSearch_PTM_classic_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/classic_stats_subset.csv
+    jobid: 1
+    reason: Forced execution
+    wildcards: search_type=ClosedSearch, group_type=PTM, approach=classic
+    resources: tmpdir=/tmp
+[Tue Aug 19 15:37:43 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_01_hu_C1_2hr.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv
+    jobid: 637
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=MassShift, pride_id=PXD002057, approach=groupwise, subset=canonical_130327_o2_01_hu_C1, sample=2hr
+    resources: tmpdir=/tmp, mem_gb=10
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 6909
+Select jobs to execute...
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:37:49 2025]
+Finished jobid: 1 (Rule: plot_peptide_subset_fdp)
+4 of 33 steps (12%) done
+Use both q_value and q_value for ranking
+# of peptides: 6909
+The number of unique FDR values: 1341
+Processing 6000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:38:16 2025]
+Finished jobid: 637 (Rule: calculate_subset_peptide_fdp)
+5 of 33 steps (15%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:38:16 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM7.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM7_fdp.csv
+    jobid: 104
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM7_fdp.csv
+    wildcards: search_type=ClosedSearch, group_type=MassShift, pride_id=PXD005833, approach=classic, subset=noncanonical, sample=AM7
+    resources: tmpdir=/tmp, mem_gb=10
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+Select jobs to execute...
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 776
+Use both q_value and q_value for ranking
+# of peptides: 776
+The number of unique FDR values: 492
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:38:45 2025]
+Finished jobid: 104 (Rule: calculate_subset_peptide_fdp)
+6 of 33 steps (18%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:38:45 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM11.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM11_fdp.csv
+    jobid: 419
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM11_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=PTM, pride_id=PXD005833, approach=groupwalk, subset=noncanonical, sample=AM11
+    resources: tmpdir=/tmp, mem_gb=10
+[Tue Aug 19 15:38:45 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/classic/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/classic/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/classic/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/classic/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/classic/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/classic/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/ClosedSearch_MassShift/classic_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/ClosedSearch_MassShift_classic_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/classic_stats_subset.csv
+    jobid: 74
+    reason: Forced execution
+    wildcards: search_type=ClosedSearch, group_type=MassShift, approach=classic
+    resources: tmpdir=/tmp
+Select jobs to execute...
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 3093
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:38:51 2025]
+Finished jobid: 74 (Rule: plot_peptide_subset_fdp)
+7 of 33 steps (21%) done
+Use both q_value and q_value for ranking
+# of peptides: 3093
+The number of unique FDR values: 1479
+Processing 0 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:39:17 2025]
+Finished jobid: 419 (Rule: calculate_subset_peptide_fdp)
+8 of 33 steps (24%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:39:17 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_05_hu_C3_2hr.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv
+    jobid: 450
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=MassShift, pride_id=PXD002057, approach=groupwalk, subset=noncanonical_130327_o2_05_hu_C3, sample=2hr
+    resources: tmpdir=/tmp, mem_gb=10
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+Select jobs to execute...
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 3668
+Use both q_value and q_value for ranking
+# of peptides: 3668
+The number of unique FDR values: 1469
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:39:52 2025]
+Finished jobid: 450 (Rule: calculate_subset_peptide_fdp)
+9 of 33 steps (27%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:39:52 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwalk/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwalk/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwalk/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwalk/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwalk/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwalk/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/OpenSearch_MassShift/groupwalk_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/OpenSearch_MassShift_groupwalk_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/groupwalk_stats_subset.csv
+    jobid: 440
+    reason: Forced execution
+    wildcards: search_type=OpenSearch, group_type=MassShift, approach=groupwalk
+    resources: tmpdir=/tmp
+[Tue Aug 19 15:39:52 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_SampleHela.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_SampleHela_fdp.csv
+    jobid: 507
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_SampleHela_fdp.csv
+    wildcards: search_type=ClosedSearch, group_type=PTM, pride_id=PXD014258, approach=groupwise, subset=noncanonical, sample=SampleHela
+    resources: tmpdir=/tmp, mem_gb=10
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+Select jobs to execute...
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 4236
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:39:58 2025]
+Finished jobid: 440 (Rule: plot_peptide_subset_fdp)
+10 of 33 steps (30%) done
+Use both q_value and q_value for ranking
+# of peptides: 4236
+The number of unique FDR values: 592
+Processing 2000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:40:22 2025]
+Finished jobid: 507 (Rule: calculate_subset_peptide_fdp)
+11 of 33 steps (33%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:40:22 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_04_hu_P2_2hr.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv
+    jobid: 594
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=PTM, pride_id=PXD002057, approach=groupwise, subset=canonical_130327_o2_04_hu_P2, sample=2hr
+    resources: tmpdir=/tmp, mem_gb=10
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+Select jobs to execute...
+# of peptides: 8341
+Use both q_value and q_value for ranking
+# of peptides: 8341
+The number of unique FDR values: 1307
+Processing 6000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:40:57 2025]
+Finished jobid: 594 (Rule: calculate_subset_peptide_fdp)
+12 of 33 steps (36%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:40:57 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM21.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM21_fdp.csv
+    jobid: 219
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM21_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=PTM, pride_id=PXD005833, approach=classic, subset=noncanonical, sample=AM21
+    resources: tmpdir=/tmp, mem_gb=10
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+Select jobs to execute...
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 3026
+Use both q_value and q_value for ranking
+# of peptides: 3026
+The number of unique FDR values: 1817
+Processing 2000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:41:27 2025]
+Finished jobid: 219 (Rule: calculate_subset_peptide_fdp)
+13 of 33 steps (39%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:41:27 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_01_hu_C1_2hr.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv
+    jobid: 295
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv
+    wildcards: search_type=ClosedSearch, group_type=PTM, pride_id=PXD002057, approach=groupwalk, subset=noncanonical_130327_o2_01_hu_C1, sample=2hr
+    resources: tmpdir=/tmp, mem_gb=10
+Select jobs to execute...
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 2739
+Use both q_value and q_value for ranking
+# of peptides: 2739
+The number of unique FDR values: 876
+Processing 2000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:42:01 2025]
+Finished jobid: 295 (Rule: calculate_subset_peptide_fdp)
+14 of 33 steps (42%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:42:01 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM15.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM15_fdp.csv
+    jobid: 199
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM15_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=PTM, pride_id=PXD005833, approach=classic, subset=canonical, sample=AM15
+    resources: tmpdir=/tmp, mem_gb=10
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+Select jobs to execute...
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 9092
+Use both q_value and q_value for ranking
+# of peptides: 9092
+The number of unique FDR values: 1694
+Processing 8000 matches
+Processing 6000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:42:33 2025]
+Finished jobid: 199 (Rule: calculate_subset_peptide_fdp)
+15 of 33 steps (45%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:42:33 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM11.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM11_fdp.csv
+    jobid: 187
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM11_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=PTM, pride_id=PXD005833, approach=classic, subset=canonical, sample=AM11
+    resources: tmpdir=/tmp, mem_gb=10
+Select jobs to execute...
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 9353
+Use both q_value and q_value for ranking
+# of peptides: 9353
+The number of unique FDR values: 1724
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:43:05 2025]
+Finished jobid: 187 (Rule: calculate_subset_peptide_fdp)
+16 of 33 steps (48%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:43:05 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/canonical_Sample-MCF.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/canonical_Sample-MCF_fdp.csv
+    jobid: 504
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/canonical_Sample-MCF_fdp.csv
+    wildcards: search_type=ClosedSearch, group_type=PTM, pride_id=PXD014258, approach=groupwise, subset=canonical, sample=Sample-MCF
+    resources: tmpdir=/tmp, mem_gb=10
+[Tue Aug 19 15:43:05 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/classic/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/classic/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/classic/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/classic/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/classic/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/classic/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/classic/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/classic/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/OpenSearch_PTM/classic_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/OpenSearch_PTM_classic_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/classic_stats_subset.csv
+    jobid: 147
+    reason: Forced execution
+    wildcards: search_type=OpenSearch, group_type=PTM, approach=classic
+    resources: tmpdir=/tmp
+Select jobs to execute...
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 25949
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:43:12 2025]
+Finished jobid: 147 (Rule: plot_peptide_subset_fdp)
+17 of 33 steps (52%) done
+Use both q_value and q_value for ranking
+# of peptides: 25949
+The number of unique FDR values: 3277
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:43:38 2025]
+Finished jobid: 504 (Rule: calculate_subset_peptide_fdp)
+18 of 33 steps (55%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:43:38 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/ClosedSearch_PTM/groupwise_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/ClosedSearch_PTM_groupwise_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/groupwise_stats_subset.csv
+    jobid: 489
+    reason: Forced execution
+    wildcards: search_type=ClosedSearch, group_type=PTM, approach=groupwise
+    resources: tmpdir=/tmp
+[Tue Aug 19 15:43:38 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_02_hu_P1_2hr.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv
+    jobid: 639
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=MassShift, pride_id=PXD002057, approach=groupwise, subset=canonical_130327_o2_02_hu_P1, sample=2hr
+    resources: tmpdir=/tmp, mem_gb=10
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Select jobs to execute...
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 9060
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:43:44 2025]
+Finished jobid: 489 (Rule: plot_peptide_subset_fdp)
+19 of 33 steps (58%) done
+Use both q_value and q_value for ranking
+# of peptides: 9060
+The number of unique FDR values: 1094
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:44:11 2025]
+Finished jobid: 639 (Rule: calculate_subset_peptide_fdp)
+20 of 33 steps (61%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:44:11 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwise/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwise/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwise/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwise/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwise/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/groupwise/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/groupwise/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/OpenSearch_MassShift/groupwise_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/OpenSearch_MassShift_groupwise_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/groupwise_stats_subset.csv
+    jobid: 636
+    reason: Forced execution
+    wildcards: search_type=OpenSearch, group_type=MassShift, approach=groupwise
+    resources: tmpdir=/tmp
+[Tue Aug 19 15:44:11 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_06_hu_P3_2hr.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv
+    jobid: 304
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv
+    wildcards: search_type=ClosedSearch, group_type=PTM, pride_id=PXD002057, approach=groupwalk, subset=canonical_130327_o2_06_hu_P3, sample=2hr
+    resources: tmpdir=/tmp, mem_gb=10
+Select jobs to execute...
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 6125
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:44:18 2025]
+Finished jobid: 636 (Rule: plot_peptide_subset_fdp)
+21 of 33 steps (64%) done
+Use both q_value and q_value for ranking
+# of peptides: 6125
+The number of unique FDR values: 915
+Processing 6000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:44:44 2025]
+Finished jobid: 304 (Rule: calculate_subset_peptide_fdp)
+22 of 33 steps (67%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:44:44 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwalk/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwalk/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwalk/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwalk/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwalk/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD014258-open/groupwalk/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/ClosedSearch_PTM/groupwalk_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/ClosedSearch_PTM_groupwalk_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_PTM/groupwalk_stats_subset.csv
+    jobid: 293
+    reason: Forced execution
+    wildcards: search_type=ClosedSearch, group_type=PTM, approach=groupwalk
+    resources: tmpdir=/tmp
+[Tue Aug 19 15:44:44 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_05_hu_C3_2hr.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv
+    jobid: 597
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=PTM, pride_id=PXD002057, approach=groupwise, subset=noncanonical_130327_o2_05_hu_C3, sample=2hr
+    resources: tmpdir=/tmp, mem_gb=10
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Select jobs to execute...
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 3668
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:44:50 2025]
+Finished jobid: 293 (Rule: plot_peptide_subset_fdp)
+23 of 33 steps (70%) done
+Use both q_value and q_value for ranking
+# of peptides: 3668
+The number of unique FDR values: 540
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:45:14 2025]
+Finished jobid: 597 (Rule: calculate_subset_peptide_fdp)
+24 of 33 steps (73%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:45:14 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwise/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwise/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwise/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwise/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwise/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwise/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/OpenSearch_PTM/groupwise_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/OpenSearch_PTM_groupwise_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/groupwise_stats_subset.csv
+    jobid: 587
+    reason: Forced execution
+    wildcards: search_type=OpenSearch, group_type=PTM, approach=groupwise
+    resources: tmpdir=/tmp
+[Tue Aug 19 15:45:14 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM11.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM11_fdp.csv
+    jobid: 370
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM11_fdp.csv
+    wildcards: search_type=ClosedSearch, group_type=MassShift, pride_id=PXD005833, approach=groupwalk, subset=noncanonical, sample=AM11
+    resources: tmpdir=/tmp, mem_gb=10
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+Select jobs to execute...
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 2233
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:45:20 2025]
+Finished jobid: 587 (Rule: plot_peptide_subset_fdp)
+25 of 33 steps (76%) done
+Use both q_value and q_value for ranking
+# of peptides: 2233
+The number of unique FDR values: 1096
+Processing 0 matches
+Processing 2000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:45:47 2025]
+Finished jobid: 370 (Rule: calculate_subset_peptide_fdp)
+26 of 33 steps (79%) done
+Execute 1 jobs...
+
+[Tue Aug 19 15:45:47 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_02_hu_P1_2hr.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv
+    jobid: 224
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=MassShift, pride_id=PXD002057, approach=classic, subset=canonical_130327_o2_02_hu_P1, sample=2hr
+    resources: tmpdir=/tmp, mem_gb=10
+Select jobs to execute...
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 9060
+Use both q_value and q_value for ranking
+# of peptides: 9060
+The number of unique FDR values: 1784
+Processing 8000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:46:21 2025]
+Finished jobid: 224 (Rule: calculate_subset_peptide_fdp)
+27 of 33 steps (82%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:46:21 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM11.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM11_fdp.csv
+    jobid: 418
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM11_fdp.csv
+    wildcards: search_type=OpenSearch, group_type=PTM, pride_id=PXD005833, approach=groupwalk, subset=canonical, sample=AM11
+    resources: tmpdir=/tmp, mem_gb=10
+[Tue Aug 19 15:46:21 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD002057-open/classic/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/classic/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/classic/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/classic/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/classic/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/classic/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD014258-open/classic/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/PXD005833-open/classic/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/OpenSearch_MassShift/classic_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/OpenSearch_MassShift_classic_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/OpenSearch_MassShift/classic_stats_subset.csv
+    jobid: 220
+    reason: Forced execution
+    wildcards: search_type=OpenSearch, group_type=MassShift, approach=classic
+    resources: tmpdir=/tmp
+Select jobs to execute...
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 9353
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:46:28 2025]
+Finished jobid: 220 (Rule: plot_peptide_subset_fdp)
+28 of 33 steps (85%) done
+Use both q_value and q_value for ranking
+# of peptides: 9353
+The number of unique FDR values: 1142
+Processing 8000 matches
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:46:53 2025]
+Finished jobid: 418 (Rule: calculate_subset_peptide_fdp)
+29 of 33 steps (88%) done
+Execute 2 jobs...
+
+[Tue Aug 19 15:46:53 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwalk/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwalk/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwalk/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwalk/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwalk/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD014258-open/groupwalk/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/PXD005833-open/groupwalk/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/OpenSearch_PTM/groupwalk_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/OpenSearch_PTM_groupwalk_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/OpenSearch_PTM/groupwalk_stats_subset.csv
+    jobid: 391
+    reason: Forced execution
+    wildcards: search_type=OpenSearch, group_type=PTM, approach=groupwalk
+    resources: tmpdir=/tmp
+[Tue Aug 19 15:46:53 2025]
+localrule calculate_subset_peptide_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM7.tsv, data/entrapment/peptide_openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.txt
+    output: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM7_fdp.csv
+    jobid: 361
+    reason: Missing output files: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM7_fdp.csv
+    wildcards: search_type=ClosedSearch, group_type=MassShift, pride_id=PXD005833, approach=groupwalk, subset=canonical, sample=AM7
+    resources: tmpdir=/tmp, mem_gb=10
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+FDP level: peptide
+Use the new version of FDP calculation for 1-fold
+# of peptides: 5165
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:46:59 2025]
+Finished jobid: 391 (Rule: plot_peptide_subset_fdp)
+30 of 33 steps (91%) done
+Use both q_value and q_value for ranking
+# of peptides: 5165
+The number of unique FDR values: 345
+
+
+================== parameters ==================
+FDR level:peptide level FDR
+Score column name: q_value
+Score higher is better: false
+N fold:1
+Pick a representative protein:Pick the first one in the group
+Global random seed: 2000
+================================================
+[Tue Aug 19 15:47:25 2025]
+Finished jobid: 361 (Rule: calculate_subset_peptide_fdp)
+31 of 33 steps (94%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Tue Aug 19 15:47:25 2025]
+localrule plot_peptide_subset_fdp:
+    input: IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_01_hu_C1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_02_hu_P1_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_03_hu_C2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_04_hu_P2_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_05_hu_C3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/canonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD002057-open/groupwalk/subsets/noncanonical_130327_o2_06_hu_P3_2hr_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwalk/subsets/canonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwalk/subsets/noncanonical_Sample-BT474_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwalk/subsets/canonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwalk/subsets/noncanonical_Sample-MCF_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwalk/subsets/canonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD014258-open/groupwalk/subsets/noncanonical_SampleHela_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM7_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM8_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM9_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM10_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM11_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM12_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM13_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM14_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM15_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM16_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM17_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM18_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM19_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM20_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/canonical_AM21_fdp.csv, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/PXD005833-open/groupwalk/subsets/noncanonical_AM21_fdp.csv
+    output: IonbotData_rerun_subset/results/figures/ClosedSearch_MassShift/groupwalk_peptide_open_subset.svg, IonbotData_rerun_subset/qc/figures/ClosedSearch_MassShift_groupwalk_peptide_open_subset.pdf, IonbotData_rerun_subset/results/peptide_level/ClosedSearch_MassShift/groupwalk_stats_subset.csv
+    jobid: 342
+    reason: Forced execution
+    wildcards: search_type=ClosedSearch, group_type=MassShift, approach=groupwalk
+    resources: tmpdir=/tmp
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+Activating conda environment: .snakemake/conda/a3fc74354a705ab3f99361e4360ff65e_
+[Tue Aug 19 15:47:32 2025]
+Finished jobid: 342 (Rule: plot_peptide_subset_fdp)
+32 of 33 steps (97%) done
+Complete log(s): /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/log/2025-08-19T153637.829154.snakemake.log
