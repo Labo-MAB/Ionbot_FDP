@@ -11,7 +11,7 @@ SUM_DB = snakemake.output["sum_db"]
 SUM_SUB = snakemake.output["sum_sub"]
 SUM_SUB_N = snakemake.output["sum_sub_n"]
 
-custom_order_db = list(snakemake.params["custom_order_db"].keys())
+custom_order_db = snakemake.params["custom_order_db"]
 custom_order_sub = snakemake.params["custom_order_sub"]
 custom_order_sg = snakemake.params["custom_order_sg"]
 
@@ -47,7 +47,7 @@ for (colum_cat, df, suptitle, save_path, sharey) in zip(["database","subset", ],
     id_vars=[colum_cat, 'search_type', 'group_type', 'approach']
     n_row=len(df.search_type.unique())
     n_col=len(df[colum_cat].unique())
-
+    #print(id_vars,value_vars,n_row,n_col,suptitle,colum_cat,sharey)
     plot_comb_summary(df,id_vars,value_vars,n_row,n_col,suptitle,colum_cat,sharey)
     plt.savefig(save_path)
     plt.close()

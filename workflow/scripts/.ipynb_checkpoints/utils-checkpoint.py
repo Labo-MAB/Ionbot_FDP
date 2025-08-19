@@ -26,6 +26,8 @@ COLORS = {
     },
 }
 
+#Colors used for plot_subsets_n()
+COLORS_SUB=['#fb8500','#8ecae6']
 
 def average_runs(df):
     """Use a rolling window to average the FDP metrics across all runs of the

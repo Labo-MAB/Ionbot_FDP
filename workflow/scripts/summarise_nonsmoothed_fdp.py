@@ -17,7 +17,7 @@ PXD = snakemake.wildcards["pride_id"]
 try:
     DB = snakemake.wildcards["database"]
 except:
-    DB = "openprot"
+    DB = "open"
 APPROACH = snakemake.wildcards["approach"]
 GROUP_TYPE = snakemake.wildcards["group_type"]
 SEARCH_TYPE = snakemake.wildcards["search_type"]

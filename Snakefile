@@ -92,14 +92,14 @@ rule all:
         # To generate the protein-level FDP figures for each databases
         #"results/figures/protein_fdp.svg"
         #f"{results_peptide_dir}/all_stats.csv",
-        #f"{results_peptide_dir}/all_subsets_stats.csv",
+        f"{results_peptide_dir}/all_subsets_stats.csv",
         #"results/peptides_level/common_vs_unique.csv",
-        #f"{results_peptide_dir}/all_nonsmoothed_bysample_stats.csv",
-        #f"{results_peptide_dir}/all_nonsmoothed_bysample_stats_subsets.csv",
+        f"{results_peptide_dir}/all_nonsmoothed_bysample_stats.csv",
+        f"{results_peptide_dir}/all_nonsmoothed_bysample_stats_subsets.csv",
         # To visualise FDP across parameters combinations
-        #f"{results_figures_dir}/all_nonsmoothed_bysample_stats.svg",
-        #f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets.svg",
-        #f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets_n.svg"
+        f"{results_figures_dir}/all_nonsmoothed_bysample_stats.svg",
+        f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets.svg",
+        f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets_n.svg"
 
 
 
@@ -351,6 +351,7 @@ rule group_subset_stats_csv:
 rule get_nonsmoothed_bysample_stats:
     """ Summarise data of a given search_type, group_type and approach
       combination without smoothing the data. """
+    #NOTE: for this to work - create manualy other database folders in results_peptide_dir (so snakemake can read all wild cards properly)
     input:
         fdp=lambda wc: [
              db_results_dir + f"/{wc.search_type}_{wc.group_type}/{wc.pride_id}-{wc.database}/{wc.approach}/{sample}_fdp.csv"
@@ -366,12 +367,12 @@ rule get_nonsmoothed_bysample_stats:
 rule group_nonsmoothed_bysample_stats:
     input:
         stats_csv=expand(
-                db_results_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv",
+                results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv",
                 search_type=config["search_type"],
                 group_type=config["group_type"],
                 approach=config["approach"],
                 pride_id=config["pride_ids"],
-                database=config["db_names"],
+                database={"canon" : None, "trembl" : None, "open" : None},
         )
     output:
         merged_csv= results_peptide_dir + "/all_nonsmoothed_bysample_stats.csv"
@@ -383,11 +384,11 @@ rule get_subset_nonsmoothed_bysample_stats:
       combination without smoothing the data. """
     input:
         fdp=lambda wc: [
-            results_peptide_dir + f"/{wc.search_type}_{wc.group_type}/{wc.pride_id}-openprot/{wc.approach}/subsets/{wc.subset}_{sample}_fdp.csv"
+            results_peptide_dir + f"/{wc.search_type}_{wc.group_type}/{wc.pride_id}-open/{wc.approach}/subsets/{wc.subset}_{sample}_fdp.csv"
             for sample in config["pride_ids"][wc.pride_id]
         ]
     output:
-        stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv"
+        stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-open/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv"
     conda:
         "envs/python.yaml"
     script:
@@ -396,7 +397,7 @@ rule get_subset_nonsmoothed_bysample_stats:
 rule group_subset_nonsmoothed_bysample_stats:
     input:
         stats_csv=expand(
-                results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv",
+                results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-open/{approach}/subsets/{subset}_nonsmoothed_bysample_stats_subsets.csv",
                 search_type=config["search_type"],
                 group_type=config["group_type"],
                 approach=config["approach"],
