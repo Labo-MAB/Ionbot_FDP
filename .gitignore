@@ -8,3 +8,4 @@ junk/
 */__pycache__/
 190825-Ionbot_FDP-rerun-subset-resultsqc.zip
 IonbotData_rerun_subset/**
+workflow/scripts/.ipynb_checkpoints/**
