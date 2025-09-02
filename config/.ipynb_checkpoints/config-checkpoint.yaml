@@ -1,0 +1,103 @@
+databases:
+  - Human_2023_01_canonical.fasta
+  - Human_2023_01_trembl.fasta
+  - openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.fasta
+
+pride_ids:
+  PXD002057:
+    - 130327_o2_01_hu_C1_2hr
+    - 130327_o2_02_hu_P1_2hr
+    - 130327_o2_03_hu_C2_2hr
+    - 130327_o2_04_hu_P2_2hr
+    - 130327_o2_05_hu_C3_2hr
+    - 130327_o2_06_hu_P3_2hr
+  PXD014258:
+    - Sample-BT474
+    - Sample-MCF
+    - SampleHela
+  PXD005833:
+    - AM7
+    - AM8
+    - AM9
+    - AM10
+    - AM11
+    - AM12
+    - AM13
+    - AM14
+    - AM15
+    - AM16
+    - AM17
+    - AM18
+    - AM19
+    - AM20
+    - AM21
+  
+db_names:
+  canon: Human_2023_01_canonical
+  trembl: Human_2023_01_trembl
+  open: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
+
+approach:
+    - classic
+    - groupwalk
+    - groupwise
+
+group_type:
+    - PTM
+    - MassShift
+
+search_type:
+    - ClosedSearch
+    - OpenSearch
+
+subset:
+    - canonical
+    - noncanonical
+
+data_dir: IonbotData_rerun_all_020925/data
+
+
+data_subdirs:
+    runs_peptide: runs/peptide_level
+    fasta: fasta
+
+    
+entrapment: data/entrapment
+
+    
+results_dir: IonbotData_rerun_all_020925/results
+
+
+results_subdirs:
+    figures: figures
+    peptide_level: peptide_level
+
+    
+qc_figures: IonbotData_rerun_all_020925/qc/figures
+
+raw_dir: IonbotData_rerun_all_020925/raw
+
+raw_to_dataruns_peptide_level:
+    20250902-Peptide-Entrapment-noPTMs: ClosedSearch_PTM
+    20250902-Peptide-Entrapment-noPTMs-mass-shifts: ClosedSearch_MassShift
+    20250902-Peptide-Entrapment: OpenSearch_PTM
+    20250902-Peptide-Entrapment-mass-shifts: OpenSearch_MassShift
+
+raw_to_dataruns_peptide_level_subdirs_suffix:
+    entrapment-Pep-Canon: canon
+    entrapment-Pep-Trembl: trembl
+    entrapment-Pep-Open: open
+
+#the FDRBench run done by Francis - take only non-subset results
+db_results_dir: /project/def-marie87/vvshazia/pride_reanalysis/analysis_on_groupwalk/ionbot_results_fdp/peptide_level
+
+plot_script:
+  all_groupwalk_peptide: plot_classic_peptide_fdp.py
+  # canonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
+  # noncanonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
+  all_groupwise_peptide: plot_classic_peptide_fdp.py
+  # canonical_groupwise_peptide: plot_grouped_peptide_fdp.py
+  # noncanonical_groupwise_peptide: plot_grouped_peptide_fdp.py
+
+path:
+  fdrbench: /project/def-marie87/vvshazia/FDRBench/fdrbench-0.0.3/fdrbench-0.0.3.jar
