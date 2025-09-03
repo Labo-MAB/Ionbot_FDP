@@ -11,7 +11,7 @@ import numpy as np
 warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
 
 IDENTIFIED_PEPTIDES = snakemake.input["ionbot"]
-DEGENERACY = snakemake.input["degeneracy"]
+#DEGENERACY = snakemake.input["degeneracy"]
 PAIRS = snakemake.input["pairs"]
 OUTDIR = snakemake.params["outdir"]
 SAMPLE = snakemake.wildcards["sample"]
@@ -31,19 +31,19 @@ with open(PAIRS, "r", encoding="utf-8") as f:
     entrap_pairs = pairs.sequence[pairs.peptide_type == "p_target"]
     pairs_dict = dict(zip(entrap_pairs, target_pairs))
 
-with open(DEGENERACY, "r", encoding="utf-8") as f:
-    degeneracy_df = pd.read_csv(f, sep="\t", header=None)
-    degeneracy = dict(zip(degeneracy_df[0], degeneracy_df[1]))
+#with open(DEGENERACY, "r", encoding="utf-8") as f:
+#    degeneracy_df = pd.read_csv(f, sep="\t", header=None)
+#    degeneracy = dict(zip(degeneracy_df[0], degeneracy_df[1]))
 
 
 ## Make sure all identified peptides are present in the digested fasta file
-identified_peptides = df.database_peptide[
-    ~df.entrap_proteins.str.contains("p_target")
-].unique()
-matching = np.intersect1d(identified_peptides, np.array(list(degeneracy.keys())))
-missing = np.setdiff1d(identified_peptides, matching)
-if missing.size > 0:
-    raise ValueError(f"{missing.size} peptides are missing from the fasta file")
+#identified_peptides = df.database_peptide[
+#    ~df.entrap_proteins.str.contains("p_target")
+#].unique()
+#matching = np.intersect1d(identified_peptides, np.array(list(degeneracy.keys())))
+#missing = np.setdiff1d(identified_peptides, matching)
+#if missing.size > 0:
+#    raise ValueError(f"{missing.size} peptides are missing from the fasta file")
 
 
 ## Make sure all identified peptides are present in the entrapment database
@@ -55,13 +55,13 @@ if missing.size > 0:
 
 
 # Add column that mention which peptide are unique
-is_unique = []
-for i, row in df.iterrows():
-    if row.entrap_proteins.endswith("p_target"):
-        is_unique.append(degeneracy[pairs_dict[row.database_peptide]])
-    else:
-        is_unique.append(degeneracy[row.database_peptide])
-df["is_unique"] = is_unique
+#is_unique = []
+#for i, row in df.iterrows():
+#    if row.entrap_proteins.endswith("p_target"):
+#        is_unique.append(degeneracy[pairs_dict[row.database_peptide]])
+#    else:
+#        is_unique.append(degeneracy[row.database_peptide])
+#df["is_unique"] = is_unique
 
 
 # Dict to map FDR approach with its corresponding column

@@ -24,8 +24,6 @@ results_figures_dir = os.path.join(config["results_dir"], config["results_subdir
 data_runs_peptide_dir = os.path.join(config["data_dir"], config["data_subdirs"]["runs_peptide"])
 data_entrapment_dir = os.path.join(config["entrapment"])
 qc_figures_dir = config["qc_figures"]
-#the FDRBench run done by Francis - take only non-subset results
-db_results_dir = config["db_results_dir"]
 
 def get_fdp_files(wc):
     """
@@ -67,6 +65,8 @@ def get_subset_fdp_files(wc):
             ])
     return files
 
+#ruleorder: regroup_ionbot_files > filter_peptide_csv > filter_peptide_subset_csv
+ruleorder: filter_peptide_csv > filter_peptide_subset_csv
 
 rule all:
     input:
@@ -76,9 +76,18 @@ rule all:
         #     level=["peptide", "protein"],
         #     database=[os.path.splitext(db)[0] for db in config["databases"]]
         # ),
+        #To regroup raw files
+        #expand(
+        #    data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{sample}.csv",
+        #    search_type=config["search_type"],
+        #    group_type=config["group_type"],
+        #    pride_id=config["pride_ids"].keys(),
+        #    database=config["db_names"].keys(),
+        #    sample=[s for pid in config["pride_ids"] for s in config["pride_ids"][pid]]
+        #),
         # To generate the peptide-level FDP figures
         expand(
-            f"{results_figures_dir}/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
+            results_figures_dir + "/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
             approach=config["approach"],
             search_type=config["search_type"],
             group_type=config["group_type"],
@@ -91,7 +100,7 @@ rule all:
             group_type=config["group_type"],
         ),
         # To generate the protein-level FDP figures for each databases
-        "results/figures/protein_fdp.svg"
+        #"results/figures/protein_fdp.svg"
         f"{results_peptide_dir}/all_stats.csv",
         f"{results_peptide_dir}/all_subsets_stats.csv",
         #"results/peptides_level/common_vs_unique.csv",
@@ -100,12 +109,12 @@ rule all:
         # To visualise FDP across parameters combinations
         f"{results_figures_dir}/all_nonsmoothed_bysample_stats.svg",
         f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets.svg",
-        f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets_n.svg"
+        f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets_n.svg",
         #To select thresholds per sample
-        f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.csv"
-        f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.svg"
-        f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.csv"
-        f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.svg"
+        #f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.csv",
+        #f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.svg",
+        #f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.csv",
+        #f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.svg"
 
 
 
@@ -120,25 +129,25 @@ rule all:
 #    script:
 #        "workflow/scripts/get_peptide_uniqueness.py"
 
-rule regroup_ionbot_files:
-    """regroup ionbot output files, received from collaborator, to match wildcard logic of the pipeline."""
-    params:
-        raw_dir=config["raw_dir"],
-        data_dir=data_runs_peptide_dir,
-        raw_search_group=config["raw_to_dataruns_peptide_level"],
-        raw_database_suffix=config["raw_to_dataruns_peptide_level_subdirs_suffix"],
-        pride_id_sample=config["pride_ids"]
-
-        #gwalk_out=expand(
-        #    config["raw_dir"] + "/{search_group}/{pride_id}-{database_sufix}/{{sample}}-{{database}}-group-walk-output.csv.gz",
-        #    search_group=config["raw_to_dataruns_peptide_level"].keys(),
-        #    pride_id=config["pride_ids"].keys(),
-        #    database_sufix=config["raw_to_dataruns_peptide_level_subdirs_suffix"].keys(),
-        #)
-    output:
-        csv=data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{sample}.csv"
-    script:
-        "workflow/scripts/regroup_ionbot_files.py"
+#rule regroup_ionbot_files:
+#    """regroup ionbot output files, received from collaborator, to match wildcard logic of the pipeline."""
+#    params:
+#        raw_dir=config["raw_dir"],
+#        data_dir=data_runs_peptide_dir,
+#        raw_search_group=config["raw_to_dataruns_peptide_level"],
+#        raw_database_suffix=config["raw_to_dataruns_peptide_level_subdirs_suffix"],
+#        pride_id_sample=config["pride_ids"]
+#
+#        #gwalk_out=expand(
+#        #    config["raw_dir"] + "/{search_group}/{pride_id}-{database_sufix}/{{sample}}-{{database}}-group-walk-output.csv.gz",
+#        #    search_group=config["raw_to_dataruns_peptide_level"].keys(),
+#        #    pride_id=config["pride_ids"].keys(),
+#        #    database_sufix=config["raw_to_dataruns_peptide_level_subdirs_suffix"].keys(),
+#        #)
+#    output:
+#        csv=data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{sample}.csv"
+#    script:
+#        "workflow/scripts/regroup_ionbot_files.py"
 
 rule filter_peptide_csv:
     """ Split csv into the different q-value methods and format the data into tsv
@@ -146,7 +155,7 @@ rule filter_peptide_csv:
         split data into canonical and non-canonical peptides
         categories. """
     input:
-        engine= data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{sample}.csv",
+        ionbot= data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{sample}.csv",
         #degeneracy=lambda wc:f'data/fasta/{config["db_names"][wc.database]}_degeneracy.tsv',
         pairs=lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt",
     output:
@@ -289,7 +298,7 @@ rule plot_peptide_fdp:
         stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{approach}_stats.csv"
     params:
         pxd=config["pride_ids"],
-        databases=config["db_names"],
+        databases=config["db_names"]
     conda:
         "envs/python.yaml"
     script:
@@ -378,11 +387,18 @@ rule get_nonsmoothed_bysample_stats:
       combination without smoothing the data. """
     input:
         fdp=lambda wc: [
-             db_results_dir + f"/{wc.search_type}_{wc.group_type}/{wc.pride_id}-{wc.database}/{wc.approach}/{sample}_fdp.csv"
-            for sample in config["pride_ids"][wc.pride_id]
+            f for sample in config["pride_ids"][wc.pride_id]
+            for f in [results_peptide_dir + f"/{wc.search_type}_{wc.group_type}/{wc.pride_id}-{wc.database}/{wc.approach}/{sample}_fdp.csv"]
+            if os.path.exists(f)
         ]
     output:
         stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv"
+    wildcard_constraints:
+        pride_id="[A-Z0-9]+",
+        database="canon|open|trembl",
+        search_type="[A-Za-z]+",
+        group_type="[A-Za-z]+",
+        approach="classic|groupwise|groupwalk"
     conda:
         "envs/python.yaml"
     script:

@@ -253,16 +253,30 @@ def plot_subsets_n(data,suptitle):
 def get_q_vertical(df,FDP_THRESH):
     """Select highest q-value, lower which there are no identifications with FDP >= FDP_THRESH %"""
     fdp_horizon=100; i=1; q_vertical=np.nan
-    while i<len(df) and fdp_horizon>FDP_THRESH:
+    while i<len(df) and fdp_horizon>=FDP_THRESH:
         fdp_horizon=df.iloc[:-i].paired_fdp.max()
         q_vertical=df.iloc[:-i].q_value.max()
         i+=1 
     return q_vertical
 
-def get_q_fdp_firstids(df):
-    """Find the paired FDP of first identification"""
-    #For datasets, where there is no identifications with FDP<5% 
-    return df.paired_fdp.iloc[0]
+def get_controled_q_vertical(df,FDP_THRESH, Q_min_THRESH, Q_max_THRESH):
+    """Select lowest q-value (>Q_THRESH), lower which there are no identifications with FDP >= FDP_THRESH %"""
+    df=df[df.paired_fdp==FDP_THRESH]; i=1; q_vertical=Q_max_THRESH
+    while i<len(df) and q_vertical>Q_min_THRESH:
+        fdp_horizon=df.iloc[:-i].paired_fdp.max()
+        q_vertical=df.iloc[:-i].q_value.max()
+        i+=1 
+    if q_vertical==Q_min_THRESH:
+        return Q_max_THRESH
+    return q_vertical
+
+#def get_q_fdp_firstids(df):
+#    """Find the paired FDP of first identification"""
+#    return df.paired_fdp.iloc[0]
+
+def get_min_fdp(df):
+    """Find lowest FDP"""
+    return df.paired_fdp.min()
 
 def plot_qval_thresholds(data,suptitle):
     """

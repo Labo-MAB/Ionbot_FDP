@@ -33,9 +33,9 @@ pride_ids:
     - AM21
   
 db_names:
-  canon: Human_2023_01_canonical
-  trembl: Human_2023_01_trembl
-  open: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
+    canon: Human_2023_01_canonical
+    trembl: Human_2023_01_trembl
+    open: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
 
 approach:
     - classic
@@ -87,9 +87,6 @@ raw_to_dataruns_peptide_level_subdirs_suffix:
     entrapment-Pep-Canon: canon
     entrapment-Pep-Trembl: trembl
     entrapment-Pep-Open: open
-
-#the FDRBench run done by Francis - take only non-subset results
-db_results_dir: /project/def-marie87/vvshazia/pride_reanalysis/analysis_on_groupwalk/ionbot_results_fdp/peptide_level
 
 plot_script:
   all_groupwalk_peptide: plot_classic_peptide_fdp.py
