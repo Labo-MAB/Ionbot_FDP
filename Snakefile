@@ -100,6 +100,11 @@ rule all:
         f"{results_figures_dir}/all_nonsmoothed_bysample_stats.svg",
         f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets.svg",
         f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets_n.svg"
+        #To select thresholds per sample
+        #f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.csv",
+        #f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.svg",
+        #f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.csv",
+        #f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.svg"
 
 
 
@@ -121,7 +126,7 @@ rule filter_peptide_csv:
         split data into canonical and non-canonical peptides
         categories. """
     input:
-        engine= data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{database}-{sample}_prep.csv",
+        engine= data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/groupwalk_output_{database}-{sample}_prep.csv",
         #degeneracy=lambda wc:f'data/fasta/{config["db_names"][wc.database]}_degeneracy.tsv',
         pairs=lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt",
     output:
@@ -435,6 +440,21 @@ rule get_noncanonical_groupwise_qvalue_thresholds:
         thresholds_svg = results_figures_dir + "/noncanonical_groupwise_qvalue_thresholds.svg"
     params:
         filter={"subset":"noncanonical","approach":"groupwise"},
+        custom_order_search=config["search_type"]
+    conda:
+        "envs/python.yaml"
+    script:
+        "workflow/scripts/get_qval_threshold.py"
+
+rule get_noncanonical_groupwalk_qvalue_thresholds:
+    input:
+        merged_csv = results_peptide_dir + "/all_nonsmoothed_bysample_stats_subsets.csv",
+        input_dir = results_peptide_dir
+    output:
+        thresholds_csv = results_peptide_dir + "/noncanonical_groupwalk_qvalue_thresholds.csv",
+        thresholds_svg = results_figures_dir + "/noncanonical_groupwalk_qvalue_thresholds.svg"
+    params:
+        filter={"subset":"noncanonical","approach":"groupwalk"},
         custom_order_search=config["search_type"]
     conda:
         "envs/python.yaml"

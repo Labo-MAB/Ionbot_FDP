@@ -127,6 +127,7 @@ if missing.size > 0:
 q_values_names = {
     "groupwise": "custom_q",
     "classic": "global_q",
+    "groupwalk" : "group_qval_prob"
 }
 
 for approach, q_col in q_values_names.items():

@@ -1,0 +1,13 @@
+# Base working dir
+WD="/project/def-marie87/vvshazia/pride_reanalysis"
+TO="${WD}/Ionbot_FDP/data/runs/peptide_level"
+
+TPP_PY=
+
+python tpp_prepare_to_fdrbench.py \
+    --pepxml tpp_runs/tpp_pride_reanalysis_entrp_arch040825/PXD002057/PXD002057-canon/130327_o2_01_hu_C1_2hr_canon_PeptideProphet.pep.xml \
+    --out-dir tpp_runs/tpp_pride_reanalysis_entrp_arch040825/test_groupwalk/ \
+    --ann-path ../pride_reanalysis/entrapment/entrapment-concat-fasta/entrapment-concat-fasta/Human_2023_01_canonical_ionbot_db/annotated_entrapment_fasta.csv \
+    --r-path Rscript \
+    --script-path Run_group_walk_tppfragpipe.R \
+    --verbose

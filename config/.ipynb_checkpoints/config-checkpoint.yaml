@@ -39,6 +39,7 @@ db_names:
 
 approach:
     - classic
+    - groupwalk
     - groupwise
 
 group_type:
@@ -53,14 +54,23 @@ subset:
     - noncanonical
 
 data_dir: data
+
+
 data_subdirs:
     runs_peptide: runs/peptide_level
     fasta: fasta
     entrapment: entrapment
+
+    
 results_dir: results
+
+
 results_subdirs:
     figures: figures
     peptide_level: peptide_level
+
+    
+qc_figures: qc/figures
     
 
 plot_script:

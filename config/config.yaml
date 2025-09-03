@@ -39,6 +39,7 @@ db_names:
 
 approach:
     - classic
+    - groupwalk
     - groupwise
 
 group_type:
