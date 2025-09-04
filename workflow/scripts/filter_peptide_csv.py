@@ -125,8 +125,8 @@ if missing.size > 0:
 
 # Dict to map FDR approach with its corresponding column
 q_values_names = {
-    "groupwise": "custom_q",
-    "classic": "global_q",
+    "groupwise": "custom_q_peptideprophet_probability",
+    "classic": "global_q_peptideprophet_probability",
     "groupwalk" : "group_qval_prob"
 }
 
