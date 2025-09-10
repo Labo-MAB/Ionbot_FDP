@@ -77,20 +77,20 @@ rule all:
         # ),
         # To generate the peptide-level FDP figures
         expand(
-            f"{results_figures_dir}/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
+            results_figures_dir+"/{search_type}_{group_type}/{approach}_peptide_fdp.svg",
             approach=config["approach"],
             search_type=config["search_type"],
             group_type=config["group_type"],
         ),
         # To generate the peptide-level FDP figures for OpenProt and peptide subsets
         expand(
-            "{results_figures_dir}/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
+            results_figures_dir+"/{search_type}_{group_type}/{approach}_peptide_openprot_subset.svg",
             approach=config["approach"],
             search_type=config["search_type"],
             group_type=config["group_type"],
         ),
         # To generate the protein-level FDP figures for each databases
-        #"results/figures/protein_fdp.svg"
+        #"results/figures/protein_fdp.svg",
         f"{results_peptide_dir}/all_stats.csv",
         f"{results_peptide_dir}/all_subsets_stats.csv",
         #"results/peptides_level/common_vs_unique.csv",
@@ -99,12 +99,12 @@ rule all:
         # To visualise FDP across parameters combinations
         f"{results_figures_dir}/all_nonsmoothed_bysample_stats.svg",
         f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets.svg",
-        f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets_n.svg"
+        f"{results_figures_dir}/all_nonsmoothed_bysample_stats_subsets_n.svg",
         #To select thresholds per sample
-        #f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.csv",
-        #f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.svg",
-        #f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.csv",
-        #f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.svg"
+        f"{results_peptide_dir}/noncanonical_groupwise_qvalue_thresholds.csv",
+        f"{results_figures_dir}/noncanonical_groupwise_qvalue_thresholds.svg",
+        f"{results_peptide_dir}/noncanonical_groupwalk_qvalue_thresholds.csv",
+        f"{results_figures_dir}/noncanonical_groupwalk_qvalue_thresholds.svg"
 
 
 
@@ -150,7 +150,7 @@ rule filter_peptide_subset_csv:
         multiple files based on the peptide subset (canonical, non-canonical) and on the FDR approach (classical,
         groupwise). """
     input:
-        engine= data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/openprot-{sample}_prep.csv",
+        engine= data_runs_peptide_dir + "/{search_type}_{group_type}/{pride_id}-openprot/groupwalk_output_openprot-{sample}_prep.csv",
         #degeneracy=f'data/fasta/{config["db_names"]['openprot']}_degeneracy.tsv',
         pairs=f"{data_entrapment_dir}/peptide_{config['db_names']['openprot']}.txt",
     output:

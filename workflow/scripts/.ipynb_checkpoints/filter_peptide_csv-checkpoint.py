@@ -23,12 +23,12 @@ SAMPLE = snakemake.wildcards["sample"]
 
 with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
     df = pd.read_csv(f)
-    df = df.sort_values('fval',ascending=False)
+    df = df.sort_values('peptideprophet_probability',ascending=False)
     df = df[~df.remove] #Remove decoys and contaminants
     #df = df[df["database"] == "T"]  # Drop out decoy peptides
     #df = df[df["leadprot"] != "contaminant"] # Remove contaminant
-    df = df.groupby("peptide", as_index=False).first()  # Remove duplicates (work on peptide level). Peptide score has to correspond to highest PSM score. As PSMs are prior sorted by fval/q-value - it works. (Does it?)
-    df = df.sort_values('fval',ascending=False)
+    df = df.groupby("peptide", as_index=False).first()  # Remove duplicates (work on peptide level). Peptide score has to correspond to highest PSM score. As PSMs are prior sorted by peptideprophet_probability/q-value - it works. (Does it?)
+    df = df.sort_values('peptideprophet_probability',ascending=False)
 
 with open(PAIRS, "r", encoding="utf-8") as f:
     pairs = pd.read_csv(f, sep="\t")
@@ -125,8 +125,8 @@ if missing.size > 0:
 
 # Dict to map FDR approach with its corresponding column
 q_values_names = {
-    "groupwise": "custom_q",
-    "classic": "global_q",
+    "groupwise": "custom_q_peptideprophet_probability",
+    "classic": "global_q_peptideprophet_probability",
     "groupwalk" : "group_qval_prob"
 }
 
@@ -135,6 +135,6 @@ for approach, q_col in q_values_names.items():
     outfile = os.path.join(OUTDIR, approach, SAMPLE + ".tsv")
     with open(outfile, "w", encoding="utf-8") as f:
         peptide_col="peptide" if not "corrected_peptide" in df.columns.tolist() else "corrected_peptide"
-        tmp_df = df[[peptide_col, q_col, "fval"]]
+        tmp_df = df[[peptide_col, q_col, "peptideprophet_probability"]]
         tmp_df.columns = ["peptide", "q_value", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)
