@@ -1,7 +1,8 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import math
 
-from utils import get_q_vertical, plot_qval_thresholds, get_min_fdp, get_controled_q_vertical #get_q_fdp_firstids
+from utils import plot_qval_thresholds, get_rolling_window
 
 MERGED_CSV=snakemake.input["merged_csv"] #contains reference file locations according to path_columns
 INPUT_DIR=snakemake.input["input_dir"]
@@ -32,64 +33,41 @@ threshold_df=pd.DataFrame(columns=path_columns)
 
 for i, row in stats_df.iterrows():
     """
-     If minimal FDP is < 1%, then select either q-value for FDP < 1% or a minimal FDP, which ever is available.
+     If cutoff FDP is < 1%, then select either q-value for FDP < 1% or a minimal FDP, which ever is available.
+     If cutoff FDP or it's q-value are >5%, then set q-value threshold 0.1%.
     """
     j=len(threshold_df)
     threshold_df.loc[j,path_columns]= row[path_columns]
     
     path = f"{INPUT_DIR}/{row.search_type}_{row.group_type}/{row.dataset}-{row.database}/{row.approach}/subsets/{row['sample']}.csv"
+    print(path)
     df = pd.read_csv(path)
 
     df[["q_value", "paired_fdp", "lower_bound_fdp"]] *= 100
 
-    fdp_min, fdp_min_faild_5, fdp_min_q_max, fdp_1_q_max, q_sel , q_sel_fdp, q_sel_fail_5, fdp_sel_q_max_smooth , fdp_sel_q_min_controled,  q_sel_lower_bound_fdp = [None]*10
+    #apply smoothing
+    ROLLING_WINDOW = get_rolling_window(df)
+    df=df[["q_value", "paired_fdp", "lower_bound_fdp", "score"]].rolling(window=ROLLING_WINDOW).mean()
 
-    #fdp_min = get_q_fdp_firstids(df)
-    fdp_min = get_min_fdp(df)
-    # Minimal FDP > 5% -> failed
-    fdp_min_faild_5= fdp_min>=5
-    # What is max q-value of smallest FDP
-    indx_fdp_min=df.index[df["paired_fdp"] == fdp_min]
-    fdp_min_q_max=df.loc[indx_fdp_min[-1], 'q_value']
-    # max q-value for selected FDP - first guess - q-value coresponding to minomal FDP
-    q_sel = fdp_min_q_max
-    #FDP of selected q-value max - first guess - same as minimal FDP in sample
-    q_sel_fdp = fdp_min
-    #Next: if minimal FDP is under 1%, than give take 1%
-    # What is max q-value for FDP 1%
-    idx_fdp_1 = df.index[df["paired_fdp"] < 1] #this can also select fdp=0 but not fdp>0, so..
-    if len(idx_fdp_1) > 0:
-        fdp_1_q_max = df.loc[idx_fdp_1[-1], 'q_value']
-        # If max q-value for FDP 1% > max q-value of smallest FDP, select first
-        q_sel= fdp_1_q_max if fdp_1_q_max > fdp_min_q_max else fdp_min_q_max
-        #Record q-value threshold, for which all identifications have FDP < 1 %
-        #q_sel_fdp = 1
-        q_sel_fdp = df.loc[idx_fdp_1, 'paired_fdp'].max() #...consider it here
-        fdp_sel_q_max_smooth = q_sel if q_sel < 1 else get_q_vertical(df.copy(deep=True), q_sel_fdp)
-        #Select lowest q-value (>0) for q_sel_fdp
-        fdp_sel_q_min_controled = q_sel if q_sel < 1 else get_controled_q_vertical(df.copy(deep=True),q_sel_fdp, 0, q_sel)
-    else:
-        fdp_1_q_max =  None
-        #fdp_1_q_max_smooth = None
-        fdp_sel_q_max_smooth = q_sel if q_sel < 1 else get_q_vertical(df.copy(deep=True), q_sel_fdp)
-        #Select lowest q-value (>0) for q_sel_fdp
-        fdp_sel_q_min_controled = q_sel if q_sel < 1 else get_controled_q_vertical(df.copy(deep=True),q_sel_fdp, 0, q_sel)
-            
-    #Does selected q-value excid 5%?
-    q_sel_fail_5 = q_sel >= 5
-    # FDP Lower bound for selected q-value threshold
-    q_sel_lower_bound_fdp = df.loc[df.index[df["q_value"] == q_sel][-1], 'lower_bound_fdp']
+    min_fdp, max_score_FDP_cutoff, fdp_cutoff, fdp_cutoff_q_min, fdp_cutoff_q_max, fail_sel_cutoff  = [None]*6
+
+    min_fdp = df.paired_fdp.min()
+    max_score_FDP_cutoff=df[(df.paired_fdp.isna()==False)&(df.paired_fdp<=1)].score.max()
+    tmp=df[(df.paired_fdp.isna()==False)&(df.score<=max_score_FDP_cutoff)&(df.paired_fdp<=1)]
+    fdp_cutoff=tmp.paired_fdp.max()
+    fdp_cutoff_q_min=tmp.q_value.min()
+    fdp_cutoff_q_max=tmp.q_value.max()
+    fail_sel_cutoff= pd.isna(max_score_FDP_cutoff) or fdp_cutoff_q_max > 5
+
             
     threshold_df.loc[j, [
-        "fdp_min", "fdp_min_faild_5",
-        "fdp_min_q_max", "fdp_1_q_max",
-        "q_sel" , "q_sel_fdp", "q_sel_fail_5", "fdp_sel_q_max_smooth", "fdp_sel_q_min_controled", "q_sel_lower_bound_fdp",
+        "min_fdp", "max_score_FDP_cutoff", "fdp_cutoff", "fdp_cutoff_q_min", "fdp_cutoff_q_max", "fail_sel_cutoff",
     ]] = [
-        fdp_min, fdp_min_faild_5,
-        fdp_min_q_max, fdp_1_q_max,
-        q_sel , q_sel_fdp, q_sel_fail_5, fdp_sel_q_max_smooth, fdp_sel_q_min_controled, q_sel_lower_bound_fdp,
+        min_fdp, max_score_FDP_cutoff, fdp_cutoff, fdp_cutoff_q_min, fdp_cutoff_q_max, fail_sel_cutoff
     ]
-
+    
+threshold_df["q_sel_final"] = threshold_df.apply(lambda x: 0.1 if x["fail_sel_cutoff"] else x["fdp_cutoff_q_max"], axis=1)
+threshold_df["fdp_final"] = threshold_df.apply(lambda x: x["min_fdp"] if x["fail_sel_cutoff"] else x["fdp_cutoff"], axis=1)
 threshold_df.to_csv(THRESHOLDS_CSV,index=False)
 
 #custom order on search_type for visualisation

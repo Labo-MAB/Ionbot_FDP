@@ -64,7 +64,8 @@ for i, pxd in enumerate(PXD):
         add_xlabel = True if i == len(PXD) - 1 else False
         add_ylabel = True if j == 0 else False
 
-        stats = plot_fdp(
+        #do plot avaraged by default rolling_window
+        stats=plot_fdp(
             master_df,
             title=title,
             row_title=row_title,
@@ -116,7 +117,7 @@ with PdfPages(QC) as pdf:
                     ylabel = True if j == 0 else False
 
                 xlabel = True if i == nrow - 1 else False
-                plot_fdp(df, title=run, axe=ax, add_xlabel=xlabel, add_ylabel=ylabel)
+                plot_fdp(df, title=run, axe=ax, add_xlabel=xlabel, add_ylabel=ylabel, rolling_window=None)
 
             fig.suptitle(f"{pxd} - {db_mapper[db]}", y=0.93, fontsize=20)
             legend_loc = (-0.2 if ncol == 2 else 0.5, -0.25)

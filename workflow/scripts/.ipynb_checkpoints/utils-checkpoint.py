@@ -9,10 +9,13 @@ import re
 import seaborn as sns
 import pandas as pd
 import numpy as np
+import math
 
 
 # Size of the rolling window used in average_runs() and get_std_bound()
 ROLLING_WINDOW = 250
+WINDOW_FACTOR = 0.005
+MIN_WINDOW = 10
 
 # Colors used in plot_fdp()
 COLORS = {
@@ -29,7 +32,7 @@ COLORS = {
 #Colors used for plot_subsets_n()
 COLORS_SUB=['#fb8500','#8ecae6']
 
-def average_runs(df):
+def average_runs(df,rolling_window):
     """Use a rolling window to average the FDP metrics across all runs of the
     given dataset"""
 
@@ -37,12 +40,12 @@ def average_runs(df):
     df = df.sort_values("q_value").reset_index()
 
     cols = ["combined_fdp", "lower_bound_fdp", "paired_fdp", "q_value"]
-    averaged_df = df[cols].rolling(window=ROLLING_WINDOW).mean()
+    averaged_df = df[cols].rolling(window=rolling_window).mean()
     averaged_df["peptide"] = df.peptide
     return averaged_df
 
 
-def get_std_bound(df):
+def get_std_bound(df,rolling_window):
     """Use a rolling window to calculate the standard deviation of the FDP metrics
     across all runs of the given dataset"""
 
@@ -51,7 +54,7 @@ def get_std_bound(df):
 
     # Get std
     cols = ["combined_fdp", "lower_bound_fdp", "paired_fdp", "q_value"]
-    return df[cols].rolling(window=ROLLING_WINDOW).std()
+    return df[cols].rolling(window=rolling_window).std()
 
 
 def get_stats(df, colname):
@@ -76,6 +79,10 @@ def get_stats(df, colname):
 
     return stats
 
+def get_rolling_window(df):
+    rolling_window=int(math.ceil(WINDOW_FACTOR * len(df)))
+    rolling_window= MIN_WINDOW if rolling_window < MIN_WINDOW else rolling_window
+    return rolling_window
 
 def plot_fdp(
     df,
@@ -86,14 +93,18 @@ def plot_fdp(
     axe=None,
     add_xlabel=True,
     add_ylabel=True,
-    colname="peptide",
+    colname="peptide", 
+    rolling_window=ROLLING_WINDOW,
 ):
     "Plot the FDP metrics for the given dataframe"
-
+    #if rolling_window is not defined, then select it according to set of rules
+    if rolling_window is None:
+        rolling_window = get_rolling_window(df)
+        
     if plot_std:
-        std = get_std_bound(df)  # plot std on raw df data (i.e. not averaged)
+        std = get_std_bound(df,rolling_window)  # plot std on raw df data (i.e. not averaged)
     if plot_mean:
-        df = average_runs(df)
+        df = average_runs(df,rolling_window)
 
     if axe is None:
         fig, ax = plt.subplots(1, 1, figsize=(5, 5))
@@ -294,12 +305,16 @@ def plot_qval_thresholds(data,suptitle):
     
     if len(groups) == 1:  # if only one group, axes is not iterable
         axes = [axes]
+
+    markers={True:"s",False:"o"}
     
     for ax, (search_type, group) in zip(axes, groups):
-        x = group.fdp_sel_q_max_smooth.to_numpy() #x = group.q_sel.to_numpy()
-        y = group.q_sel_fdp.to_numpy()
-    
-        ax.scatter(x, y, s=3, zorder=3)
+
+        for marker_label, marker_group in group.groupby("fail_sel_cutoff"):
+            x = marker_group.q_sel_final.to_numpy() #group.fdp_sel_q_min_controled.to_numpy() #x = group.fdp_sel_q_max_smooth.to_numpy() #x = group.q_sel.to_numpy()
+            y = marker_group.fdp_final.to_numpy()
+        
+            ax.scatter(x, y, s=3, zorder=3 , color="blue", marker=markers[marker_label], label= "set stringent 0.1%" if marker_label else "set based on data")
     
         # Lines
         ax.axhline(5, color="red", linestyle="-", label="FDP 5%", zorder=2)
@@ -313,10 +328,10 @@ def plot_qval_thresholds(data,suptitle):
         ax.fill_between([xlim[0], xlim[1]], 5, ylim[1], color="orange", alpha=0.1)
     
         #ax.set_xlim(0, 100)  # limit x axis
-        ax.set_ylabel("Corresponding FDP")
-        ax.set_xlabel("Selected q-value threshold (FDP < 1% or smallest FDP)")
+        ax.set_ylabel("FDP cutoff or Minimal FDP")
+        ax.set_xlabel("Selected q-value threshold (FDP <= 1% or set 0.1%)")
         ax.set_title(search_type)
-        ax.legend(loc="upper left")
+        ax.legend(loc="upper right")
         
     plt.tight_layout()
     plt.show()

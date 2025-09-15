@@ -1,8 +1,9 @@
 import sys
 import os
 import pandas as pd
+import math
 
-from utils import get_stats , identify_subset
+from utils import get_stats , identify_subset, get_rolling_window, average_runs
 
 INPUT_CSV = snakemake.input["fdp"]
 
@@ -53,6 +54,12 @@ for file_ in INFILES:
             continue
         
         df[["q_value", "lower_bound_fdp", "paired_fdp"]] *= 100
+        
+        #select rolling window
+        rolling_window = get_rolling_window(df)
+        #smooth
+        df = average_runs(df,rolling_window)
+        
         stats = get_stats(df, colname="peptide")
         # Update stats list
         stats.update({"sample": run_name, "subset":subset_name})
