@@ -362,7 +362,7 @@ rule get_bysample_stats:
             for sample in config["pride_ids"][wc.pride_id]
         ]
     output:
-        stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv"
+        stats_csv= results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/bysample_stats.csv"
     conda:
         "envs/python.yaml"
     script:
@@ -371,7 +371,7 @@ rule get_bysample_stats:
 rule group_bysample_stats:
     input:
         stats_csv=expand(
-                results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/nonsmoothed_bysample_stats.csv",
+                results_peptide_dir + "/{search_type}_{group_type}/{pride_id}-{database}/{approach}/bysample_stats.csv",
                 search_type=config["search_type"],
                 group_type=config["group_type"],
                 approach=config["approach"],
