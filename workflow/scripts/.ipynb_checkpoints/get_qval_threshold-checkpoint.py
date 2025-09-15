@@ -33,8 +33,8 @@ threshold_df=pd.DataFrame(columns=path_columns)
 
 for i, row in stats_df.iterrows():
     """
-     If minimal FDP is < 1%, then select either q-value for FDP < 1% or a minimal FDP, which ever is available.
-     If minimal FDP or it's q-value are >5%, then set q-value threshold 0.1%.
+     If cutoff FDP is < 1%, then select either q-value for FDP < 1% or a minimal FDP, which ever is available.
+     If cutoff FDP or it's q-value are >5%, then set q-value threshold 0.1%.
     """
     j=len(threshold_df)
     threshold_df.loc[j,path_columns]= row[path_columns]
@@ -57,7 +57,7 @@ for i, row in stats_df.iterrows():
     fdp_cutoff=tmp.paired_fdp.max()
     fdp_cutoff_q_min=tmp.q_value.min()
     fdp_cutoff_q_max=tmp.q_value.max()
-    fail_sel_cutoff= pd.isna(max_score_FDP_cutoff)
+    fail_sel_cutoff= pd.isna(max_score_FDP_cutoff) or fdp_cutoff_q_max > 5
 
             
     threshold_df.loc[j, [

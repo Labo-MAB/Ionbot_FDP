@@ -9,7 +9,7 @@ junk/
 IonbotData_rerun_subset/**
 workflow/scripts/.ipynb_checkpoints/**
 *.zip
-IonbotData_rerun_all_020925/**
+IonbotData_rerun_all/**
 030925-Ionbot_FDP-rerun-all-resultsqc/**
 150925-Ionbot_FDP-oui-discovery-tpp-fragpipe-runsresultsqc/**
 snakemake.log
