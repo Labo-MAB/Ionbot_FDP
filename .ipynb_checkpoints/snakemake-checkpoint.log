@@ -1,0 +1,42 @@
+/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/Snakefile:242: SyntaxWarning: invalid escape sequence '\-'
+  
+Assuming unrestricted shared filesystem usage.
+host: ip40
+Building DAG of jobs...
+Your conda installation is not configured to use strict channel priorities. This is however important for having robust and correct environments (for details, see https://conda-forge.org/docs/user/tipsandtricks.html). Please consider to configure strict priorities by executing 'conda config --set channel_priority strict'.
+Creating conda environment envs/python.yaml...
+Downloading and installing remote packages.
+CreateCondaEnvironmentException:
+Could not create conda environment from /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/envs/python.yaml:
+Command:
+conda env create --quiet --no-default-packages --file "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/1c5a094f0389b2fb9b3d4c0e1f036745_.yaml" --prefix "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/1c5a094f0389b2fb9b3d4c0e1f036745_"
+Output:
+Retrieving notices: ...working... done
+Channels:
+ - conda-forge
+ - defaults
+ - bioconda
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... failed
+
+PackagesNotFoundError: The following packages are not available from current channels:
+
+  - re
+
+Current channels:
+
+  - https://conda.anaconda.org/conda-forge
+  - https://repo.anaconda.com/pkgs/main
+  - https://repo.anaconda.com/pkgs/r
+  - https://conda.anaconda.org/bioconda
+
+To search for alternate channels that may provide the conda package you're
+looking for, navigate to
+
+    https://anaconda.org
+
+and use the search bar at the top of the page.
+
+
+

@@ -1,42 +1,230 @@
-/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/Snakefile:242: SyntaxWarning: invalid escape sequence '\-'
+/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/Snakefile:257: SyntaxWarning: invalid escape sequence '\-'
   
 Assuming unrestricted shared filesystem usage.
 host: ip40
 Building DAG of jobs...
 Your conda installation is not configured to use strict channel priorities. This is however important for having robust and correct environments (for details, see https://conda-forge.org/docs/user/tipsandtricks.html). Please consider to configure strict priorities by executing 'conda config --set channel_priority strict'.
-Creating conda environment envs/python.yaml...
-Downloading and installing remote packages.
-CreateCondaEnvironmentException:
-Could not create conda environment from /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/envs/python.yaml:
-Command:
-conda env create --quiet --no-default-packages --file "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/1c5a094f0389b2fb9b3d4c0e1f036745_.yaml" --prefix "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/1c5a094f0389b2fb9b3d4c0e1f036745_"
-Output:
-Retrieving notices: ...working... done
-Channels:
- - conda-forge
- - defaults
- - bioconda
-Platform: linux-64
-Collecting package metadata (repodata.json): ...working... done
-Solving environment: ...working... failed
+Using shell: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/bin/bash
+Provided cores: 62
+Rules claiming more threads will be scaled down.
+Provided resources: mem_gb=15
+Job stats:
+job                                             count
+--------------------------------------------  -------
+all                                                 1
+get_noncanonical_groupwalk_qvalue_thresholds        1
+get_noncanonical_groupwise_qvalue_thresholds        1
+group_stats_csv                                     1
+group_subset_stats_csv                              1
+total                                               5
 
-PackagesNotFoundError: The following packages are not available from current channels:
+Select jobs to execute...
+Execute 4 jobs...
 
-  - re
-
-Current channels:
-
-  - https://conda.anaconda.org/conda-forge
-  - https://repo.anaconda.com/pkgs/main
-  - https://repo.anaconda.com/pkgs/r
-  - https://conda.anaconda.org/bioconda
-
-To search for alternate channels that may provide the conda package you're
-looking for, navigate to
-
-    https://anaconda.org
-
-and use the search bar at the top of the page.
-
-
-
+[Mon Sep 15 20:25:33 2025]
+localrule group_stats_csv:
+    input: results/peptide_level/TPP_PTM/classic_stats.csv, results/peptide_level/TPP_PTM/groupwalk_stats.csv, results/peptide_level/TPP_PTM/groupwise_stats.csv, results/peptide_level/FragPipe_PTM/classic_stats.csv, results/peptide_level/FragPipe_PTM/groupwalk_stats.csv, results/peptide_level/FragPipe_PTM/groupwise_stats.csv
+    output: results/peptide_level/all_stats.csv
+    jobid: 925
+    reason: Updated input files: results/peptide_level/TPP_PTM/classic_stats.csv, results/peptide_level/FragPipe_PTM/classic_stats.csv, results/peptide_level/FragPipe_PTM/groupwise_stats.csv, results/peptide_level/TPP_PTM/groupwise_stats.csv, results/peptide_level/FragPipe_PTM/groupwalk_stats.csv, results/peptide_level/TPP_PTM/groupwalk_stats.csv
+    resources: tmpdir=/tmp
+[Mon Sep 15 20:25:33 2025]
+localrule get_noncanonical_groupwalk_qvalue_thresholds:
+    input: results/peptide_level/all_bysample_stats_subsets.csv, results/peptide_level
+    output: results/peptide_level/noncanonical_groupwalk_qvalue_thresholds.csv, results/figures/noncanonical_groupwalk_qvalue_thresholds.svg
+    jobid: 1021
+    reason: Forced execution
+    resources: tmpdir=/tmp
+[Mon Sep 15 20:25:33 2025]
+localrule get_noncanonical_groupwise_qvalue_thresholds:
+    input: results/peptide_level/all_bysample_stats_subsets.csv, results/peptide_level
+    output: results/peptide_level/noncanonical_groupwise_qvalue_thresholds.csv, results/figures/noncanonical_groupwise_qvalue_thresholds.svg
+    jobid: 1020
+    reason: Missing output files: results/peptide_level/noncanonical_groupwise_qvalue_thresholds.csv, results/figures/noncanonical_groupwise_qvalue_thresholds.svg
+    resources: tmpdir=/tmp
+[Mon Sep 15 20:25:33 2025]
+localrule group_subset_stats_csv:
+    input: results/peptide_level/TPP_PTM/classic_stats_subset.csv, results/peptide_level/TPP_PTM/groupwalk_stats_subset.csv, results/peptide_level/TPP_PTM/groupwise_stats_subset.csv, results/peptide_level/FragPipe_PTM/classic_stats_subset.csv, results/peptide_level/FragPipe_PTM/groupwalk_stats_subset.csv, results/peptide_level/FragPipe_PTM/groupwise_stats_subset.csv
+    output: results/peptide_level/all_subsets_stats.csv
+    jobid: 926
+    reason: Updated input files: results/peptide_level/TPP_PTM/groupwise_stats_subset.csv, results/peptide_level/FragPipe_PTM/groupwalk_stats_subset.csv, results/peptide_level/FragPipe_PTM/classic_stats_subset.csv, results/peptide_level/TPP_PTM/classic_stats_subset.csv, results/peptide_level/TPP_PTM/groupwalk_stats_subset.csv, results/peptide_level/FragPipe_PTM/groupwise_stats_subset.csv
+    resources: tmpdir=/tmp
+Activating conda environment: .snakemake/conda/a86141298131c229c9bda1697544765d_
+Activating conda environment: .snakemake/conda/a86141298131c229c9bda1697544765d_
+[Mon Sep 15 20:25:33 2025]
+Finished jobid: 925 (Rule: group_stats_csv)
+1 of 5 steps (20%) done
+[Mon Sep 15 20:25:33 2025]
+Finished jobid: 926 (Rule: group_subset_stats_csv)
+2 of 5 steps (40%) done
+Activating conda environment: .snakemake/conda/a86141298131c229c9bda1697544765d_
+Activating conda environment: .snakemake/conda/a86141298131c229c9bda1697544765d_
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_01_hu_c1_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_02_hu_p1_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_03_hu_c2_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_04_hu_p2_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_05_hu_c3_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_06_hu_p3_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD014258-openprot/groupwise/subsets/noncanonical_esc-hf-sample-bt474_fdp.csv
+results/peptide_level/TPP_PTM/PXD014258-openprot/groupwise/subsets/noncanonical_esc-hf-sample-mcf_fdp.csv
+results/peptide_level/TPP_PTM/PXD014258-openprot/groupwise/subsets/noncanonical_esc-hf-samplehela_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am7_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am8_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am9_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am10_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am11_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am12_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am13_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am14_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am15_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am16_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am17_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am18_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am19_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am20_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am21_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_01_hu_c1_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_02_hu_p1_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_03_hu_c2_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_04_hu_p2_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_05_hu_c3_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwise/subsets/noncanonical_130327_o2_06_hu_p3_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD014258-openprot/groupwise/subsets/noncanonical_esc-hf-sample-bt474_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD014258-openprot/groupwise/subsets/noncanonical_esc-hf-sample-mcf_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD014258-openprot/groupwise/subsets/noncanonical_esc-hf-samplehela_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am7_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am8_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am9_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am10_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am11_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am12_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am13_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am14_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am15_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am16_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am17_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am18_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am19_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am20_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwise/subsets/noncanonical_am21_fdp.csv
+Traceback (most recent call last):
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/scripts/tmpd49ar1t2.get_qval_threshold.py", line 72, in <module>
+    threshold_df["q_sel_final"] = threshold_df.apply(lambda: 0.1 if x["fail_sel_cutoff"] else x["fdp_cutoff_q_max"], axis=1)
+                                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_/lib/python3.13/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+           ~~~~~~~~^^
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_/lib/python3.13/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_/lib/python3.13/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_/lib/python3.13/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_01_hu_c1_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_02_hu_p1_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_03_hu_c2_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_04_hu_p2_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_05_hu_c3_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_06_hu_p3_2hr_fdp.csv
+results/peptide_level/TPP_PTM/PXD014258-openprot/groupwalk/subsets/noncanonical_esc-hf-sample-bt474_fdp.csv
+results/peptide_level/TPP_PTM/PXD014258-openprot/groupwalk/subsets/noncanonical_esc-hf-sample-mcf_fdp.csv
+results/peptide_level/TPP_PTM/PXD014258-openprot/groupwalk/subsets/noncanonical_esc-hf-samplehela_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am7_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am8_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am9_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am10_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am11_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am12_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am13_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am14_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am15_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am16_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am17_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am18_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am19_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am20_fdp.csv
+results/peptide_level/TPP_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am21_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_01_hu_c1_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_02_hu_p1_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_03_hu_c2_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_04_hu_p2_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_05_hu_c3_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD002057-openprot/groupwalk/subsets/noncanonical_130327_o2_06_hu_p3_2hr_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD014258-openprot/groupwalk/subsets/noncanonical_esc-hf-sample-bt474_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD014258-openprot/groupwalk/subsets/noncanonical_esc-hf-sample-mcf_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD014258-openprot/groupwalk/subsets/noncanonical_esc-hf-samplehela_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am7_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am8_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am9_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am10_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am11_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am12_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am13_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am14_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am15_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am16_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am17_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am18_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am19_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am20_fdp.csv
+results/peptide_level/FragPipe_PTM/PXD005833-openprot/groupwalk/subsets/noncanonical_am21_fdp.csv
+TypeError: <lambda>() takes 0 positional arguments but 1 was given
+Traceback (most recent call last):
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/scripts/tmpw7gol59g.get_qval_threshold.py", line 72, in <module>
+    threshold_df["q_sel_final"] = threshold_df.apply(lambda: 0.1 if x["fail_sel_cutoff"] else x["fdp_cutoff_q_max"], axis=1)
+                                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_/lib/python3.13/site-packages/pandas/core/frame.py", line 10374, in apply
+    return op.apply().__finalize__(self, method="apply")
+           ~~~~~~~~^^
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_/lib/python3.13/site-packages/pandas/core/apply.py", line 916, in apply
+    return self.apply_standard()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_/lib/python3.13/site-packages/pandas/core/apply.py", line 1063, in apply_standard
+    results, res_index = self.apply_series_generator()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_/lib/python3.13/site-packages/pandas/core/apply.py", line 1081, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: <lambda>() takes 0 positional arguments but 1 was given
+RuleException:
+CalledProcessError in file "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/Snakefile", line 447:
+Command 'source /home/vvshazia/miniconda3/bin/activate '/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_'; set -euo pipefail;  python /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/scripts/tmpd49ar1t2.get_qval_threshold.py' returned non-zero exit status 1.
+[Mon Sep 15 20:25:35 2025]
+Error in rule get_noncanonical_groupwise_qvalue_thresholds:
+    message: None
+    jobid: 1020
+    input: results/peptide_level/all_bysample_stats_subsets.csv, results/peptide_level
+    output: results/peptide_level/noncanonical_groupwise_qvalue_thresholds.csv, results/figures/noncanonical_groupwise_qvalue_thresholds.svg
+    conda-env: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_
+RuleException:
+CalledProcessError in file "/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/Snakefile", line 462:
+Command 'source /home/vvshazia/miniconda3/bin/activate '/project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_'; set -euo pipefail;  python /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/scripts/tmpw7gol59g.get_qval_threshold.py' returned non-zero exit status 1.
+[Mon Sep 15 20:25:35 2025]
+Error in rule get_noncanonical_groupwalk_qvalue_thresholds:
+    message: None
+    jobid: 1021
+    input: results/peptide_level/all_bysample_stats_subsets.csv, results/peptide_level
+    output: results/peptide_level/noncanonical_groupwalk_qvalue_thresholds.csv, results/figures/noncanonical_groupwalk_qvalue_thresholds.svg
+    conda-env: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Mon Sep 15 20:25:35 2025]
+Error in rule get_noncanonical_groupwalk_qvalue_thresholds:
+    message: None
+    jobid: 1021
+    input: results/peptide_level/all_bysample_stats_subsets.csv, results/peptide_level
+    output: results/peptide_level/noncanonical_groupwalk_qvalue_thresholds.csv, results/figures/noncanonical_groupwalk_qvalue_thresholds.svg
+    conda-env: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_
+[Mon Sep 15 20:25:35 2025]
+Error in rule get_noncanonical_groupwise_qvalue_thresholds:
+    message: None
+    jobid: 1020
+    input: results/peptide_level/all_bysample_stats_subsets.csv, results/peptide_level
+    output: results/peptide_level/noncanonical_groupwise_qvalue_thresholds.csv, results/figures/noncanonical_groupwise_qvalue_thresholds.svg
+    conda-env: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/conda/a86141298131c229c9bda1697544765d_
+Complete log(s): /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/.snakemake/log/2025-09-15T202530.968299.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.
