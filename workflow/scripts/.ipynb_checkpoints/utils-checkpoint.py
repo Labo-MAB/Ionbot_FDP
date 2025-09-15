@@ -294,12 +294,16 @@ def plot_qval_thresholds(data,suptitle):
     
     if len(groups) == 1:  # if only one group, axes is not iterable
         axes = [axes]
+
+    markers={True:"s",False:"o"}
     
     for ax, (search_type, group) in zip(axes, groups):
-        x = group.q_sel.to_numpy() #group.fdp_sel_q_min_controled.to_numpy() #x = group.fdp_sel_q_max_smooth.to_numpy() #x = group.q_sel.to_numpy()
-        y = group.q_sel_fdp.to_numpy()
-    
-        ax.scatter(x, y, s=3, zorder=3)
+
+        for marker_label, marker_group in group.groupby("over_5"):
+            x = marker_group.q_sel_final.to_numpy() #group.fdp_sel_q_min_controled.to_numpy() #x = group.fdp_sel_q_max_smooth.to_numpy() #x = group.q_sel.to_numpy()
+            y = marker_group.q_sel_fdp.to_numpy()
+        
+            ax.scatter(x, y, s=3, zorder=3 , marker=markers[marker_label], label= "set stringent 0.1%" if marker_label else "set based on data")
     
         # Lines
         ax.axhline(5, color="red", linestyle="-", label="FDP 5%", zorder=2)
@@ -316,7 +320,7 @@ def plot_qval_thresholds(data,suptitle):
         ax.set_ylabel("Corresponding FDP")
         ax.set_xlabel("Selected q-value threshold (FDP < 1% or smallest FDP)")
         ax.set_title(search_type)
-        ax.legend(loc="upper left")
+        ax.legend(loc="upper right")
         
     plt.tight_layout()
     plt.show()

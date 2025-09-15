@@ -34,6 +34,7 @@ threshold_df=pd.DataFrame(columns=path_columns)
 for i, row in stats_df.iterrows():
     """
      If minimal FDP is < 1%, then select either q-value for FDP < 1% or a minimal FDP, which ever is available.
+     If minimal FDP or it's q-value are >5%, then set q-value threshold 0.1%.
     """
     j=len(threshold_df)
     threshold_df.loc[j,path_columns]= row[path_columns]
@@ -47,7 +48,7 @@ for i, row in stats_df.iterrows():
     #apply smoothing
     window_factor=0.005 #if len(df)>200 else 0.05
     ROLLING_WINDOW=int(math.ceil(window_factor*len(df)))
-    ROLLING_WINDOW= 10 if ROLLING_WINDOW<1 else ROLLING_WINDOW
+    ROLLING_WINDOW= 10 if ROLLING_WINDOW<10 else ROLLING_WINDOW
     df=df[["q_value", "paired_fdp", "lower_bound_fdp"]].rolling(window=ROLLING_WINDOW).mean()
 
     fdp_min, fdp_min_faild_5, fdp_min_q_max, fdp_1_q_max, q_sel , q_sel_fdp, q_sel_fail_5, fdp_sel_q_max_smooth , fdp_sel_q_min_controled,  q_sel_lower_bound_fdp = [None]*10
@@ -97,7 +98,9 @@ for i, row in stats_df.iterrows():
         fdp_min_q_max, fdp_1_q_max,
         q_sel , q_sel_fdp, q_sel_fail_5, fdp_sel_q_max_smooth, fdp_sel_q_min_controled, q_sel_lower_bound_fdp,
     ]
-
+    
+threshold_df["over_5"] = ((threshold_df.q_sel_fdp>=5)|(threshold_df.q_sel_fail_5))
+threshold_df.loc[(threshold_df.over_5), "q_sel_final"] = 0.1
 threshold_df.to_csv(THRESHOLDS_CSV,index=False)
 
 #custom order on search_type for visualisation
