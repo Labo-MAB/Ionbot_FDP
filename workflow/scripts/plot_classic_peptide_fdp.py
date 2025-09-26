@@ -16,7 +16,6 @@ STATS_CSV = snakemake.output["stats_csv"]
 PXD = list(snakemake.params["pxd"].keys())
 DB = list(snakemake.params["databases"].keys())
 APPROACH = snakemake.wildcards["approach"]
-GROUP_TYPE = snakemake.wildcards["group_type"]
 SEARCH_TYPE = snakemake.wildcards["search_type"]
 
 run_results = defaultdict(lambda: defaultdict(lambda: defaultdict(pd.DataFrame)))
@@ -31,7 +30,6 @@ for pxd in PXD:
             print("Error: no files matching the given pattern:", pat)
             sys.exit(1)
         for file_ in files:
-            # run_name = pat.search(file_).group()
             run_name = os.path.basename(file_).split(".")[0]
 
             with open(file_, "r") as f:
@@ -86,7 +84,6 @@ fig.savefig(AVG_FDP)
 # Concat all stats in a df and save to csv
 stats_df = pd.concat(stats_series, axis=1).transpose()
 stats_df["search_type"] = SEARCH_TYPE
-stats_df["group_type"] = GROUP_TYPE
 stats_df["approach"] = APPROACH
 
 with open(STATS_CSV, "w") as f:

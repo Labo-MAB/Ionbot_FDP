@@ -10,6 +10,8 @@ IonbotData_rerun_subset/**
 workflow/scripts/.ipynb_checkpoints/**
 *.zip
 IonbotData_rerun_all/**
+IonbotData_rerun_all_020925/**
 030925-Ionbot_FDP-rerun-all-resultsqc/**
 150925-Ionbot_FDP-oui-discovery-tpp-fragpipe-runsresultsqc/**
 snakemake.log
+IonbotData_oui_discovery_tpp_fragpipe_160925/**

@@ -1,0 +1,85 @@
+databases:
+  - Human_2023_01_canonical.fasta
+  - Human_2023_01_trembl.fasta
+  - openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01.fasta
+
+pride_ids:
+  PXD002057:
+    - 130327_o2_01_hu_c1_2hr
+    - 130327_o2_02_hu_p1_2hr
+    - 130327_o2_03_hu_c2_2hr
+    - 130327_o2_04_hu_p2_2hr
+    - 130327_o2_05_hu_c3_2hr
+    - 130327_o2_06_hu_p3_2hr
+  PXD014258:
+    - esc-hf-sample-bt474
+    - esc-hf-sample-mcf
+    - esc-hf-samplehela
+  PXD005833:
+    - am7
+    - am8
+    - am9
+    - am10
+    - am11
+    - am12
+    - am13
+    - am14
+    - am15
+    - am16
+    - am17
+    - am18
+    - am19
+    - am20
+    - am21
+  
+db_names:
+  canon: Human_2023_01_canonical
+  trembl: Human_2023_01_trembl
+  openprot: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
+
+approach:
+    - classic
+    - groupwalk
+    - groupwise
+
+group_type:
+    - PTM
+
+search_type:
+    - TPP
+    - FragPipe
+
+subset:
+    - canonical
+    - noncanonical
+
+data_dir: data
+
+
+data_subdirs:
+    runs_peptide: runs/peptide_level
+    fasta: fasta
+    entrapment: entrapment
+
+    
+results_dir: results
+
+
+results_subdirs:
+    figures: figures
+    peptide_level: peptide_level
+
+    
+qc_figures: qc/figures
+    
+
+plot_script:
+  all_groupwalk_peptide: plot_classic_peptide_fdp.py
+  # canonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
+  # noncanonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
+  all_groupwise_peptide: plot_classic_peptide_fdp.py
+  # canonical_groupwise_peptide: plot_grouped_peptide_fdp.py
+  # noncanonical_groupwise_peptide: plot_grouped_peptide_fdp.py
+
+path:
+  fdrbench: /project/def-marie87/vvshazia/FDRBench/fdrbench-0.0.3/fdrbench-0.0.3.jar

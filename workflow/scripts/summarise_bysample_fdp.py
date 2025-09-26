@@ -20,7 +20,6 @@ try:
 except:
     DB = "openprot"
 APPROACH = snakemake.wildcards["approach"]
-GROUP_TYPE = snakemake.wildcards["group_type"]
 SEARCH_TYPE = snakemake.wildcards["search_type"]
 
 required_cols = ["q_value", "lower_bound_fdp", "paired_fdp"]
@@ -74,7 +73,6 @@ else:
 stats_df["dataset"] = PXD
 stats_df["database"] = DB
 stats_df["search_type"] = SEARCH_TYPE
-stats_df["group_type"] = GROUP_TYPE
 stats_df["approach"] = APPROACH
 
 with open(STATS_CSV, "w") as f:

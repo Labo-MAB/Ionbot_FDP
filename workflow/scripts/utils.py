@@ -61,22 +61,46 @@ def get_stats(df, colname):
     "Count the number of identified peptides or proteins at the 1% FDR"
 
     # Number of peptides discovered at 1% FDR (no duplicate peptides)
-    idx = df.index[df["q_value"] < 1]
-    count = df[colname][idx].unique().shape[0]
+    idx_1fdr = df.index[df["q_value"] < 1]
+    count_1fdr = df[colname][idx_1fdr].unique().shape[0]
 
-    if idx.size != 0:
+    if idx_1fdr.size != 0:
         stats = {
-            "Total discoveries": count,
-            "Lower bound": f"{df['lower_bound_fdp'][idx[-1]]:.2f}%",
-            "Paired method": f"{df['paired_fdp'][idx[-1]]:.2f}%",
+            "Total discoveries": count_1fdr,
+            "Lower bound": f"{df['lower_bound_fdp'][idx_1fdr[-1]]:.2f}%",
+            "Paired method": f"{df['paired_fdp'][idx_1fdr[-1]]:.2f}%",
         }
     else:
         stats = {
-            "Total discoveries": count,
+            "Total discoveries": count_1fdr,
             "Lower bound": "0.00%",
             "Paired method": "0.00%",
         }
 
+    # Number of peptides discovered at 1% paired FDP (no duplicate peptides)
+    idx_1fdp = df.index[df["paired_fdp"] <= 1]
+    max_score_FDP_cutoff = df["score"][idx_1fdp].max()
+    idx_msc = df.index[df["score"] <= max_score_FDP_cutoff]
+    count_msc = df[colname][idx_msc].unique().shape[0]
+    max_score_engine = df["PEP"][idx_msc].max()
+
+    if idx_1fdp.size != 0:
+        stats.update( {
+            "Total discoveries 1% paired FDP": count_msc,
+            "Lower bound 1% paired FDP": f"{df['lower_bound_fdp'][idx_msc[-1]]:.2f}%",
+            "Paired method 1% paired FDP": f"{df['paired_fdp'][idx_msc[-1]]:.2f}%",
+            "Max score 1% paired FDP": max_score_FDP_cutoff,
+            "Max search engine score rank 1% paired FDP": max_score_engine,
+        } )
+    else:
+        stats.update( {
+            "Total discoveries 1% paired FDP": count_msc,
+            "Lower bound 1% paired FDP": "0.00%",
+            "Paired method 1% paired FDP": "0.00%",
+            "Max score 1% paired FDP": max_score_FDP_cutoff,
+            "Max search engine score rank 1% paired FDP": max_score_engine,
+        } )
+    
     return stats
 
 def get_rolling_window(df):
@@ -163,7 +187,8 @@ def plot_fdp(
     ax.axline((1, 0), (1, ax.get_ylim()[1]), color="grey", linestyle="--")
 
     # Add stats to figure
-    txt = "\n".join([f"{k}: {v}" for k, v in stats.items()])
+    stats_titles = ["Total discoveries", "Lower bound", "Paired method"] #Ignore others
+    txt = "\n".join([f"{k}: {v}" for k, v in stats.items() if k in stats_titles])
     ax.text(1.15, 10.5, txt, va="top")
 
     if row_title is not None:

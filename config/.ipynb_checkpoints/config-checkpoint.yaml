@@ -39,11 +39,6 @@ db_names:
 
 approach:
     - classic
-    - groupwalk
-    - groupwise
-
-group_type:
-    - PTM
 
 search_type:
     - TPP
@@ -53,7 +48,11 @@ subset:
     - canonical
     - noncanonical
 
-data_dir: data
+# Dict to map FDR approach with its corresponding column
+q_values_names:
+    classic: global_q_peptideprophet_probability
+
+data_dir: IonbotData_oui_discovery_tpp_fragpipe_160925/data
 
 
 data_subdirs:
