@@ -1,20 +1,11 @@
-## Plot to redo
+## Changes
 
-- Classic FDR with all databases (peptide-level)
-- Groupwise FDR with all databases (peptide-level)
-- Classic FDR (peptide-level) with the following columns:
-
-  1. Canonical
-  2. Non-canonical
-
-## Optimisation
-
-- move peptides and score column name to config
-- move q_value_mapping to config
-- move db_mapper to config
-- move group_mapper to config
-- not relevent: add is_unique column not through dictionary looping but dataframe merge
-- done: add sorting of .csv files prior to saving as .tsv (just in case)
-- done: add to rules selecting best FDR threshold for 1% FDP (if not available, show min FDR value).
-- done: add rule for stats on non-smoothed (no rolling window) data
-- done: move input/output directories to config
+- map q-value column name in config
+- leave only classic q-value
+- no PTM grouping anymore, only canonical/non-canonical
+- calculate again PEP
+- sort IDs with q-values and PEP as in https://github.com/Noble-Lab/FDRBench_manuscript/blob/main/run_fdp_calc.R
+- entrapment peptides are not removed according to https://zenodo.org/records/15073580 figure4_data.zip
+- set score as a row number of sorted peptide level (starts from 1)
+- change in FDRBench cmb to score:0
+- collect stats for 1% FDR and 1% paired FDP threshold
