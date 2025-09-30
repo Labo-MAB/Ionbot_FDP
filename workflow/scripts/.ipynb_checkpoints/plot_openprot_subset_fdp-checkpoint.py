@@ -29,7 +29,8 @@ for pxd in PXD:
     pxd_files = [f for f in INFILES if pxd in f]
     for group in groups:
         # Get all files for the given PXD
-        files = [f for f in pxd_files if group in f]
+
+        files = [f for f in pxd_files if f.split('/')[-1].startswith(group)]
 
         if len(files) == 0:
             raise ValueError(f"No files found for PXD {pxd}")

@@ -9,3 +9,5 @@
 - set score as a row number of sorted peptide level (starts from 1)
 - change in FDRBench cmb to score:0
 - collect stats for 1% FDR and 1% paired FDP threshold
+- maybe we should have add "-Convert I to L" in FDRBench database generation.... -_-
+- recalculate q-value for peptide level

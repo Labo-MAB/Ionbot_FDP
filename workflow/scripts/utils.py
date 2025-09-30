@@ -42,6 +42,8 @@ def average_runs(df,rolling_window):
     cols = ["combined_fdp", "lower_bound_fdp", "paired_fdp", "q_value"]
     averaged_df = df[cols].rolling(window=rolling_window).mean()
     averaged_df["peptide"] = df.peptide
+    averaged_df["score"] = df.score
+    averaged_df["PEP"] = df.PEP
     return averaged_df
 
 
@@ -79,26 +81,39 @@ def get_stats(df, colname):
 
     # Number of peptides discovered at 1% paired FDP (no duplicate peptides)
     idx_1fdp = df.index[df["paired_fdp"] <= 1]
-    max_score_FDP_cutoff = df["score"][idx_1fdp].max()
-    idx_msc = df.index[df["score"] <= max_score_FDP_cutoff]
+    #---- comment if needed - by rank
+    # get ranks of PEP
+    df["rank"] = df["PEP"].rank(method="dense", ascending=True)
+    max_score_FDP_cutoff = df["rank"][idx_1fdp].max()
+    idx_msc = df.index[df["rank"] <= max_score_FDP_cutoff]
+    #----stop
+    #*****uncomment if needed - by order
+    #max_score_FDP_cutoff = df["score"][idx_1fdp].max()
+    # Ignore this comments
+    ## In original publication of FDRBench there is one filter on (<= max_score_FDP_cutoff)
+    ## Filter (<= paired_fdp 1%) is redundant as in original publication all runs of 1 datasets were analysed with FDRBench together.
+    ## But, as we use this function also by dataset where runs are analysed searetly - this filter (<= paired_fdp 1%) is nessesary.
+    #idx_msc = df.index[df["score"] <= max_score_FDP_cutoff]
+    #*****uncomment if needed
     count_msc = df[colname][idx_msc].unique().shape[0]
     max_score_engine = df["PEP"][idx_msc].max()
+    #Note: when samples are analysed separatly by FDRBench but together with this function - the output may be invalid.
 
     if idx_1fdp.size != 0:
         stats.update( {
             "Total discoveries 1% paired FDP": count_msc,
             "Lower bound 1% paired FDP": f"{df['lower_bound_fdp'][idx_msc[-1]]:.2f}%",
             "Paired method 1% paired FDP": f"{df['paired_fdp'][idx_msc[-1]]:.2f}%",
-            "Max score 1% paired FDP": max_score_FDP_cutoff,
-            "Max search engine score rank 1% paired FDP": max_score_engine,
+            "Max rank 1% paired FDP": max_score_FDP_cutoff,
+            "Max search engine score 1% paired FDP": max_score_engine,
         } )
     else:
         stats.update( {
             "Total discoveries 1% paired FDP": count_msc,
             "Lower bound 1% paired FDP": "0.00%",
             "Paired method 1% paired FDP": "0.00%",
-            "Max score 1% paired FDP": max_score_FDP_cutoff,
-            "Max search engine score rank 1% paired FDP": max_score_engine,
+            "Max rank 1% paired FDP": max_score_FDP_cutoff,
+            "Max search engine score 1% paired FDP": max_score_engine,
         } )
     
     return stats

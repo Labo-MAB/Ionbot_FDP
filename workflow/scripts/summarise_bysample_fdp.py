@@ -22,7 +22,7 @@ except:
 APPROACH = snakemake.wildcards["approach"]
 SEARCH_TYPE = snakemake.wildcards["search_type"]
 
-required_cols = ["q_value", "lower_bound_fdp", "paired_fdp"]
+required_cols = ["score","q_value", "lower_bound_fdp", "paired_fdp"]
 
 subsets = ['canonical', 'noncanonical']
 

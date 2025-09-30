@@ -10,6 +10,7 @@ import numpy as np
 import ast
 import re
 import warnings
+import pyteomics.auxiliary as aux
 
 # Ignore pandas DtypeWarning
 warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
@@ -18,19 +19,28 @@ IDENTIFIED_PEPTIDES = snakemake.input["engine"]
 #DEGENERACY = snakemake.input["degeneracy"]
 PAIRS = snakemake.input["pairs"]
 OUTDIR = snakemake.params["outdir"]
-SAMPLE = snakemake.wildcards["sample"]
+try:
+    SAMPLE = snakemake.wildcards["sample"]
+except:
+    SAMPLE = f'{snakemake.wildcards["pride_id"]}_{snakemake.wildcards['database']}_bydataset'
 q_values_names = snakemake.params["q_values_names"]
 
 with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
     df = pd.read_csv(f)
     df = df.sort_values('peptideprophet_probability',ascending=False)
-    df = df[~df.remove] #Remove decoys and contaminants
     # Remove duplicates (work on peptide level). 
     # Peptide score has to correspond to highest PSM score. 
     # As PSMs are prior sorted by peptideprophet_probability - it works.
     df = df.groupby("peptide", as_index=False).first()  
     df = df.sort_values('peptideprophet_probability',ascending=False)
     df["PEP"] = 1 - df['peptideprophet_probability']
+    # Calculate q-value for peptide level - classic
+    df = aux.target_decoy.qvalues(
+                df, key="PEP", reverse=False,
+                is_decoy=(df.isTarget == False),
+                q_label=f"q_value", formula=1, full_output=True
+            )
+    df = df[~df.remove] #Remove decoys and contaminants
 
 with open(PAIRS, "r", encoding="utf-8") as f:
     pairs = pd.read_csv(f, sep="\t")
@@ -107,7 +117,7 @@ for approach, q_col in q_values_names.items():
         tmp_df = df[[peptide_col, q_col, "PEP"]]
         # score is the row number according to https://github.com/Noble-Lab/FDRBench_manuscript/blob/main/run_fdp_calc.R
         # sort by both q_value and PEP as in FDRBench_manuscript/../run_fdp_calc.R
-        tmp_df = tmp_df.sort_values(by=['q_value', 'PEP'], ascending=True)
+        tmp_df = tmp_df.sort_values(by=[q_col, 'PEP'], ascending=True)
         tmp_df["score"] = np.arange(1, len(tmp_df) + 1) # starts from 1 as in FDRBench data in zenedo (figure4_data.zip)
         tmp_df.columns = ["peptide", "q_value", "PEP", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)
