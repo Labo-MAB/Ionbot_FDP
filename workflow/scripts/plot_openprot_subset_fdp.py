@@ -18,7 +18,6 @@ QC = snakemake.output["qc"]
 STATS_CSV = snakemake.output["stats_csv"]
 PXD = list(snakemake.params["pxd"].keys())
 APPROACH = snakemake.wildcards["approach"]
-GROUP_TYPE = snakemake.wildcards["group_type"]
 SEARCH_TYPE = snakemake.wildcards["search_type"]
 
 groups = ["canonical", "noncanonical"]
@@ -30,7 +29,8 @@ for pxd in PXD:
     pxd_files = [f for f in INFILES if pxd in f]
     for group in groups:
         # Get all files for the given PXD
-        files = [f for f in pxd_files if group in f]
+
+        files = [f for f in pxd_files if f.split('/')[-1].startswith(group)]
 
         if len(files) == 0:
             raise ValueError(f"No files found for PXD {pxd}")
@@ -92,7 +92,6 @@ fig.savefig(AVG_FDP)
 # Concat all stats in a df and save to csv
 stats_df = pd.concat(stats_series, axis=1).transpose()
 stats_df["search_type"] = SEARCH_TYPE
-stats_df["group_type"] = GROUP_TYPE
 stats_df["approach"] = APPROACH
 
 with open(STATS_CSV, "w") as f:

@@ -39,12 +39,6 @@ db_names:
 
 approach:
     - classic
-    - groupwalk
-    - groupwise
-
-group_type:
-    - PTM
-    - MassShift
 
 search_type:
     - ClosedSearch
@@ -54,18 +48,19 @@ subset:
     - canonical
     - noncanonical
 
-data_dir: IonbotData_rerun_all_020925/data
+# Dict to map FDR approach with its corresponding column
+q_values_names:
+    classic: q_value
+
+data_runs_peptide: IonbotData_ionbot_ranks_300925/data/runs/peptide_level
 
 
 data_subdirs:
-    runs_peptide: runs/peptide_level
-    fasta: fasta
+    fasta: data/fasta
+    entrapment: data/entrapment
 
     
-entrapment: data/entrapment
-
-    
-results_dir: IonbotData_rerun_all_020925/results
+results_dir: results
 
 
 results_subdirs:
@@ -73,28 +68,19 @@ results_subdirs:
     peptide_level: peptide_level
 
     
-qc_figures: IonbotData_rerun_all_020925/qc/figures
+qc_figures: qc/figures
 
-raw_dir: IonbotData_rerun_all_020925/raw
+#?
+raw_dir: IonbotData_ionbot_ranks_300925/raw
 
 raw_to_dataruns_peptide_level:
-    20250902-Peptide-Entrapment-noPTMs: ClosedSearch_PTM
-    20250902-Peptide-Entrapment-noPTMs-mass-shifts: ClosedSearch_MassShift
-    20250902-Peptide-Entrapment: OpenSearch_PTM
-    20250902-Peptide-Entrapment-mass-shifts: OpenSearch_MassShift
+    20250902-Peptide-Entrapment-noPTMs: ClosedSearch
+    20250902-Peptide-Entrapment: OpenSearch
 
 raw_to_dataruns_peptide_level_subdirs_suffix:
     entrapment-Pep-Canon: canon
     entrapment-Pep-Trembl: trembl
     entrapment-Pep-Open: open
-
-plot_script:
-  all_groupwalk_peptide: plot_classic_peptide_fdp.py
-  # canonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
-  # noncanonical_groupwalk_peptide: plot_grouped_peptide_fdp.py
-  all_groupwise_peptide: plot_classic_peptide_fdp.py
-  # canonical_groupwise_peptide: plot_grouped_peptide_fdp.py
-  # noncanonical_groupwise_peptide: plot_grouped_peptide_fdp.py
 
 path:
   fdrbench: /project/def-marie87/vvshazia/FDRBench/fdrbench-0.0.3/fdrbench-0.0.3.jar

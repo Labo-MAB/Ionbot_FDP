@@ -13,3 +13,9 @@ IonbotData_rerun_all/**
 150925-Ionbot_FDP-oui-discovery-tpp-fragpipe-runsresultsqc/**
 snakemake.log
 150925-Ionbot_FDP-rerun-all-resultsqc/**
+.ipynb_checkpoints/**
+IonbotData_ionbot_ranks_300925/**
+IonbotData_oui_discovery_tpp_fragpipe_160925/**
+IonbotData_tpp_fragpipe_ranks_290925/**
+workflow/scripts/.ipynb_checkpoints/**
+workflow/scripts/.ipynb_checkpoints/**

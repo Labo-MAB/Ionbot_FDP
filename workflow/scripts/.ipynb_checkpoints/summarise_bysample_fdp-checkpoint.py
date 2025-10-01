@@ -20,10 +20,9 @@ try:
 except:
     DB = "open"
 APPROACH = snakemake.wildcards["approach"]
-GROUP_TYPE = snakemake.wildcards["group_type"]
 SEARCH_TYPE = snakemake.wildcards["search_type"]
 
-required_cols = ["q_value", "lower_bound_fdp", "paired_fdp"]
+required_cols = ["score","q_value", "lower_bound_fdp", "paired_fdp"]
 
 subsets = ['canonical', 'noncanonical']
 
@@ -32,16 +31,16 @@ stats_series = []
 
 # Extract data
 for file_ in INFILES:
-    
+    print(file_)
     if not os.path.exists(file_):
         print(f"Warning: {file_} not found, skipping.")
         continue
         
     run_name = os.path.basename(file_).split(".")[0]
-    
+    print(run_name)
     # Extract subset name if present
     subset_name = identify_subset(run_name, subsets)
-
+    print(subset_name)
     with open(file_, "r") as f:
         df = pd.read_csv(f, sep=",")
 
@@ -74,7 +73,6 @@ else:
 stats_df["dataset"] = PXD
 stats_df["database"] = DB
 stats_df["search_type"] = SEARCH_TYPE
-stats_df["group_type"] = GROUP_TYPE
 stats_df["approach"] = APPROACH
 
 with open(STATS_CSV, "w") as f:
