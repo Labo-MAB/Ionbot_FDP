@@ -5,12 +5,16 @@ import math
 
 from utils import get_stats , identify_subset, get_rolling_window, average_runs
 
+#print("START")
 INPUT_CSV = snakemake.input["fdp"]
 
 if isinstance(INPUT_CSV, str):
     INFILES = [INPUT_CSV]
 else:
     INFILES = INPUT_CSV
+
+ANNOTATION_TXT = snakemake.input["pairs"]
+#print(ANNOTATION_TXT)
 
 STATS_CSV = snakemake.output["stats_csv"]
 PXD = snakemake.wildcards["pride_id"]
@@ -21,6 +25,7 @@ except:
     DB = "open"
 APPROACH = snakemake.wildcards["approach"]
 SEARCH_TYPE = snakemake.wildcards["search_type"]
+
 
 required_cols = ["score","q_value", "lower_bound_fdp", "paired_fdp"]
 
@@ -37,7 +42,7 @@ for file_ in INFILES:
         continue
         
     run_name = os.path.basename(file_).split(".")[0]
-    print(run_name)
+    #print(run_name)
     # Extract subset name if present
     subset_name = identify_subset(run_name, subsets)
     print(subset_name)
@@ -59,7 +64,7 @@ for file_ in INFILES:
         #smooth
         df = average_runs(df,rolling_window)
         
-        stats = get_stats(df, colname="peptide")
+        stats = get_stats(df, colname="peptide", annotation_txt=ANNOTATION_TXT)
         # Update stats list
         stats.update({"sample": run_name, "subset":subset_name})
         stats_series.append(pd.Series(stats))

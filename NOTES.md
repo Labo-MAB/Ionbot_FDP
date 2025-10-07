@@ -10,6 +10,7 @@
   - use Closed/OpenSearch PTM files as raw
   - include by dataset runs
   - regroup_ionbot_files - does not work properly. write it so it generates one file at once
+  - add pairs to grouping rules
 - regroup_ionbot_files.py
   - remove group_type
   - put only 20250902-Peptide-Entrapment-noPTMs.zip  20250902-Peptide-Entrapment.zip (no mass-shift)
@@ -23,6 +24,7 @@
 - utils.py
   - save score and psm_score columns
   - as psm_score higher-better, then select cutoff by min
+  - remove entrapment peptides before getting rank threshold
 - summarise_bysample_fdp.py
   - remove group_type
   - openprot -> open
