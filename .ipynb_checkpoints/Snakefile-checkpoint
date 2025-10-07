@@ -54,8 +54,8 @@ def get_subset_fdp_files(wc):
 
 #ruleorder: filter_peptide_csv > filter_peptide_subset_csv > calculate_peptide_fdp > calculate_subset_peptide_fdp > plot_peptide_fdp > plot_peptide_subset_fdp > group_stats_csv > group_subset_stats_csv > get_bysample_stats > group_bysample_stats > get_subset_bysample_stats > group_subset_bysample_stats 
 #ruleorder: concat_samples > filter_peptide_csv_bydataset > filter_peptide_subset_csv_bydataset > calculate_peptide_fdp_bydataset > calculate_subset_peptide_fdp_bydataset > get_bydataset_stats > group_bydataset_stats > get_subset_bydataset_stats > group_subset_bydataset_stats
-ruleorder: get_bydataset_stats > group_bydataset_stats > get_subset_bydataset_stats > group_subset_bydataset_stats
-#ruleorder: filter_peptide_csv > filter_peptide_subset_csv
+#ruleorder: get_bydataset_stats > group_bydataset_stats > get_subset_bydataset_stats > group_subset_bydataset_stats
+ruleorder: plot_peptide_fdp > plot_peptide_subset_fdp > group_stats_csv > group_subset_stats_csv > get_bysample_stats > group_bysample_stats > get_subset_bysample_stats > group_subset_bysample_stats 
 
 valid_prides = []
 valid_samples = []
@@ -97,22 +97,22 @@ rule all:
         #    sample=valid_samples
         #),
         # To generate the peptide-level FDP figures
-        #expand(
-        #    results_figures_dir + "/{search_type}/{approach}_peptide_fdp.svg",
-        #    approach=config["approach"],
-        #    search_type=config["search_type"],
-        #),
+        expand(
+            results_figures_dir + "/{search_type}/{approach}_peptide_fdp.svg",
+            approach=config["approach"],
+            search_type=config["search_type"],
+        ),
         # To generate the peptide-level FDP figures for OpenProt and peptide subsets
-        #expand(
-        #    results_figures_dir + "/{search_type}/{approach}_peptide_open_subset.svg",
-        #    approach=config["approach"],
-        #    search_type=config["search_type"],
-        #),
+        expand(
+            results_figures_dir + "/{search_type}/{approach}_peptide_open_subset.svg",
+            approach=config["approach"],
+            search_type=config["search_type"],
+        ),
         # To gather stats
-        #f"{results_peptide_dir}/all_stats.csv",
-        #f"{results_peptide_dir}/all_subsets_stats.csv",
-        #f"{results_peptide_dir}/all_bysample_stats.csv",
-        #f"{results_peptide_dir}/all_bysample_stats_subsets.csv",
+        f"{results_peptide_dir}/all_stats.csv",
+        f"{results_peptide_dir}/all_subsets_stats.csv",
+        f"{results_peptide_dir}/all_bysample_stats.csv",
+        f"{results_peptide_dir}/all_bysample_stats_subsets.csv",
         # concatinate samples into datasets
         #expand(
         #            data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{pride_id}_{database}_bydataset.csv",
@@ -122,8 +122,8 @@ rule all:
         #            approach=config["approach"]
         #),
         # To generate the peptide-level FDP csv by dataset
-        results_peptide_dir + "/all_bydataset_stats.csv",
-        results_peptide_dir + "/all_bydataset_stats_subsets.csv"
+        #results_peptide_dir + "/all_bydataset_stats.csv",
+        #results_peptide_dir + "/all_bydataset_stats_subsets.csv"
 
 #rule regroup_ionbot_files:
 #    """regroup ionbot output files, received from collaborator, to match wildcard logic of the pipeline."""
@@ -375,23 +375,23 @@ rule group_subset_bysample_stats:
 
 # do by dataset
 
-rule concat_samples:
-    """Concatenate data files of same dataset and database."""
-    input:
-        stats_csv=lambda wildcards: [
-            f for f in expand(
-                data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{sample}.csv",
-                search_type=[wildcards.search_type],
-                pride_id=[wildcards.pride_id],
-                database=[wildcards.database],
-                sample=config["pride_ids"][wildcards.pride_id]  # select samples for this pride_id
-            )
-            if not f.endswith("_fdp.csv")  # omit *_fdp.csv
-        ]
-    output:
-        merged_csv=data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{pride_id}_{database}_bydataset.csv"
-    script:
-        "workflow/scripts/concat_csv.py"
+#rule concat_samples:
+#    """Concatenate data files of same dataset and database."""
+#    input:
+#        stats_csv=lambda wildcards: [
+#            f for f in expand(
+#                data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{sample}.csv",
+#                search_type=[wildcards.search_type],
+#                pride_id=[wildcards.pride_id],
+#                database=[wildcards.database],
+#                sample=config["pride_ids"][wildcards.pride_id]  # select samples for this pride_id
+#            )
+#            if not f.endswith("_fdp.csv")  # omit *_fdp.csv
+#        ]
+#    output:
+#        merged_csv=data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{pride_id}_{database}_bydataset.csv"
+#    script:
+#        "workflow/scripts/concat_csv.py"
 
 #rule filter_peptide_csv_bydataset:
 #    """ Format the data into tsv
@@ -495,56 +495,56 @@ rule concat_samples:
 #        fi
 #        """
 
-rule get_bydataset_stats:
-    """ Summarise data of a given search_type, and approach
-      combination without smoothing the data. """
-    input:
-        fdp=results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/{pride_id}_{database}_bydataset_fdp.csv",
-        pairs = lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt"
-    output:
-        stats_csv= results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/bydataset_stats.csv"
-    conda:
-        "envs/python.yaml"
-    script:
-        "workflow/scripts/summarise_bysample_fdp.py"
+#rule get_bydataset_stats:
+#    """ Summarise data of a given search_type, and approach
+#      combination without smoothing the data. """
+#    input:
+#        fdp=results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/{pride_id}_{database}_bydataset_fdp.csv",
+#        pairs = lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt"
+#    output:
+#        stats_csv= results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/bydataset_stats.csv"
+#    conda:
+#        "envs/python.yaml"
+#    script:
+#        "workflow/scripts/summarise_bysample_fdp.py"
 
-rule group_bydataset_stats:
-    input:
-        stats_csv=expand(
-                results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/bydataset_stats.csv",
-                search_type=config["search_type"],
-                approach=config["approach"],
-                pride_id=config["pride_ids"],
-                database=config["db_names"],
-        )
-    output:
-        merged_csv= results_peptide_dir + "/all_bydataset_stats.csv"
-    script:
-        "workflow/scripts/concat_csv.py"
+#rule group_bydataset_stats:
+#    input:
+#        stats_csv=expand(
+#                results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/bydataset_stats.csv",
+#                search_type=config["search_type"],
+#                approach=config["approach"],
+#                pride_id=config["pride_ids"],
+#                database=config["db_names"],
+#        )
+#    output:
+#        merged_csv= results_peptide_dir + "/all_bydataset_stats.csv"
+#    script:
+#        "workflow/scripts/concat_csv.py"
 
-rule get_subset_bydataset_stats:
-    """ Summarise data of a given search_type, approach and subset in OpenProt
-      combination without smoothing the data. """
-    input:
-        fdp=results_peptide_dir + "/{search_type}/{pride_id}-open/{approach}/subsets/{subset}_{pride_id}_open_bydataset_fdp.csv",
-        pairs = f"{data_entrapment_dir}/peptide_{config['db_names']['open']}.txt"
-    output:
-        stats_csv= results_peptide_dir + "/{search_type}/{pride_id}-open/{approach}/subsets/{subset}_bydataset_stats_subsets.csv"
-    conda:
-        "envs/python.yaml"
-    script:
-        "workflow/scripts/summarise_bysample_fdp.py"
+#rule get_subset_bydataset_stats:
+#    """ Summarise data of a given search_type, approach and subset in OpenProt
+#      combination without smoothing the data. """
+#    input:
+#        fdp=results_peptide_dir + "/{search_type}/{pride_id}-open/{approach}/subsets/{subset}_{pride_id}_open_bydataset_fdp.csv",
+#        pairs = f"{data_entrapment_dir}/peptide_{config['db_names']['open']}.txt"
+#    output:
+#        stats_csv= results_peptide_dir + "/{search_type}/{pride_id}-open/{approach}/subsets/{subset}_bydataset_stats_subsets.csv"
+#    conda:
+#        "envs/python.yaml"
+#    script:
+#        "workflow/scripts/summarise_bysample_fdp.py"
 
-rule group_subset_bydataset_stats:
-    input:
-        stats_csv=expand(
-                results_peptide_dir + "/{search_type}/{pride_id}-open/{approach}/subsets/{subset}_bydataset_stats_subsets.csv",
-                search_type=config["search_type"],
-                approach=config["approach"],
-                pride_id=config["pride_ids"],
-                subset=config["subset"],
-        )
-    output:
-        merged_csv= results_peptide_dir + "/all_bydataset_stats_subsets.csv"
-    script:
-        "workflow/scripts/concat_csv.py"
+#rule group_subset_bydataset_stats:
+#    input:
+#        stats_csv=expand(
+#                results_peptide_dir + "/{search_type}/{pride_id}-open/{approach}/subsets/{subset}_bydataset_stats_subsets.csv",
+#                search_type=config["search_type"],
+#                approach=config["approach"],
+#                pride_id=config["pride_ids"],
+#                subset=config["subset"],
+#        )
+#    output:
+#        merged_csv= results_peptide_dir + "/all_bydataset_stats_subsets.csv"
+#    script:
+#        "workflow/scripts/concat_csv.py"
