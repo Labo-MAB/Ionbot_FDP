@@ -60,7 +60,7 @@ data_subdirs:
     entrapment: data/entrapment
 
     
-results_dir: results
+results_dir: IonbotData_tpp_fragpipe_ranks_290925/results
 
 
 results_subdirs:
@@ -68,7 +68,7 @@ results_subdirs:
     peptide_level: peptide_level
 
     
-qc_figures: qc/figures
+qc_figures: IonbotData_tpp_fragpipe_ranks_290925/qc/figures
     
 # It has to be peptide level!!!
 nonentr_data:

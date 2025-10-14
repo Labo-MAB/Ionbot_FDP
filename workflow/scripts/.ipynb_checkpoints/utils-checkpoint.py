@@ -59,11 +59,21 @@ def get_std_bound(df,rolling_window):
     return df[cols].rolling(window=rolling_window).std()
 
 
-def get_stats(df, colname):
+def get_stats(df, colname, annotation_txt):
     "Count the number of identified peptides or proteins at the 1% FDR"
+    if annotation_txt:
+        print("Annotation file is provided. Removing entrapment peptides for rank estimation.")
+        ann_df = pd.read_csv(annotation_txt, sep="\t")
+        # Annotate the peptides type
+        df = df.merge(ann_df, how="left", left_on=colname, right_on="sequence")
+        del ann_df
+        # Remove entrapment peptides
+        df2 = df[(df.peptide_type != "p_target")]
+    else:
+        print("Annotation file is NOT provided. Entrapment peptides are retained for rank estimation.")
 
     # Number of peptides discovered at 1% FDR (no duplicate peptides)
-    idx_1fdr = df.index[df["q_value"] < 1]
+    idx_1fdr = df.index[df["q_value"] <= 1]
     count_1fdr = df[colname][idx_1fdr].unique().shape[0]
 
     if idx_1fdr.size != 0:
@@ -79,41 +89,61 @@ def get_stats(df, colname):
             "Paired method": "0.00%",
         }
 
-    # Number of peptides discovered at 1% paired FDP (no duplicate peptides)
-    idx_1fdp = df.index[df["paired_fdp"] <= 1]
-    #---- comment if needed - by rank
-    # get ranks of PEP
-    df["rank"] = df["PEP"].rank(method="dense", ascending=True)
-    max_score_FDP_cutoff = df["rank"][idx_1fdp].max()
-    idx_msc = df.index[df["rank"] <= max_score_FDP_cutoff]
-    #----stop
-    #*****uncomment if needed - by order
-    #max_score_FDP_cutoff = df["score"][idx_1fdp].max()
-    # Ignore this comments
-    ## In original publication of FDRBench there is one filter on (<= max_score_FDP_cutoff)
-    ## Filter (<= paired_fdp 1%) is redundant as in original publication all runs of 1 datasets were analysed with FDRBench together.
-    ## But, as we use this function also by dataset where runs are analysed searetly - this filter (<= paired_fdp 1%) is nessesary.
-    #idx_msc = df.index[df["score"] <= max_score_FDP_cutoff]
-    #*****uncomment if needed
-    count_msc = df[colname][idx_msc].unique().shape[0]
-    max_score_engine = df["PEP"][idx_msc].max()
+    # If annotation file is available than select threshold excluding entrapment peptides
+    df3 = df2.copy() if annotation_txt else df.copy()
+    # get ranks of psm_score
+    df3["rank"] = df3["PEP"].rank(method="dense", ascending=True)
+
+    # Number of peptides discovered at 1% FDR
+    idx_1fdr2 = df3.index[df3["q_value"] <= 1]
+    # get threshold 
+    min_score_FDR_cutoff = df3["rank"][idx_1fdr2].max()
+    idx_fdr_msc = df3.index[df3["rank"] <= min_score_FDR_cutoff]
+    count_fdr_msc = df3[colname][idx_fdr_msc].unique().shape[0]
+    max_score_engine_fdr = df3["PEP"][idx_fdr_msc].max()
+
+    if idx_1fdr2.size != 0:
+        stats.update( {
+            "Total target discoveries 1% FDR": count_fdr_msc,
+            "Lower bound 1% FDR": f"{df['lower_bound_fdp'][idx_fdr_msc[-1]]:.2f}%",
+            "Paired method 1% FDR": f"{df['paired_fdp'][idx_fdr_msc[-1]]:.2f}%",
+            "Max rank 1% FDR": min_score_FDR_cutoff,
+            "Max search engine score 1% FDR": max_score_engine_fdr,
+        } )
+    else:
+        stats.update( {
+            "Total target discoveries 1% FDR": count_fdr_msc,
+            "Lower bound 1% FDR": "0.00%",
+            "Paired method 1% FDR": "0.00%",
+            "Max rank 1% FDR": min_score_FDR_cutoff,
+            "Max search engine score 1% FDR": max_score_engine_fdr,
+        } )
+    
+        
+    # Number of peptides discovered at 1% paired FDP
+    idx_1fdp = df3.index[df3["paired_fdp"] <= 1]
+    # get threshold 
+    min_score_FDP_cutoff = df3["rank"][idx_1fdp].max()
+    idx_fdp_msc = df3.index[df3["rank"] <= min_score_FDP_cutoff]
+    count_fdp_msc = df3[colname][idx_fdp_msc].unique().shape[0]
+    max_score_engine_fdp = df3["PEP"][idx_fdp_msc].max()
     #Note: when samples are analysed separatly by FDRBench but together with this function - the output may be invalid.
 
     if idx_1fdp.size != 0:
         stats.update( {
-            "Total discoveries 1% paired FDP": count_msc,
-            "Lower bound 1% paired FDP": f"{df['lower_bound_fdp'][idx_msc[-1]]:.2f}%",
-            "Paired method 1% paired FDP": f"{df['paired_fdp'][idx_msc[-1]]:.2f}%",
-            "Max rank 1% paired FDP": max_score_FDP_cutoff,
-            "Max search engine score 1% paired FDP": max_score_engine,
+            "Total target discoveries 1% paired FDP": count_fdp_msc,
+            "Lower bound 1% paired FDP": f"{df['lower_bound_fdp'][idx_fdp_msc[-1]]:.2f}%",
+            "Paired method 1% paired FDP": f"{df['paired_fdp'][idx_fdp_msc[-1]]:.2f}%",
+            "Max rank 1% paired FDP": min_score_FDP_cutoff,
+            "Max search engine score 1% paired FDP": max_score_engine_fdp,
         } )
     else:
         stats.update( {
-            "Total discoveries 1% paired FDP": count_msc,
+            "Total target discoveries 1% paired FDP": count_fdp_msc,
             "Lower bound 1% paired FDP": "0.00%",
             "Paired method 1% paired FDP": "0.00%",
-            "Max rank 1% paired FDP": max_score_FDP_cutoff,
-            "Max search engine score 1% paired FDP": max_score_engine,
+            "Max rank 1% paired FDP": min_score_FDP_cutoff,
+            "Max search engine score 1% paired FDP": max_score_engine_fdp,
         } )
     
     return stats
@@ -134,6 +164,7 @@ def plot_fdp(
     add_ylabel=True,
     colname="peptide", 
     rolling_window=ROLLING_WINDOW,
+    annotation_txt = None,
 ):
     "Plot the FDP metrics for the given dataframe"
     #if rolling_window is not defined, then select it according to set of rules
@@ -150,7 +181,7 @@ def plot_fdp(
     else:
         ax = axe
 
-    stats = get_stats(df, colname)
+    stats = get_stats(df, colname, annotation_txt)
 
     # Plot results
     ax.plot(

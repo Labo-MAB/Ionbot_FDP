@@ -76,19 +76,19 @@ rule all:
         #),
         #f"{results_peptide_dir}/all_stats.csv",
         #f"{results_peptide_dir}/all_subsets_stats.csv",
-        #f"{results_peptide_dir}/all_bysample_stats.csv",
-        #f"{results_peptide_dir}/all_bysample_stats_subsets.csv",
+        f"{results_peptide_dir}/all_bysample_stats.csv",
+        f"{results_peptide_dir}/all_bysample_stats_subsets.csv",
         # concatinate samples into datasets
-        expand(
-                    data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{pride_id}_{database}_bydataset.csv",
-                    search_type=config["search_type"],
-                    pride_id=config["pride_ids"],
-                    database=config["db_names"],
-                    approach=config["approach"]
-                ),
+        #expand(
+        #            data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{pride_id}_{database}_bydataset.csv",
+        #            search_type=config["search_type"],
+        #            pride_id=config["pride_ids"],
+        #            database=config["db_names"],
+        #            approach=config["approach"]
+        #        ),
         # To generate the peptide-level FDP csv by dataset
-        results_peptide_dir + "/all_bydataset_stats.csv",
-        results_peptide_dir + "/all_bydataset_stats_subsets.csv"
+        #results_peptide_dir + "/all_bydataset_stats.csv",
+        #results_peptide_dir + "/all_bydataset_stats_subsets.csv"
 
 
 rule filter_peptide_csv:
@@ -270,7 +270,8 @@ rule get_bysample_stats:
         fdp=lambda wc: [
              results_peptide_dir + f"/{wc.search_type}/{wc.pride_id}-{wc.database}/{wc.approach}/{sample}_fdp.csv"
             for sample in config["pride_ids"][wc.pride_id]
-        ]
+        ],
+        pairs = lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt"
     output:
         stats_csv= results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/bysample_stats.csv"
     conda:
@@ -299,7 +300,8 @@ rule get_subset_bysample_stats:
         fdp=lambda wc: [
             results_peptide_dir + f"/{wc.search_type}/{wc.pride_id}-openprot/{wc.approach}/subsets/{wc.subset}_{sample}_fdp.csv"
             for sample in config["pride_ids"][wc.pride_id]
-        ]
+        ],
+        pairs = f"{data_entrapment_dir}/peptide_{config['db_names']['openprot']}.txt"
     output:
         stats_csv= results_peptide_dir + "/{search_type}/{pride_id}-openprot/{approach}/subsets/{subset}_bysample_stats_subsets.csv"
     conda:
