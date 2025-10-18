@@ -28,14 +28,6 @@ q_values_names = snakemake.params["q_values_names"]
 # Read input files
 with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
     df = pd.read_csv(f)
-    df = df.sort_values('psm_score',ascending=False)
-    df = df.groupby("database_peptide", as_index=False).first()  # Remove duplicates
-    # Calculate q-value for peptide level - classic
-    df = aux.target_decoy.qvalues(
-                df, key="psm_score", reverse=True,
-                is_decoy=(df.database == "D"),
-                q_label=f"q_value", formula=1, full_output=True
-            )
     df = df[df["database"] == "T"]  # Drop out decoy peptides
     df = df[df["leadprot"] != "contaminant"] # Remove contaminant
 

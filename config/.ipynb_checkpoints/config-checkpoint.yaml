@@ -39,7 +39,9 @@ db_names:
 
 approach:
     - classic
-
+    - groupwalk
+    - groupwise
+    
 search_type:
     - ClosedSearch
     - OpenSearch
@@ -50,9 +52,11 @@ subset:
 
 # Dict to map FDR approach with its corresponding column
 q_values_names:
-    classic: q_value
-
-data_runs_peptide: IonbotData_ionbot_ranks_300925/data/runs/peptide_level
+    classic: global_qvalue
+    groupwalk: group_qval
+    groupwise: groupwise_qvalue
+    
+data_runs_peptide: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/IonbotData_ionbot_ranks_181025/data/runs/peptide_level
 
 
 data_subdirs:
@@ -60,7 +64,7 @@ data_subdirs:
     entrapment: data/entrapment
 
     
-results_dir: IonbotData_ionbot_ranks_300925/results
+results_dir: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/IonbotData_ionbot_ranks_181025/results
 
 
 results_subdirs:
@@ -68,19 +72,18 @@ results_subdirs:
     peptide_level: peptide_level
 
     
-qc_figures: IonbotData_ionbot_ranks_300925/qc/figures
+qc_figures: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/IonbotData_ionbot_ranks_181025/qc/figures
 
-#?
-raw_dir: IonbotData_ionbot_ranks_300925/raw
+raw_dir: /project/def-marie87/vvshazia/pride_reanalysis/CompOmics/oui-discovery/oui-discovery-vv-data/processed/20251015-oui-discovery-ionbot-results
 
 raw_to_dataruns_peptide_level:
-    20250902-Peptide-Entrapment-noPTMs: ClosedSearch
-    20250902-Peptide-Entrapment: OpenSearch
+    -entrap-closed: ClosedSearch
+    -entrapment: OpenSearch
 
 raw_to_dataruns_peptide_level_subdirs_suffix:
-    entrapment-Pep-Canon: canon
-    entrapment-Pep-Trembl: trembl
-    entrapment-Pep-Open: open
+    -Pep-Canon: canon
+    -Pep-Trembl: trembl
+    -Pep-Open: open
 
 path:
   fdrbench: /project/def-marie87/vvshazia/FDRBench/fdrbench-0.0.3/fdrbench-0.0.3.jar

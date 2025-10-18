@@ -105,8 +105,8 @@ def get_stats(df, colname, annotation_txt):
     if idx_1fdr2.size != 0:
         stats.update( {
             "Total target discoveries 1% FDR": count_fdr_msc,
-            "Lower bound 1% FDR": f"{df['lower_bound_fdp'][idx_fdr_msc[-1]]:.2f}%",
-            "Paired method 1% FDR": f"{df['paired_fdp'][idx_fdr_msc[-1]]:.2f}%",
+            "Lower bound 1% FDR": f"{df3['lower_bound_fdp'][idx_fdr_msc[-1]]:.2f}%",
+            "Paired method 1% FDR": f"{df3['paired_fdp'][idx_fdr_msc[-1]]:.2f}%",
             "Max rank 1% FDR": min_score_FDR_cutoff,
             "Min search engine score 1% FDR": min_score_engine_fdr,
         } )
@@ -132,8 +132,8 @@ def get_stats(df, colname, annotation_txt):
     if idx_1fdp.size != 0:
         stats.update( {
             "Total target discoveries 1% paired FDP": count_fdp_msc,
-            "Lower bound 1% paired FDP": f"{df['lower_bound_fdp'][idx_fdp_msc[-1]]:.2f}%",
-            "Paired method 1% paired FDP": f"{df['paired_fdp'][idx_fdp_msc[-1]]:.2f}%",
+            "Lower bound 1% paired FDP": f"{df3['lower_bound_fdp'][idx_fdp_msc[-1]]:.2f}%",
+            "Paired method 1% paired FDP": f"{df3['paired_fdp'][idx_fdp_msc[-1]]:.2f}%",
             "Max rank 1% paired FDP": min_score_FDP_cutoff,
             "Min search engine score 1% paired FDP": min_score_engine_fdp,
         } )

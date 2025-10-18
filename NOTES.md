@@ -1,30 +1,6 @@
 ## Changes
 
-- Snakefile:
-  - Remove group-type - only canonical/noncanonical subgroups now
-  - leave only classic approach
-  - remove protein-level analysis rules - unneeded
-  - remove degeneracy check - unneeded
-  - remove compare_unique_vs_nonunique - unneeded
-  - remove selecting q-value threshold - irrelevant
-  - use Closed/OpenSearch PTM files as raw
-  - include by dataset runs
-  - regroup_ionbot_files - does not work properly. write it so it generates one file at once
-  - add pairs to grouping rules
-- regroup_ionbot_files.py
-  - remove group_type
-  - put only 20250902-Peptide-Entrapment-noPTMs.zip  20250902-Peptide-Entrapment.zip (no mass-shift)
-- filter_peptide_*.py
-  - do proper PSM (raw files) -> peptide (data files) - recalculate global q-value
-  - sort by q-value and psm_score (ascending, discending) and set 'score' column as row number
-  - add aux
-- plot_*_fdp.py
-  - remove group_type
-  - openprot -> open
-- utils.py
-  - save score and psm_score columns
-  - as psm_score higher-better, then select cutoff by min
-  - remove entrapment peptides before getting rank threshold
-- summarise_bysample_fdp.py
-  - remove group_type
-  - openprot -> open
+- rearange files from the novel dir stracture shared by Enrico (it includes only protein subset fdr groups) - get to peptide level and get group-walk
+- input files are already peptide level, thus remove peptide level transition from files filtering
+- limit resourses per heavy rule
+- found buf in utils.py get_stats(): df -> df3 in stats.update() 9change in tpp-fragpipe-ranks-grpupwalk too!)
