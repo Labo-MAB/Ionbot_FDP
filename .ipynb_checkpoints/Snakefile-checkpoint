@@ -207,115 +207,115 @@ rule filter_peptide_subset_csv:
         "workflow/scripts/filter_peptide_subset_csv.py"
 
 
-rule calculate_peptide_fdp:
-    " Calculate the peptide-level FDP. Ignore the "
-    input:
-        tsv = results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/{sample}.tsv",
-        pairs = lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt",
-    output:
-        fdp = results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/{sample}_fdp.csv"
-    params:
-        fdrbench = config["path"]["fdrbench"],
-    wildcard_constraints:
-        database="|".join(config["db_names"].keys()),
-        approach="|".join(config["approach"]),
-        sample="[A-Za-z0-9\-_]*" # Else it matches parent folder name
-    resources:
-        mem_gb=10,
-    shell:
-        "java -Xmx10g -jar {params.fdrbench} "
-        "-i {input.tsv} "
-        "-fold 1 "
-        "-pep {input.pairs} "
-        "-level peptide "
-        "-o {output.fdp} "
-        '-score "score:0"'
+#rule calculate_peptide_fdp:
+#    " Calculate the peptide-level FDP. Ignore the "
+#    input:
+#        tsv = results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/{sample}.tsv",
+#        pairs = lambda wc: f"{data_entrapment_dir}/peptide_{config['db_names'][wc.database]}.txt",
+#    output:
+#        fdp = results_peptide_dir + "/{search_type}/{pride_id}-{database}/{approach}/{sample}_fdp.csv"
+#    params:
+#        fdrbench = config["path"]["fdrbench"],
+#    wildcard_constraints:
+#        database="|".join(config["db_names"].keys()),
+#        approach="|".join(config["approach"]),
+#        sample="[A-Za-z0-9\-_]*" # Else it matches parent folder name
+#    resources:
+#        mem_gb=10,
+#    shell:
+#        "java -Xmx10g -jar {params.fdrbench} "
+#        "-i {input.tsv} "
+#        "-fold 1 "
+#        "-pep {input.pairs} "
+#        "-level peptide "
+#        "-o {output.fdp} "
+#        '-score "score:0"'
 
 
-rule calculate_subset_peptide_fdp:
-    """
-    Calculate the peptide-level FDP for the identified peptide subsets with 
-    OpenProt.
-    NOTE: Some subsets in some runs will contain no identified peptides. In these
-          cases, we create empty files to not break the workflow.
-    """
-    input:
-        tsv = results_peptide_dir + "/{search_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}.tsv",
-        pairs = f"{data_entrapment_dir}/peptide_{config['db_names']['openprot']}.txt",
-    output:
-        fdp = results_peptide_dir + "/{search_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}_fdp.csv",
-    params:
-        fdrbench = config["path"]["fdrbench"],
-        fdp_header = "peptide,q_value,score,combined_fdp,n_t,n_p,paired_fdp,n_p_t_s,n_p_s_t,vt,lower_bound_fdp"
-    resources:
-        mem_gb=10,
-    shell:
-        """
-        if [[ $(wc -l < {input.tsv}) -gt 1 ]]
-        then
-            java -Xmx10g -jar {params.fdrbench} \
-            -i {input.tsv} \
-            -fold 1 \
-            -pep {input.pairs} \
-            -level peptide \
-            -o {output.fdp} \
-            -score \"score:0\"
-        else
-            echo {params.fdp_header} > {output.fdp}
-        fi
-        """
+#rule calculate_subset_peptide_fdp:
+#    """
+#    Calculate the peptide-level FDP for the identified peptide subsets with 
+#    OpenProt.
+#    NOTE: Some subsets in some runs will contain no identified peptides. In these
+#          cases, we create empty files to not break the workflow.
+#    """
+#    input:
+#        tsv = results_peptide_dir + "/{search_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}.tsv",
+#        pairs = f"{data_entrapment_dir}/peptide_{config['db_names']['openprot']}.txt",
+#    output:
+#        fdp = results_peptide_dir + "/{search_type}/{pride_id}-openprot/{approach}/subsets/{subset}_{sample}_fdp.csv",
+#    params:
+#        fdrbench = config["path"]["fdrbench"],
+#        fdp_header = "peptide,q_value,score,combined_fdp,n_t,n_p,paired_fdp,n_p_t_s,n_p_s_t,vt,lower_bound_fdp"
+#    resources:
+#        mem_gb=10,
+#    shell:
+#        """
+#        if [[ $(wc -l < {input.tsv}) -gt 1 ]]
+#        then
+#            java -Xmx10g -jar {params.fdrbench} \
+#            -i {input.tsv} \
+#            -fold 1 \
+#            -pep {input.pairs} \
+#            -level peptide \
+#            -o {output.fdp} \
+#            -score \"score:0\"
+#        else
+#            echo {params.fdp_header} > {output.fdp}
+#        fi
+#        """
 
 
-rule plot_peptide_fdp:
-    """ Plot the averaged FDP across samples for peptide level. Each column
-        represents a different database and each row a different dataset Also
-        produc a QC figure to check the FDP figure for all individual samples."""
-    input:
-        fdp=get_fdp_files,
-    output:
-        avg_fdp= results_figures_dir + "/{search_type}/{approach}_peptide_fdp.svg",
-        qc= qc_figures_dir + "/{search_type}_{approach}_peptide_fdp.pdf",
-        stats_csv= results_peptide_dir + "/{search_type}/{approach}_stats.csv"
-    params:
-        pxd=config["pride_ids"],
-        databases=config["db_names"],
-    conda:
-        "envs/python.yaml"
-    script:
-        "workflow/scripts/plot_classic_peptide_fdp.py"
+#rule plot_peptide_fdp:
+#    """ Plot the averaged FDP across samples for peptide level. Each column
+#        represents a different database and each row a different dataset Also
+#        produc a QC figure to check the FDP figure for all individual samples."""
+#    input:
+#        fdp=get_fdp_files,
+#    output:
+#        avg_fdp= results_figures_dir + "/{search_type}/{approach}_peptide_fdp.svg",
+#        qc= qc_figures_dir + "/{search_type}_{approach}_peptide_fdp.pdf",
+#        stats_csv= results_peptide_dir + "/{search_type}/{approach}_stats.csv"
+#    params:
+#        pxd=config["pride_ids"],
+#        databases=config["db_names"],
+#    conda:
+#        "envs/python.yaml"
+#    script:
+#        "workflow/scripts/plot_classic_peptide_fdp.py"
 
 
-rule plot_peptide_subset_fdp:
-    """ Plot the averaged FDP across samples for peptide level. Each column
-        represents a different subset of peptides (canonical and 
-        non-canonical) and each row a different dataset. """
-    input:
-        fdp=get_subset_fdp_files,
-    output:
-        avg_fdp= results_figures_dir + "/{search_type}/{approach}_peptide_openprot_subset.svg",
-        qc= qc_figures_dir + "/{search_type}_{approach}_peptide_openprot_subset.pdf",
-        stats_csv= results_peptide_dir + "/{search_type}/{approach}_stats_subset.csv"
-    params:
-        pxd=config["pride_ids"],
-        databases=config["db_names"],
-    conda:
-        "envs/python.yaml"
-    script:
-        "workflow/scripts/plot_openprot_subset_fdp.py"
+#rule plot_peptide_subset_fdp:
+#    """ Plot the averaged FDP across samples for peptide level. Each column
+#        represents a different subset of peptides (canonical and 
+#        non-canonical) and each row a different dataset. """
+#    input:
+#        fdp=get_subset_fdp_files,
+#    output:
+#        avg_fdp= results_figures_dir + "/{search_type}/{approach}_peptide_openprot_subset.svg",
+#        qc= qc_figures_dir + "/{search_type}_{approach}_peptide_openprot_subset.pdf",
+#        stats_csv= results_peptide_dir + "/{search_type}/{approach}_stats_subset.csv"
+#    params:
+#        pxd=config["pride_ids"],
+#        databases=config["db_names"],
+#    conda:
+#        "envs/python.yaml"
+#    script:
+#        "workflow/scripts/plot_openprot_subset_fdp.py"
 
-rule group_stats_csv:
-  """ Merge all the stats of a given search_type, and approach
-      combination. """
-  input:
-      stats_csv=expand(
-          results_peptide_dir + "/{search_type}/{approach}_stats.csv",
-          search_type = config["search_type"],
-          approach = config["approach"],
-      )
-  output:
-      merged_csv= results_peptide_dir + "/all_stats.csv"
-  script:
-      "workflow/scripts/concat_csv.py"
+#rule group_stats_csv:
+#  """ Merge all the stats of a given search_type, and approach
+#      combination. """
+#  input:
+#      stats_csv=expand(
+#          results_peptide_dir + "/{search_type}/{approach}_stats.csv",
+#          search_type = config["search_type"],
+#          approach = config["approach"],
+#      )
+#  output:
+#      merged_csv= results_peptide_dir + "/all_stats.csv"
+#  script:
+#      "workflow/scripts/concat_csv.py"
 
 rule group_subset_stats_csv:
     """ Merge all the stats of subsets of a given search_type, and approach
