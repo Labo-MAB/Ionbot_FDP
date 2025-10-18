@@ -1,13 +1,12 @@
 ## Changes
 
-- map q-value column name in config
-- leave only classic q-value
-- no PTM grouping anymore, only canonical/non-canonical
-- calculate again PEP
-- sort IDs with q-values and PEP as in https://github.com/Noble-Lab/FDRBench_manuscript/blob/main/run_fdp_calc.R
-- entrapment peptides are not removed according to https://zenodo.org/records/15073580 figure4_data.zip
-- set score as a row number of sorted peptide level (starts from 1)
-- change in FDRBench cmb to score:0
-- collect stats for 1% FDR and 1% paired FDP threshold
-- maybe we should have add "-Convert I to L" in FDRBench database generation.... -_-
-- recalculate q-value for peptide level
+- implement tpp and fragpipe raw data transformation into pipeline (for now they run only if all other rule all input files are commented)
+- config: add groupwalk aprouch and q-value
+tpp/msfragger_prepare_to_fdrbench.py :
+ - remove modifications from FDRGroup
+ - Create .tracker to guide snakemake
+ - Remove fval from scores sorting
+ - Move to peptide level right here
+ - accaunt for peptides mapping for both canonical and noncanon 
+filter_peptide/subsets_csv.py :
+ - remove the jump to peptide level

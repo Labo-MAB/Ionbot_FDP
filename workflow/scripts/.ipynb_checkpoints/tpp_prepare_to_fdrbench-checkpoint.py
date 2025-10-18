@@ -10,6 +10,16 @@ from pyteomics import pepxml
 import pyteomics.auxiliary as aux
 import warnings
 import ast
+import os, re, subprocess
+
+
+#python tpp_prepare_to_fdrbench.py \
+#    --pepxml tpp_runs/tpp_pride_reanalysis_entrp_arch040825/PXD002057/PXD002057-canon/130327_o2_01_hu_C1_2hr_canon_PeptideProphet.pep.xml \
+#    --out-dir tpp_runs/tpp_pride_reanalysis_entrp_arch040825/test_groupwalk/ \
+#    --ann-path ../pride_reanalysis/entrapment/entrapment-concat-fasta/entrapment-concat-fasta/Human_2023_01_canonical_ionbot_db/annotated_entrapment_fasta.csv \
+#    --r-path Rscript \
+#    --script-path Run_group_walk_tppfragpipe.R \
+#    --verbose
 
 # Ignore pandas DtypeWarning
 warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
@@ -20,7 +30,9 @@ class EntrapmentPreprocessTPP:
         self.df: pd.DataFrame | None = None
         self.anndf: pd.DataFrame = anndf
         self._load()
-        self.select_columns=['peptide','global_q','custom_q','glob_cust_hybrid','fval','FDRGroup','remove']
+        #self.scores=['peptideprophet_probability'] #'fval',
+        self.key = 'peptideprophet_probability'
+        #self.select_columns=['peptide','global_q','custom_q','glob_cust_hybrid','fval','FDRGroup','remove']
 
     def _load(self):
         try:
@@ -85,17 +97,17 @@ class EntrapmentPreprocessTPP:
         else:
             return 'Expected'
 
-    def custom_subgroup_filter(self,df):
+    def custom_subgroup_filter(self,df,key):
         filtered_subgroups = []
-        for (c,m),subdf in df.groupby(['isCanonical','isModified']).__iter__():
-            tmp = aux.target_decoy.qvalues(subdf, key='fval', reverse=True, is_decoy=subdf.isTarget==False,
-                                        formula=1, full_output=True, q_label='custom_q')
+        for  _,subdf in df.groupby('FDRGroup').__iter__():
+            tmp = aux.target_decoy.qvalues(subdf, key=key, reverse=True, is_decoy=subdf.isTarget==False,
+                                        formula=1, full_output=True, q_label=f'custom_q_{key}')
             filtered_subgroups.append(tmp)
 
         return pd.concat(filtered_subgroups, ignore_index=True)
     
     def _validate_columns(self, df):
-        required_cols = ("peptide", "protein", "modifications", "fval")
+        required_cols = ("peptide", "protein", "modifications", "fval", "peptideprophet_probability")
         missing = [c for c in required_cols if c not in df.columns]
         if missing:
             logging.error("Missing required columns %s in '%s'; aborting.", missing, self.pepxml_path)
@@ -104,6 +116,20 @@ class EntrapmentPreprocessTPP:
             logging.warning("Input DataFrame is empty for '%s'. Nothing to do.", self.pepxml_path)
             return False
         return True
+
+    def _move_to_peptide_level(self, df, key):
+        """ Score has to be better when higher (otherwise change to ascending=True"""
+        n_psm = len(df)
+        df = df.sort_values(key,ascending=False)
+        # Remove duplicates (work on peptide level). 
+        # Peptide score has to correspond to highest PSM score. 
+        # As PSMs are prior sorted by peptideprophet_probability - it works.
+        df = df.groupby("peptide", as_index=False).first()
+        n_pep = len(df)
+        df = df.sort_values(key,ascending=False)
+        df["PEP"] = 1 - df['peptideprophet_probability']
+        logging.info(f"PSM -> peptides number : {n_psm} -> {n_pep}")
+        return df
 
     def _coerce_fval_column(self, df):
         if not np.issubdtype(df["fval"].dtype, np.number):
@@ -127,12 +153,12 @@ class EntrapmentPreprocessTPP:
             logging.exception("Error during target/decoy assignment: %s", e)
             return False
 
-    def _compute_global_qvalues(self, df):
+    def _compute_global_qvalues(self, df, key):
         try:
             df_out = aux.target_decoy.qvalues(
-                df, key="fval", reverse=True,
+                df, key=key, reverse=True,
                 is_decoy=(df.isTarget == False),
-                q_label="global_q", formula=1, full_output=True
+                q_label=f"global_q_{key}", formula=1, full_output=True
             )
             return df_out
             #self.df = df_out  # update if needed later
@@ -150,11 +176,38 @@ class EntrapmentPreprocessTPP:
             #optionally drop 'sequence_x' column after merge
             df.drop(columns=["sequence_x"], inplace=True)
             #some peptides are duplicated due to I->L substitution. If the ntrie is matched more than once to same peptide class - deduplicate
+            #before_dedup = len(df)
+            #df.drop_duplicates(["peptide","isCanonical","spectrum"], inplace=True)
+            #after_dedup = len(df)
+            #dropped = before_dedup - after_dedup
+            #logging.info("Dropped %d duplicated rows based on peptide, isCanonical, and spectrum.", dropped)
+            # --- check mixed Canonical/NonCanonical peptides before deduplication ---
+            canonical_mask = df["isCanonical"] == "Canonical"
+            noncanonical_mask = df["isCanonical"] == "NonCanonical"
+    
+            peptides_with_canon = set(df.loc[canonical_mask, "peptide"])
+            peptides_with_noncanon = set(df.loc[noncanonical_mask, "peptide"])
+            mixed_peptides = peptides_with_canon.intersection(peptides_with_noncanon)
+    
+            n_mixed = len(mixed_peptides)
+            if n_mixed > 0:
+                logging.info(
+                    f"{n_mixed} peptides were annotated as both Canonical and NonCanonical "
+                    f"before deduplication (keeping Canonical)."
+                )
+            
+            # --- assign priority between Canonical, NonCanonical, Contam ---
+            priority_map = {"Canonical": 2, "NonCanonical": 1, "Contam": 0}
+            df["canonical_priority"] = df["isCanonical"].map(priority_map).fillna(-1)
+            
+            # --- deduplicate: keep the best canonical status per peptide ---
             before_dedup = len(df)
-            df.drop_duplicates(["peptide","isCanonical","spectrum"], inplace=True)
+            df = df.sort_values(["peptide", "canonical_priority"], ascending=[True, False])
+            df = df.drop_duplicates(subset=["peptide", "spectrum"], keep="first")
             after_dedup = len(df)
             dropped = before_dedup - after_dedup
-            logging.info("Dropped %d duplicated rows based on peptide, isCanonical, and spectrum.", dropped)
+            logging.info(f"Dropped {dropped} duplicated rows {round((dropped/before_dedup)*100,4)}% (Canonical preferred over NonCanonical).")
+
 
             n_canon = len(df[df["isCanonical"]=="Canonical"])
             n_noncanon = len(df[df["isCanonical"]=="NonCanonical"])
@@ -170,20 +223,20 @@ class EntrapmentPreprocessTPP:
             logging.exception("Error classifying proteins/modifications: %s", e)
             return False
 
-    def _filter_custom_subgroups(self, df):
+    def _filter_custom_subgroups(self, df, key):
         try:
-            return self.custom_subgroup_filter(df)
+            return self.custom_subgroup_filter(df,key)
         except Exception as e:
             logging.exception("custom_subgroup_filter failed: %s", e)
             return None
 
-    def _add_hybrid_scores(self, df2):
+    def _add_hybrid_scores(self, df2, key):
         try:
-            if "custom_q" not in df2.columns or "global_q" not in df2.columns:
-                logging.error("Missing 'custom_q' or 'global_q' for hybrid scoring.")
+            if f"custom_q_{key}" not in df2.columns or f"global_q_{key}" not in df2.columns:
+                logging.error(f"Missing 'custom_q_{key}' or 'global_q_{key}' for hybrid scoring.")
                 return False
-            df2["glob_cust_hybrid"] = df2.apply(
-                lambda x: x.custom_q if x.isCanonical == "NonCanonical" else x.global_q, axis=1
+            df2[f"glob_cust_hybrid_{key}"] = df2.apply(
+                lambda x: x[f"custom_q_{key}"] if x.isCanonical == "NonCanonical" else x[f"global_q_{key}"], axis=1
             )
             return True
         except Exception as e:
@@ -192,7 +245,7 @@ class EntrapmentPreprocessTPP:
 
     def _prepare_group_walk(self, df2):
         try:
-            df2["FDRGroup"] = df2.isCanonical.astype(str) + "_" + df2.isModified.astype(str)
+            df2["FDRGroup"] = df2.isCanonical.astype(str) #+ "_" + df2.isModified.astype(str)
             return True
         except Exception as e:
             logging.exception("Error preparing Group-walk grouping: %s", e)
@@ -211,9 +264,17 @@ class EntrapmentPreprocessTPP:
         total = len(df2)
         removed = df2["remove"].sum()
         logging.info("Prepared %d PSMs for FDRBench; %d marked for removal (%.1f%%).", total, int(removed), 100 * removed / total if total else 0)
-        nulls = df2[["global_q", "custom_q", "glob_cust_hybrid"]].isna().sum()
+        #for key in self.scores:
+        nulls = df2[[colbase+f"_{self.key}" for colbase in ["global_q", "custom_q", "glob_cust_hybrid"]] ].isna().sum()
         logging.debug("Null counts in q-value columns: %s", nulls.to_dict())
 
+    def run_groupwalk(self, r_path, script_path, input_path):
+        logging.debug("GroupWalk run start...")
+        dataset_dir=input_path.parent
+        working_dir=script_path.parent
+        file_name=input_path.name
+        _ = subprocess.run([r_path, script_path, dataset_dir, working_dir, 
+                            file_name])
 
     def prepare_to_fdrbench(self):
         if self.df is None:
@@ -225,41 +286,49 @@ class EntrapmentPreprocessTPP:
         if not self._validate_columns(df):
             return False
 
-        self._coerce_fval_column(df)
+        #self._coerce_fval_column(df)
 
         df = self._classify_protein_and_mods(df, anndf)
         if df is False:
             return False
 
+        df = self._move_to_peptide_level(df, self.key)
+
         if not self._assign_target_decoy(df):
             return False
 
-        df = self._compute_global_qvalues(df)
+        if not self._prepare_group_walk(df):
+            return False
+        
+        #for key in self.scores:
+
+        df = self._compute_global_qvalues(df,self.key)
 
         if df is None:
             return False
+        #print(df.columns)
 
         #if not self._classify_protein_and_mods(df, anndf):
         #    return False
 
-        df2 = self._filter_custom_subgroups(df)
+        df = self._filter_custom_subgroups(df,self.key)
         #logging.debug("Columns in df2 after custom_subgroup_filter: %s", df2.columns.tolist())
 
-        if df2 is None:
+        if df is None:
+            return False
+        
+        #print(df.columns)
+
+        if not self._add_hybrid_scores(df,self.key):
+            return False
+        #print(df.columns)
+
+        if not self._mark_psms_to_remove(df):
             return False
 
-        if not self._add_hybrid_scores(df2):
-            return False
+        self._log_summary(df)
 
-        if not self._prepare_group_walk(df2):
-            return False
-
-        if not self._mark_psms_to_remove(df2):
-            return False
-
-        self._log_summary(df2)
-
-        return df2
+        return df
 
 def find_pepxml_files(directory: Path) -> list[Path]:
     return sorted(directory.glob("*_PeptideProphet.pep.xml"))
@@ -288,6 +357,16 @@ def parse_args():
         "--ann-path", "-a", required=True,
         type=Path,
         help="Database annotation file with peptide sequence and peptide_class information."
+    )
+    parser.add_argument(
+        "--r-path", "-r", required=True,
+        type=Path,
+        help="Path to r executable."
+    )
+    parser.add_argument(
+        "--script-path", "-s", required=True,
+        type=Path,
+        help="Path to Run_group_walk.R. Note, Group_walk.R file has to be in the same directory."
     )
     parser.add_argument(
         "--verbose", "-v",
@@ -360,7 +439,15 @@ def main():
             path_cards=str(pepxml_file.stem).split("_")
             output_path = args.out_dir / (path_cards[-2]+"-"+"_".join(path_cards[:-2]).lower()+"_prep.csv") #(str(pepxml_file.stem).split(".")[0] + "_prep.csv")
             df_prepped.to_csv(output_path, index=False)
+            open(args.out_dir / ".tracker", "w").close() #creat empty file to guid snakemake
             logging.info("Wrote preprocessed output to %s", output_path)
+            try:
+                preprocessor.run_groupwalk(args.r_path, args.script_path, output_path)
+                logging.info("Wrote group-walk output to %s", "groupwalk_output_"+output_path.name)
+            except Exception:
+                logging.exception("Exception while runing group-walk for '%s'", output_path)
+                any_failed = True
+
         except Exception:
             logging.exception("Exception while preprocessing '%s'", pepxml_file)
             any_failed = True

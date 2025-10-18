@@ -28,20 +28,7 @@ q_values_names = snakemake.params["q_values_names"]
 
 # Read input files
 with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
-    df = pd.read_csv(f)
-    df = df.sort_values('peptideprophet_probability',ascending=False)
-    # Remove duplicates (work on peptide level). 
-    # Peptide score has to correspond to highest PSM score. 
-    # As PSMs are prior sorted by peptideprophet_probability - it works.
-    df = df.groupby("peptide", as_index=False).first()  
-    df = df.sort_values('peptideprophet_probability',ascending=False)
-    df["PEP"] = 1 - df['peptideprophet_probability']
-    # Calculate q-value for peptide level - classic
-    df = aux.target_decoy.qvalues(
-                df, key="PEP", reverse=False,
-                is_decoy=(df.isTarget == False),
-                q_label=f"q_value", formula=1, full_output=True
-            )
+    df = pd.read_csv(f) # has to be peptide level
     df = df[~df.remove] #Remove decoys and contaminants
 
 

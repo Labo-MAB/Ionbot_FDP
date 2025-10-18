@@ -37,8 +37,20 @@ db_names:
   trembl: Human_2023_01_trembl
   openprot: openprot_2_0_0-human-ensembl106+refseq+uniprot2022_06_01
 
+entrapment_raw:
+    tpp: /project/def-marie87/vvshazia/pride_reanalysis/CompOmics/oui-discovery/oui-discovery-vv-data/raw/tpp_pride_reanalysis/tpp_pride_reanalysis_entrp_arch040825
+    fragpipe: /project/def-marie87/vvshazia/pride_reanalysis/msfragger_pride_reanalysis_entrapment/msfragger_peptideprophet_pepxml
+
+annot_db_dir: /project/def-marie87/vvshazia/pride_reanalysis/msfragger_pride_reanalysis_entrapment/entrapment-concat-fasta
+annot_db_names:
+  canon: Human_2023_01_canonical_ionbot_db
+  trembl: Human_2023_01_trembl_ionbot_db
+  openprot: peptide_openprot_ionbot_db
+
 approach:
     - classic
+    - groupwalk
+    - groupwise
 
 search_type:
     - TPP_PTM
@@ -50,9 +62,11 @@ subset:
 
 # Dict to map FDR approach with its corresponding column
 q_values_names:
-    classic: q_value #global_q_peptideprophet_probability
+    classic: global_q_peptideprophet_probability
+    groupwalk: group_qval_prob
+    groupwise: custom_q_peptideprophet_probability
 
-data_runs_peptide: IonbotData_oui_discovery_tpp_fragpipe_160925/data/runs/peptide_level
+data_runs_peptide: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/IonbotData_tpp_fragpipe_ranks_groupwalk_151025/data/runs/peptide_level
 
 
 data_subdirs:
@@ -60,7 +74,7 @@ data_subdirs:
     entrapment: data/entrapment
 
     
-results_dir: IonbotData_tpp_fragpipe_ranks_290925/results
+results_dir: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/IonbotData_tpp_fragpipe_ranks_groupwalk_151025/results
 
 
 results_subdirs:
@@ -68,7 +82,7 @@ results_subdirs:
     peptide_level: peptide_level
 
     
-qc_figures: IonbotData_tpp_fragpipe_ranks_290925/qc/figures
+qc_figures: /project/def-marie87/vvshazia/pride_reanalysis/Ionbot_FDP/IonbotData_tpp_fragpipe_ranks_groupwalk_151025/qc/figures
     
 # It has to be peptide level!!!
 nonentr_data:
