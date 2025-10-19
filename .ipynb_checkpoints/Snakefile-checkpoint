@@ -75,13 +75,13 @@ rule all:
         #     database=[os.path.splitext(db)[0] for db in config["databases"]]
         # ),
         #To regroup raw files
-        expand(
-            data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{sample}.csv",
-            search_type=config["search_type"],
-            pride_id=config["pride_ids"].keys(),
-            database=config["db_names"].keys(),
-            sample=[s for pid in config["pride_ids"] for s in config["pride_ids"][pid]]
-        ),
+        ##expand(
+        ##    data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{sample}.csv",
+        ##    search_type=config["search_type"],
+        ##    pride_id=config["pride_ids"].keys(),
+        ##    database=config["db_names"].keys(),
+        ##    sample=[s for pid in config["pride_ids"] for s in config["pride_ids"][pid]]
+        ##),
         #expand(
         #    data_runs_peptide_dir + "/{search_type}/{pride_id}-{database}/{sample}.csv",
         #    zip,
@@ -91,22 +91,22 @@ rule all:
         #    sample=valid_samples
         #),
         # To generate the peptide-level FDP figures
-        #expand(
-        #    results_figures_dir + "/{search_type}/{approach}_peptide_fdp.svg",
-        #    approach=config["approach"],
-        #    search_type=config["search_type"],
-        #),
+        expand(
+            results_figures_dir + "/{search_type}/{approach}_peptide_fdp.svg",
+            approach=config["approach"],
+            search_type=config["search_type"],
+        ),
         # To generate the peptide-level FDP figures for OpenProt and peptide subsets
-        #expand(
-        #    results_figures_dir + "/{search_type}/{approach}_peptide_open_subset.svg",
-        #    approach=config["approach"],
-        #    search_type=config["search_type"],
-        #),
+        expand(
+            results_figures_dir + "/{search_type}/{approach}_peptide_open_subset.svg",
+            approach=config["approach"],
+            search_type=config["search_type"],
+        ),
         # To gather stats
-        #f"{results_peptide_dir}/all_stats.csv",
-        #f"{results_peptide_dir}/all_subsets_stats.csv",
-        #f"{results_peptide_dir}/all_bysample_stats.csv",
-        #f"{results_peptide_dir}/all_bysample_stats_subsets.csv",
+        f"{results_peptide_dir}/all_stats.csv",
+        f"{results_peptide_dir}/all_subsets_stats.csv",
+        f"{results_peptide_dir}/all_bysample_stats.csv",
+        f"{results_peptide_dir}/all_bysample_stats_subsets.csv",
 
 rule regroup_ionbot_files:
     """regroup ionbot output files, received from collaborator, to match wildcard logic of the pipeline."""
