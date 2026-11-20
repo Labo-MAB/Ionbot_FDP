@@ -53,7 +53,8 @@ if missing.size > 0:
     tmp=df[(df.peptide.isin(missing))]
     
     # Parse protein lists
-    tmp["protein"] = tmp.protein.apply(ast.literal_eval)
+    #tmp["protein"] = tmp.protein.apply(ast.literal_eval)
+    tmp["protein"] = tmp.protein.apply(lambda x: x.split(';'))
     
     # Build regex match function (I ↔ L tolerance)
     def find_headers(peptide, strings):
@@ -110,8 +111,10 @@ for approach, q_col in q_values_names.items():
     with open(outfile, "w", encoding="utf-8") as f:
         tmp_df = df[(df.isCanonical == "Canonical")]
         # as in FDRBench_manuscript/../run_fdp_calc.R
-        tmp_df = tmp_df[[peptide_col, q_col, "PEP"]]
-        tmp_df = tmp_df.sort_values(by=[q_col, 'PEP'], ascending=True)
+        #tmp_df = df[[peptide_col, q_col, "PEP"]]
+        tmp_df = df[[peptide_col, q_col, "pep"]]
+        #tmp_df = tmp_df.sort_values(by=[q_col, 'PEP'], ascending=True)
+        tmp_df = tmp_df.sort_values(by=[q_col, 'pep'], ascending=True)
         tmp_df["score"] = np.arange(1, len(tmp_df) + 1)
         tmp_df.columns = ["peptide", "q_value", "PEP", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)
@@ -121,8 +124,10 @@ for approach, q_col in q_values_names.items():
     with open(outfile, "w", encoding="utf-8") as f:
         tmp_df = df[(df.isCanonical == "NonCanonical")]
         # as in FDRBench_manuscript/../run_fdp_calc.R
-        tmp_df = tmp_df[[peptide_col, q_col, "PEP"]]
-        tmp_df = tmp_df.sort_values(by=[q_col, 'PEP'], ascending=True)
+        #tmp_df = df[[peptide_col, q_col, "PEP"]]
+        tmp_df = df[[peptide_col, q_col, "pep"]]
+        #tmp_df = tmp_df.sort_values(by=[q_col, 'PEP'], ascending=True)
+        tmp_df = tmp_df.sort_values(by=[q_col, 'pep'], ascending=True)
         tmp_df["score"] = np.arange(1, len(tmp_df) + 1)
         tmp_df.columns = ["peptide", "q_value", "PEP", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)

@@ -25,20 +25,21 @@ import os, re, subprocess
 warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
 
 class EntrapmentPreprocessTPP:
-    def __init__(self, pepxml_path: Path, anndf: pd.DataFrame):
-        self.pepxml_path = pepxml_path
+    def __init__(self, ms2r_path: Path, anndf: pd.DataFrame):
+        self.ms2r_path = ms2r_path
         self.df: pd.DataFrame | None = None
         self.anndf: pd.DataFrame = anndf
         self._load()
         #self.scores=['peptideprophet_probability'] #'fval',
-        self.key = 'peptideprophet_probability'
+        self.key = "pep"#'peptideprophet_probability'
         #self.select_columns=['peptide','global_q','custom_q','glob_cust_hybrid','fval','FDRGroup','remove']
 
     def _load(self):
         try:
-            self.df = pepxml.DataFrame(str(self.pepxml_path))
+            #self.df = pepxml.DataFrame(str(self.pepxml_path))
+            self.df = pd.read_csv(self.ms2r_path, sep="\t")
         except Exception as e:
-            logging.error("Failed to load pepXML '%s': %s", self.pepxml_path, e)
+            logging.error("Failed to load pepXML '%s': %s", self.ms2r_path, e)
             raise
 
     @staticmethod
@@ -91,11 +92,16 @@ class EntrapmentPreprocessTPP:
         '''mask decoys and contaminants'''
         return 'CONTAMINANT' in x.upper() or 'decoy_' in x
     @staticmethod
-    def classifiy_mods(row) -> str:
-        if len(row.modifications)==0:
-            return 'Unmodified'
-        else:
+    def classify_mods(row) -> str:
+        if "[" in row.peptidoform:
             return 'Expected'
+        else:
+            return 'Unmodified'
+    # def classifiy_mods(row) -> str:
+    #     if len(row.modifications)==0:
+    #         return 'Unmodified'
+    #     else:
+    #         return 'Expected'
 
     def custom_subgroup_filter(self,df,key):
         filtered_subgroups = []
@@ -107,7 +113,8 @@ class EntrapmentPreprocessTPP:
         return pd.concat(filtered_subgroups, ignore_index=True)
     
     def _validate_columns(self, df):
-        required_cols = ("peptide", "protein", "modifications", "fval", "peptideprophet_probability")
+        #required_cols = ("peptide", "protein", "modifications", "fval", "peptideprophet_probability")
+        required_cols = ("peptidoform", "peptide", "protein", "pep")
         missing = [c for c in required_cols if c not in df.columns]
         if missing:
             logging.error("Missing required columns %s in '%s'; aborting.", missing, self.pepxml_path)
@@ -126,18 +133,18 @@ class EntrapmentPreprocessTPP:
         # As PSMs are prior sorted by peptideprophet_probability - it works.
         df = df.groupby("peptide", as_index=False).first()
         n_pep = len(df)
-        df = df.sort_values(key,ascending=False)
-        df["PEP"] = 1 - df['peptideprophet_probability']
+        # df = df.sort_values(key,ascending=False)
+        # df["PEP"] = 1 - df['peptideprophet_probability']
         logging.info(f"PSM -> peptides number : {n_psm} -> {n_pep}")
         return df
 
-    def _coerce_fval_column(self, df):
-        if not np.issubdtype(df["fval"].dtype, np.number):
-            logging.warning("Column 'fval' is not numeric; attempting coercion.")
-            df["fval"] = pd.to_numeric(df["fval"], errors="coerce")
-        nan_count = df["fval"].isna().sum()
-        if nan_count:
-            logging.info("Found %d NaNs in 'fval' after coercion.", nan_count)
+    # def _coerce_fval_column(self, df):
+    #     if not np.issubdtype(df["fval"].dtype, np.number):
+    #         logging.warning("Column 'fval' is not numeric; attempting coercion.")
+    #         df["fval"] = pd.to_numeric(df["fval"], errors="coerce")
+    #     nan_count = df["fval"].isna().sum()
+    #     if nan_count:
+    #         logging.info("Found %d NaNs in 'fval' after coercion.", nan_count)
 
     def _assign_target_decoy(self, df):
         try:
@@ -203,7 +210,7 @@ class EntrapmentPreprocessTPP:
             # --- deduplicate: keep the best canonical status per peptide ---
             before_dedup = len(df)
             df = df.sort_values(["peptide", "canonical_priority"], ascending=[True, False])
-            df = df.drop_duplicates(subset=["peptide", "spectrum"], keep="first")
+            df = df.drop_duplicates(subset=["peptide", "spectrum_id"], keep="first")
             after_dedup = len(df)
             dropped = before_dedup - after_dedup
             logging.info(f"Dropped {dropped} duplicated rows {round((dropped/before_dedup)*100,4)}% (Canonical preferred over NonCanonical).")
@@ -214,7 +221,7 @@ class EntrapmentPreprocessTPP:
             n_cantom = len(df[df["isCanonical"]=="Contam"])
             logging.info("Classes breakdown: %d Canon, %d NonCanon, %d Contam.", int(n_canon), int(n_noncanon), int(n_cantom))
 
-            df["isModified"] = df.apply(self.classifiy_mods, axis=1)
+            df["isModified"] = df.apply(self.classify_mods, axis=1)
             invalid = df[~df["isCanonical"].isin(["Canonical", "NonCanonical", "Contam"])].shape[0]
             if invalid:
                 logging.warning("%d rows have invalid 'isCanonical' values.", invalid)
@@ -330,8 +337,11 @@ class EntrapmentPreprocessTPP:
 
         return df
 
-def find_pepxml_files(directory: Path) -> list[Path]:
-    return sorted(directory.glob("*_PeptideProphet.pep.xml"))
+# def find_pepxml_files(directory: Path) -> list[Path]:
+#     return sorted(directory.glob("*_PeptideProphet.pep.xml"))
+
+def find_ms2r_files(directory: Path) -> list[Path]:
+    return sorted(directory.glob("*_ms2out.psms.tsv"))
 
 def parse_args():
     parser = argparse.ArgumentParser(
@@ -404,9 +414,10 @@ def main():
             logging.error("Working directory is not a directory or does not exist: %s", args.working_dir)
             sys.exit(1)
         log_dir = args.working_dir
-        pepxml_paths = find_pepxml_files(args.working_dir)
-        if not pepxml_paths:
-            logging.error("No .pep.xml files found in directory: %s", args.working_dir)
+        #pepxml_paths = find_pepxml_files(args.working_dir)
+        ms2r_paths = find_ms2r_files(args.working_dir)
+        if not ms2r_paths:
+            logging.error("No ms2out.psms.tsv files found in directory: %s", args.working_dir)
             sys.exit(1)
 
     log_path = log_dir / "entrapment_preprocess.log"
@@ -428,15 +439,16 @@ def main():
     anndf = EntrapmentPreprocessTPP.load_annotation(args.ann_path)           
 
     any_failed = False
-    for pepxml_file in pepxml_paths:
+    for ms2r_path in ms2r_paths:
         try:
-            preprocessor = EntrapmentPreprocessTPP(pepxml_file, anndf)
+            # TODO
+            preprocessor = EntrapmentPreprocessTPP(ms2r_path, anndf)
             df_prepped = preprocessor.prepare_to_fdrbench()
             if df_prepped is False:
-                logging.error("Preprocessing returned no data for %s; skipping.", pepxml_file)
+                logging.error("Preprocessing returned no data for %s; skipping.", ms2r_path)
                 any_failed = True
                 continue
-            path_cards=str(pepxml_file.stem).split("_")
+            path_cards=str(ms2r_path.stem).split("_")
             output_path = args.out_dir / (path_cards[-2]+"-"+"_".join(path_cards[:-2]).lower()+"_prep.csv") #(str(pepxml_file.stem).split(".")[0] + "_prep.csv")
             df_prepped.to_csv(output_path, index=False)
             open(args.out_dir / ".tracker", "w").close() #creat empty file to guid snakemake
@@ -449,7 +461,7 @@ def main():
                 any_failed = True
 
         except Exception:
-            logging.exception("Exception while preprocessing '%s'", pepxml_file)
+            logging.exception("Exception while preprocessing '%s'", ms2r_path)
             any_failed = True
 
     if any_failed:

@@ -23,11 +23,9 @@ setwd(working_dir)
 data <- read.csv(paste(dataset_dir,"/", file_name , sep=''))
 data$FDRGroup <- as.factor(data$FDRGroup)
 data$isTarget <- data$isTarget == "True"
+data$rev_pep <- 1 - data$pep
 
 # calculate FDR
 source("Group_walk.R")
-data$group_qval_fval <- group_walk(data$fval, data$isTarget, data$FDRGroup)
-##data$group_qval_pep <- group_walk(data$PEP, data$isTarget, data$FDRGroup)
-data$group_qval_prob <- group_walk(data$peptideprophet_probability, data$isTarget, data$FDRGroup)
-##data$group_qval_xcorr <- group_walk(data$xcorr, data$isTarget, data$FDRGroup)
+data$group_qval_prob <- group_walk(data$rev_pep, data$isTarget, data$FDRGroup)
 write.table(data, paste(dataset_dir,"/groupwalk_output_",file_name, sep=''), row.names = FALSE, sep=",")

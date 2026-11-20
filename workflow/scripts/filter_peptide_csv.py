@@ -22,7 +22,7 @@ OUTDIR = snakemake.params["outdir"]
 try:
     SAMPLE = snakemake.wildcards["sample"]
 except:
-    SAMPLE = f'{snakemake.wildcards["pride_id"]}_{snakemake.wildcards['database']}_bydataset'
+    SAMPLE = f'{snakemake.wildcards["pride_id"]}_{snakemake.wildcards["database"]}_bydataset'
 q_values_names = snakemake.params["q_values_names"]
 
 with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
@@ -50,7 +50,8 @@ if missing.size > 0:
     tmp=df[(df.peptide.isin(missing))]
     
     # Parse protein lists
-    tmp["protein"] = tmp.protein.apply(ast.literal_eval)
+    #tmp["protein"] = tmp.protein.apply(ast.literal_eval)
+    tmp["protein"] = tmp.protein.apply(lambda x: x.split(';'))
     
     # Build regex match function (I ↔ L tolerance)
     def find_headers(peptide, strings):
@@ -101,10 +102,12 @@ for approach, q_col in q_values_names.items():
     outfile = os.path.join(OUTDIR, approach, SAMPLE + ".tsv")
     with open(outfile, "w", encoding="utf-8") as f:
         peptide_col="peptide" if not "corrected_peptide" in df.columns.tolist() else "corrected_peptide"
-        tmp_df = df[[peptide_col, q_col, "PEP"]]
+        #tmp_df = df[[peptide_col, q_col, "PEP"]]
+        tmp_df = df[[peptide_col, q_col, "pep"]]
         # score is the row number according to https://github.com/Noble-Lab/FDRBench_manuscript/blob/main/run_fdp_calc.R
         # sort by both q_value and PEP as in FDRBench_manuscript/../run_fdp_calc.R
-        tmp_df = tmp_df.sort_values(by=[q_col, 'PEP'], ascending=True)
+        #tmp_df = tmp_df.sort_values(by=[q_col, 'PEP'], ascending=True)
+        tmp_df = tmp_df.sort_values(by=[q_col, 'pep'], ascending=True)
         tmp_df["score"] = np.arange(1, len(tmp_df) + 1) # starts from 1 as in FDRBench data in zenedo (figure4_data.zip)
         tmp_df.columns = ["peptide", "q_value", "PEP", "score"]
         tmp_df.to_csv(f, sep="\t", index=False)
