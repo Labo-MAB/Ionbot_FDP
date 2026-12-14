@@ -148,9 +148,9 @@ def get_stats(df, colname, annotation_txt):
     
     return stats
 
-def get_rolling_window(df):
-    rolling_window=int(math.ceil(WINDOW_FACTOR * len(df)))
-    rolling_window= MIN_WINDOW if rolling_window < MIN_WINDOW else rolling_window
+def get_rolling_window(df, window_factor=WINDOW_FACTOR, min_window=MIN_WINDOW):
+    rolling_window=int(math.ceil(window_factor * len(df)))
+    rolling_window= min_window if rolling_window < min_window else rolling_window
     return rolling_window
 
 def plot_fdp(

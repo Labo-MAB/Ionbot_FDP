@@ -154,7 +154,7 @@ rule filter_peptide_csv:
     script:
         "workflow/scripts/filter_peptide_csv.py"
 
-
+# !
 rule filter_peptide_subset_csv:
     """ For each tsv of identified peptides with open, split the data into
         multiple files based on the peptide subset (canonical, non-canonical). """
@@ -199,7 +199,7 @@ rule calculate_peptide_fdp:
         "-level peptide "
         "-o {output.fdp} "
         '-score "score:0"'
-
+# !
 rule calculate_subset_peptide_fdp:
     """
     Calculate the peptide-level FDP for the identified peptide subsets with 
@@ -251,7 +251,7 @@ rule plot_peptide_fdp:
     script:
         "workflow/scripts/plot_classic_peptide_fdp.py"
 
-
+# !
 rule plot_peptide_subset_fdp:
     """ Plot the averaged FDP across samples for peptide level. Each column
         represents a different subset of peptides (canonical and 
@@ -284,7 +284,7 @@ rule group_stats_csv:
       merged_csv= results_peptide_dir + "/all_stats.csv"
   script:
       "workflow/scripts/concat_csv.py"
-
+# !
 rule group_subset_stats_csv:
     """ Merge all the stats of subsets of a given search_type and approach
         combination. """
@@ -328,7 +328,7 @@ rule group_bysample_stats:
         merged_csv= results_peptide_dir + "/all_bysample_stats.csv"
     script:
         "workflow/scripts/concat_csv.py"
-
+# !
 rule get_subset_bysample_stats:
     """ Summarise data of a given search_type, approach and subset in OpenProt
       combination without smoothing the data. """
@@ -344,7 +344,7 @@ rule get_subset_bysample_stats:
         "envs/python.yaml"
     script:
         "workflow/scripts/summarise_bysample_fdp.py"
-
+# !
 rule group_subset_bysample_stats:
     input:
         stats_csv=expand(

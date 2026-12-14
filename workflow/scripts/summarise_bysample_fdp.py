@@ -15,6 +15,7 @@ else:
 
 ANNOTATION_TXT = snakemake.input["pairs"]
 #print(ANNOTATION_TXT)
+WINDOW_FACTOR = snakemake.params["window_factor"]
 
 STATS_CSV = snakemake.output["stats_csv"]
 PXD = snakemake.wildcards["pride_id"]
@@ -60,7 +61,10 @@ for file_ in INFILES:
         df[["q_value", "lower_bound_fdp", "paired_fdp"]] *= 100
         
         #select rolling window
-        rolling_window = get_rolling_window(df)
+        if WINDOW_FACTOR:
+            rolling_window = get_rolling_window(df, WINDOW_FACTOR)
+        else:
+            rolling_window = get_rolling_window(df)
         #smooth
         df = average_runs(df,rolling_window)
         

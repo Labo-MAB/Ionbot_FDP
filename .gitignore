@@ -5,7 +5,7 @@ results/**
 .vscode/
 .snakemake/
 junk/
-*/__pycache__/
+workflow/scripts/__pycache__/**
 IonbotData_rerun_subset/**
 *.zip
 IonbotData_rerun_all/**
@@ -22,3 +22,5 @@ workflow/scripts/.ipynb_checkpoints/**
 config/.ipynb_checkpoints/**
 IonbotData_tpp_fragpipe_ranks_groupwalk_151025/**
 IonbotData_ionbot_ranks_181025/**
+IonbotData_tpp_fragpipe_ranks_revrescore_021126/**
+IonbotData_ionbot_ranks_201126/**

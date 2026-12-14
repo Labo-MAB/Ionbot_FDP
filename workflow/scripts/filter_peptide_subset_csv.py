@@ -28,8 +28,11 @@ q_values_names = snakemake.params["q_values_names"]
 # Read input files
 with open(IDENTIFIED_PEPTIDES, "r", encoding="utf-8") as f:
     df = pd.read_csv(f)
+    #print(len(df))
+    #print(df.iloc[0])
     df = df[df["database"] == "T"]  # Drop out decoy peptides
     df = df[df["leadprot"] != "contaminant"] # Remove contaminant
+    #print(len(df))
 
 with open(PAIRS, "r", encoding="utf-8") as f:
     pairs = pd.read_csv(f, sep="\t")
@@ -46,7 +49,9 @@ for approach, q_col in q_values_names.items():
     # Canonical peptides
     outfile = os.path.join(dir_, "subsets", "canonical_" + SAMPLE + ".tsv")
     with open(outfile, "w", encoding="utf-8") as f:
-        tmp_df = df[(df.isCanonical == "Canon")]
+        #tmp_df = df[(df.isCanonical == "Canon")]
+        tmp_df = df[(df.isCanonical == "Canonical")]
+        print("CANONICAL",len(tmp_df))
         tmp_df = tmp_df[["database_peptide", q_col, "psm_score"]]
         tmp_df = tmp_df.sort_values(by=[q_col, 'psm_score'], ascending=[True, False])
         tmp_df["score"] = np.arange(1, len(tmp_df) + 1)
@@ -56,7 +61,9 @@ for approach, q_col in q_values_names.items():
     # Non-canonical peptides
     outfile = os.path.join(dir_, "subsets", "noncanonical_" + SAMPLE + ".tsv")
     with open(outfile, "w", encoding="utf-8") as f:
-        tmp_df = df[(df.isCanonical == "NonCanon")]
+        #tmp_df = df[(df.isCanonical == "NonCanon")]
+        tmp_df = df[(df.isCanonical == "NonCanonical")]
+        print("NON-CANONICAL",len(tmp_df))
         tmp_df = tmp_df[["database_peptide", q_col, "psm_score"]]
         tmp_df = tmp_df.sort_values(by=[q_col, 'psm_score'], ascending=[True, False])
         tmp_df["score"] = np.arange(1, len(tmp_df) + 1)

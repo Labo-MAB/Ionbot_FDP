@@ -48,7 +48,7 @@ group_mapper = {
     "canonical": "Peptides of canonical proteins",
     "noncanonical": "Non-canonical peptides",
 }
-fig, axes = plt.subplots(len(PXD), len(groups), figsize=(5 * len(groups), 5 * len(PXD)))
+fig, axes = plt.subplots(len(PXD), len(groups), figsize=(5 * len(groups), 5 * len(PXD)), squeeze=False)
 
 # List to hold the stats at 1% FDR for each database-dataset. Will be concat later
 stats_series = []
