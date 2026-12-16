@@ -127,7 +127,7 @@ class EntrapmentPreprocessTPP:
     def _move_to_peptide_level(self, df, key):
         """ Score has to be better when higher (otherwise change to ascending=True"""
         n_psm = len(df)
-        df = df.sort_values(key,ascending=False)
+        df = df.sort_values(key,ascending=True)
         # Remove duplicates (work on peptide level). 
         # Peptide score has to correspond to highest PSM score. 
         # As PSMs are prior sorted by peptideprophet_probability - it works.
@@ -163,7 +163,7 @@ class EntrapmentPreprocessTPP:
     def _compute_global_qvalues(self, df, key):
         try:
             df_out = aux.target_decoy.qvalues(
-                df, key=key, reverse=True,
+                df, key=key, reverse=False,
                 is_decoy=(df.isTarget == False),
                 q_label=f"global_q_{key}", formula=1, full_output=True
             )

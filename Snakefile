@@ -76,22 +76,22 @@ rule all:
         # ),
         # To transform pepxml and run GroupWalk
         # TPP & FragPipe
-        # expand(
-        #        data_runs_peptide_dir + f"/{{search_type}}/{{pride_id}}-{{database}}/.tracker",
-        #        pride_id = config['pride_ids'],
-        #        database = config['db_names'],
-        #        search_type = config['search_type'][0], # TODO: add fragPipe!
-        # ),
+        expand(
+               data_runs_peptide_dir + f"/{{search_type}}/{{pride_id}}-{{database}}/.tracker",
+               pride_id = config['pride_ids'],
+               database = config['db_names'],
+               search_type = config['search_type'], # TODO: add fragPipe!
+        ),
         expand(
             results_figures_dir + "/{search_type}/{approach}_peptide_fdp.svg",
             approach=config["approach"],
-            search_type=config["search_type"][0], # TODO: add fragPipe!
+            search_type=config["search_type"], # TODO: add fragPipe!
         ),
-        # To generate the peptide-level FDP figures for OpenProt and peptide subsets
+        #To generate the peptide-level FDP figures for OpenProt and peptide subsets
         expand(
             results_figures_dir+"/{search_type}/{approach}_peptide_openprot_subset.svg",
             approach=config["approach"],
-            search_type=config["search_type"][0], # TODO: add fragPipe!
+            search_type=config["search_type"], # TODO: add fragPipe!
         ),
         # f"{results_peptide_dir}/all_stats.csv",
         # f"{results_peptide_dir}/all_subsets_stats.csv",
@@ -224,13 +224,16 @@ rule calculate_peptide_fdp:
    resources:
        mem_gb=10,
    shell:
-       "java -Xmx10g -jar {params.fdrbench} "
-       "-i {input.tsv} "
-       "-fold 1 "
-       "-pep {input.pairs} "
-       "-level peptide "
-       "-o {output.fdp} "
-       '-score "score:0"'
+        """
+        module load java && \
+        java -Xmx10g -jar {params.fdrbench} \
+            -i {input.tsv} \
+            -fold 1 \
+            -pep {input.pairs} \
+            -level peptide \
+            -o {output.fdp} \
+            -score "score:0"
+        """
 
 
 rule calculate_subset_peptide_fdp:
@@ -252,6 +255,7 @@ rule calculate_subset_peptide_fdp:
        mem_gb=10,
    shell:
        """
+       module load java
        if [[ $(wc -l < {input.tsv}) -gt 1 ]]
        then
            java -Xmx10g -jar {params.fdrbench} \
